@@ -93,7 +93,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">TOTAL:</span>
-                <span className="text-foreground font-bold">${selectedService.price}</span>
+                <span className="text-foreground font-bold">₹{selectedService.price}</span>
               </div>
             </div>
 
@@ -166,7 +166,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         <div className="text-xs text-muted-foreground">{svc.minutes} MIN • {svc.desc}</div>
                       </div>
                       <div className="font-doto text-lg sm:text-xl font-bold text-foreground shrink-0">
-                        ${svc.price}
+                        ₹{svc.price}
                       </div>
                     </div>
                   ))}
@@ -292,7 +292,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <input
                       type="tel"
                       required
-                      placeholder="(555) 000-0000"
+                      placeholder="+91 99110 11193"
                       value={booking.phone}
                       onChange={e => setBooking({ ...booking, phone: e.target.value })}
                       className="w-full bg-elevated border border-border p-3 text-sm text-foreground focus:border-bronze focus:outline-none"
@@ -303,7 +303,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <input
                       type="email"
                       required
-                      placeholder="liam@example.com"
+                      placeholder="client@gmail.com"
                       value={booking.email}
                       onChange={e => setBooking({ ...booking, email: e.target.value })}
                       className="w-full bg-elevated border border-border p-3 text-sm text-foreground focus:border-bronze focus:outline-none"
@@ -314,7 +314,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <div className="p-4 border border-border/40 bg-elevated/40 space-y-1 font-mono text-xs">
                   <div className="text-muted-foreground uppercase text-[10px]">Summary:</div>
                   <div className="text-foreground">{selectedService.name} with {selectedBarber.name}</div>
-                  <div className="text-bronze">{booking.date} at {booking.time} • ${selectedService.price}</div>
+                  <div className="text-bronze">{booking.date} at {booking.time} • ₹{selectedService.price}</div>
                 </div>
 
                 <div className="flex gap-3 pt-4">

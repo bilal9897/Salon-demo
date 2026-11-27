@@ -9,6 +9,7 @@ import { Header } from '@/components/barbershop/Header';
 import { AuraBackground } from '@/components/barbershop/AuraBackground';
 import { BookingModal } from '@/components/barbershop/BookingModal';
 import { Footer } from '@/components/barbershop/Footer';
+import { PriceMenuCard } from '@/components/barbershop/PriceMenuCard';
 import {
   ArrowLeft,
   Search,
@@ -201,7 +202,7 @@ export default function ServicesClient() {
                         PRICE
                       </span>
                       <span className="font-doto text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-                        ${svc.price}
+                        ₹{svc.price}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
@@ -241,7 +242,7 @@ export default function ServicesClient() {
                       onClick={() => handleBookService(svc.id)}
                       className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze"
                     >
-                      <span>Book Service for ${svc.price}</span>
+                      <span>Book Service for ₹{svc.price}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-bronze" />
                     </button>
                   </div>
@@ -250,6 +251,26 @@ export default function ServicesClient() {
             ))}
           </div>
         )}
+
+        {/* Studio Categorized Rate Card */}
+        <div className="py-8 border-t border-border/30 space-y-6">
+          <div className="text-center space-y-2">
+            <span className="eyebrow text-bronze text-xs">RATE CARD</span>
+            <h2 className="display text-4xl sm:text-6xl text-foreground">
+              Official Price Menu.
+            </h2>
+            <p className="font-sans text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
+              Select any service below to reserve your appointment directly via WhatsApp.
+            </p>
+          </div>
+          <PriceMenuCard
+            onSelectService={name => {
+              const matched = SERVICES.find(s => s.name.toLowerCase().includes(name.toLowerCase()));
+              handleBookService(matched ? matched.id : 'signature');
+            }}
+            onOpenBooking={() => setIsBookingOpen(true)}
+          />
+        </div>
 
         {/* Vintage Thermal Receipt Quick View Toggle */}
         <div className="border border-border/40 bg-card rounded-2xl p-6 sm:p-8 space-y-6">
@@ -280,13 +301,13 @@ export default function ServicesClient() {
             <div className="mt-6 font-mono text-xs max-w-xl mx-auto bg-background/80 border border-border/60 p-6 rounded-xl space-y-3">
               <div className="text-center pb-3 border-b border-dashed border-border/60 space-y-1">
                 <div className="font-bold text-sm text-foreground">APSARA SALOON</div>
-                <div className="text-[10px] text-muted-foreground uppercase">Rate Card • Brooklyn Studio</div>
+                <div className="text-[10px] text-muted-foreground uppercase">Rate Card • Faridabad Studio</div>
               </div>
               <div className="divide-y divide-border/20 space-y-2 pt-2">
                 {RECEIPT_LINES.map((line, idx) => (
                   <div key={idx} className="flex justify-between items-center pt-2">
                     <span className="text-foreground">{line.name}</span>
-                    <span className="font-doto font-bold text-bronze">${line.price}</span>
+                    <span className="font-doto font-bold text-bronze">₹{line.price}</span>
                   </div>
                 ))}
               </div>

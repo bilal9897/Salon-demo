@@ -20,6 +20,34 @@ export interface ReceiptLine {
   serviceId: string;
 }
 
+export interface PriceMenuItem {
+  name: string;
+  price: string;
+  serviceId?: string;
+}
+
+export interface PriceMenuCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  bookingLabel: string;
+  items: PriceMenuItem[];
+}
+
+export interface StudioCategoryCard {
+  id: string;
+  category: ServiceCategory;
+  categoryLabel: string;
+  name: string;
+  desc?: string;
+  bookingLabel: string;
+  minutes: number;
+  startingPrice: number;
+  popular?: boolean;
+  image: string;
+  items: PriceMenuItem[];
+}
+
 export interface Barber {
   id: string;
   name: string;

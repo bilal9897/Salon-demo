@@ -67,7 +67,7 @@ export const ReceiptPriceList: React.FC<ReceiptPriceListProps> = ({ onSelectServ
 
                   <div className="flex items-center gap-4">
                     <span className="font-doto text-base sm:text-lg font-bold text-foreground">
-                      ${item.price}
+                      ₹{item.price}
                     </span>
                     {isSelected && (
                       <span className="stamped text-[10px] animate-stamp">
