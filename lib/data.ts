@@ -5,8 +5,8 @@ export const BRAND_CONFIG = {
   fullName: 'Apsara Salon (Unisex) & Academy',
   descriptor: 'UNISEX SALON & ACADEMY • SINCE 1970',
   statement: 'COLOUR, CARE & CONFIDENCE.',
-  logoUrl: '/images/apsara-logo-full.png',
-  emblemUrl: '/images/apsara-logo-icon.png',
+  logoUrl: '/images/apsara-logo-full.webp',
+  emblemUrl: '/images/apsara-logo-icon.webp',
   faviconUrl: '/favicon.ico',
   seoTitle: 'Apsara Salon (Unisex) & Academy — Since 1970 | NIT 5, Faridabad',
   seoDescription: 'Apsara Salon Unisex & Academy in NIT 5, Faridabad. Specializing in professional haircuts, styling, hair spa, advanced hair treatments, Keratin, smoothening, and grooming.',
@@ -40,7 +40,7 @@ export const BRAND_CONFIG = {
 export const VIDEO_CONFIG = {
   video: '/videos/nightshift_hero_hd.mp4',
   videoMobile: '/videos/nightshift_hero_portrait.mp4',
-  poster: '/images/nightshift_poster.jpg',
+  poster: '/images/nightshift_poster.webp',
   playPortion: 0.86,
   beats: {
     entrance: { label: 'Apsara Salon · Since 1970', title: 'WELCOME.', from: 0, to: 1.8 },
@@ -62,7 +62,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 45,
     price: 45,
     popular: true,
-    image: '/images/gallery/gallery-scissors.jpg',
+    image: '/images/gallery/gallery-scissors.webp',
     features: ['Cranial shape mapping', 'Organic scalp massage', 'Matte clay artisan finish'],
   },
   {
@@ -75,7 +75,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 50,
     price: 55,
     popular: true,
-    image: '/images/gallery/gallery-fade.jpg',
+    image: '/images/gallery/gallery-fade.webp',
     features: ['Zero foil finish', 'Straight razor line-up', 'Sea salt spray styling'],
   },
   {
@@ -87,7 +87,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'French crop or textured fringe with feathered layers, temple taper, and texture powder styling.',
     minutes: 45,
     price: 50,
-    image: '/images/gallery/gallery-tools.jpg',
+    image: '/images/gallery/gallery-tools.webp',
     features: ['Feather razor texturing', 'Low temple taper', 'Volumizing dust finish'],
   },
   {
@@ -99,7 +99,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Patient, gentle styling for young gentlemen and ladies (under 12). Clean scissor or clipper cut.',
     minutes: 30,
     price: 35,
-    image: '/images/gallery/gallery-chair.jpg',
+    image: '/images/gallery/gallery-chair.webp',
     features: ['Ultra-quiet clippers', 'Gentle comb styling', 'Complimentary treat'],
   },
 
@@ -114,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 120,
     price: 130,
     popular: true,
-    image: '/images/services/service-color.jpg',
+    image: '/images/services/service-color.webp',
     features: ['Bond builder infusion', 'Custom toner formula', 'Silken blowout finish'],
   },
   {
@@ -126,7 +126,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Full-head rich luminous color with ammonia-free Italian pigments, boosting reflective depth and shine.',
     minutes: 90,
     price: 95,
-    image: '/images/services/service-color.jpg',
+    image: '/images/services/service-color.webp',
     features: ['100% grey coverage', 'Vibrant lipid seal', 'Silken blowout'],
   },
   {
@@ -138,7 +138,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Subtle, natural-looking pepper camouflage that softly fades over 4-6 weeks without warmth or demarcation.',
     minutes: 35,
     price: 55,
-    image: '/images/gallery/gallery-tools.jpg',
+    image: '/images/gallery/gallery-tools.webp',
     features: ['Fast 15-min processing', 'Natural matte tone', 'Shampoo basin rinse'],
   },
 
@@ -153,7 +153,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 120,
     price: 180,
     popular: true,
-    image: '/images/services/service-treatment.jpg',
+    image: '/images/services/service-treatment.webp',
     features: ['Zero formaldehyde', 'Humidity-proof shield', 'Includes post-treatment serum'],
   },
   {
@@ -165,7 +165,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Steam-infused argan oil hair bath, scalp acupressure massage, and deep cuticle replenishment mask.',
     minutes: 60,
     price: 75,
-    image: '/images/services/service-spa.jpg',
+    image: '/images/services/service-spa.webp',
     features: ['Herbal micro-steam', '15-min tension scalp massage', 'Velvet rinse'],
   },
   {
@@ -177,7 +177,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Exfoliating salicylic acid scalp scrub, tea tree infusion, and high-frequency stimulation for follicle vitality.',
     minutes: 45,
     price: 65,
-    image: '/images/services/service-treatment.jpg',
+    image: '/images/services/service-treatment.webp',
     features: ['Dead cell peeling', 'Cooling peppermint mask', 'High-frequency root revival'],
   },
 
@@ -192,7 +192,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 60,
     price: 85,
     popular: true,
-    image: '/images/services/service-facial.jpg',
+    image: '/images/services/service-facial.webp',
     features: ['Pore extraction', 'Hyaluronic mist infusion', 'Lymphatic face massage'],
   },
   {
@@ -204,7 +204,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Targeted blackhead extraction, volcanic clay mask, hot botanical towel wrap, and oil-balancing hydration.',
     minutes: 45,
     price: 65,
-    image: '/images/services/service-facial.jpg',
+    image: '/images/services/service-facial.webp',
     features: ['Hot steam opening', 'Charcoal peel extraction', 'Matte pore tightener'],
   },
   {
@@ -216,7 +216,7 @@ export const SERVICES: ServiceItem[] = [
     desc: 'Luxurious anti-aging treatment with 24-karat gold foil flakes, collagen firming serum, and neck massage.',
     minutes: 75,
     price: 110,
-    image: '/images/services/service-spa.jpg',
+    image: '/images/services/service-spa.webp',
     features: ['24K colloidal gold', 'Collagen elasticity boost', 'Shoulder & neck relief'],
   },
 
@@ -231,7 +231,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 30,
     price: 35,
     popular: true,
-    image: '/images/gallery/gallery-beard.jpg',
+    image: '/images/gallery/gallery-beard.webp',
     features: ['Hot eucalyptus compress', 'Feather razor detailing', 'Organic cedar beard oil'],
   },
   {
@@ -244,7 +244,7 @@ export const SERVICES: ServiceItem[] = [
     minutes: 80,
     price: 95,
     popular: true,
-    image: '/images/gallery/gallery-clippers.jpg',
+    image: '/images/gallery/gallery-clippers.webp',
     features: ['Haircut + Beard + Scalp', 'Double hot towel', 'Complete styling finish'],
   },
 ];
@@ -267,7 +267,7 @@ export const BARBERS: Barber[] = [
     id: 'alex',
     name: 'ALEX',
     role: 'MASTER BARBER',
-    image: '/images/barbers/barber-alex.jpg',
+    image: '/images/barbers/barber-alex.webp',
     workDays: [2, 3, 4, 5, 6],
     bio: '12 years behind the chair. Specializes in classic tapers, scissor work, and cranial shear architecture.',
   },
@@ -275,7 +275,7 @@ export const BARBERS: Barber[] = [
     id: 'jordan',
     name: 'JORDAN',
     role: 'FADE SPECIALIST',
-    image: '/images/barbers/barber-jordan.jpg',
+    image: '/images/barbers/barber-jordan.webp',
     workDays: [1, 2, 4, 5, 6],
     bio: 'Known for laser-sharp perimeter lines, high-contrast skin fades, and textured crops.',
   },
@@ -283,7 +283,7 @@ export const BARBERS: Barber[] = [
     id: 'marcus',
     name: 'MARCUS',
     role: 'BEARD ARTISAN',
-    image: '/images/barbers/barber-marcus.jpg',
+    image: '/images/barbers/barber-marcus.webp',
     workDays: [2, 3, 4, 5, 6],
     bio: 'Straight-razor craftsman. Master of traditional hot eucalyptus towels and facial hair contouring.',
   },
@@ -291,27 +291,27 @@ export const BARBERS: Barber[] = [
     id: 'elena',
     name: 'ELENA',
     role: 'SENIOR COLORIST',
-    image: '/images/services/service-color.jpg',
+    image: '/images/services/service-color.webp',
     workDays: [2, 3, 4, 5],
     bio: 'Balayage artist and keratin specialist with 9 years transforming tones and hair fiber health.',
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
-  { id: '1', title: 'Signature Haircut & Styling', image: '/images/gallery/gallery-scissors.jpg', tag: 'Haircut', category: 'photos', desc: 'Custom shear architecture aligned with cranial contouring and natural hair growth.' },
-  { id: '2', title: 'Master Beard Sculpting', image: '/images/gallery/gallery-beard.jpg', tag: 'Beard', category: 'photos', desc: 'Precision straight razor lineup with hot eucalyptus steam towel and sandalwood oil.' },
-  { id: '3', title: 'Modern Texture & Fade', image: '/images/gallery/gallery-fade.jpg', tag: 'Fade', category: 'photos', desc: 'Surgical skin fade blending into a modern textured crop with matte clay finish.' },
-  { id: '4', title: 'Precision Hair Styling', image: '/images/gallery/gallery-tools.jpg', tag: 'Styling', category: 'photos', desc: 'Scissor-over-comb detail work, sanitized ceramic blade equipment, and artisan grooming.' },
-  { id: '5', title: 'Balayage & Creative Color', image: '/images/services/service-color.jpg', tag: 'Color', category: 'photos', desc: 'Hand-painted dimensional balayage with ammonia-free pigments and silken blowout.' },
-  { id: '6', title: 'Brazilian Keratin Smoothing', image: '/images/services/service-treatment.jpg', tag: 'Treatment', category: 'photos', desc: 'Glassy, frizz-resistant hair therapy infused with botanical amino-keratin.' },
-  { id: '7', title: 'Hydra-Glow Rejuvenation', image: '/images/services/service-facial.jpg', tag: 'Facial', category: 'photos', desc: 'Ultrasonic pore cleansing, cold jade rolling, and hyaluronic moisture infusion.' },
-  { id: '8', title: 'Moroccan Steam Hair Spa', image: '/images/services/service-spa.jpg', tag: 'Spa', category: 'photos', desc: 'Deep cuticle replenishment with herbal steam wrap and tension-relief scalp massage.' },
-  { id: '9', title: 'Takara Belmont Luxury Chair', image: '/images/gallery/gallery-chair.jpg', tag: 'Studio', category: 'photos', desc: 'Original leather hydraulic salon chair with Japanese steel frame and ergonomic comfort.' },
-  { id: '10', title: 'Zero-Gap Clipper Fade', image: '/images/gallery/gallery-clippers.jpg', tag: 'Fade', category: 'photos', desc: 'Rotary motor clippers delivering clean transitions and micro-taper detail.' },
-  { id: '11', title: 'Master Stylist in Action', image: '/images/barbers/barber-alex.jpg', tag: 'Stylist', category: 'photos', desc: 'Bespoke scissor consultation crafting hair flow aligned with facial geometry.' },
-  { id: '12', title: 'Nightshift Lounge Atmosphere', image: '/images/nightshift_poster.jpg', tag: 'Studio', category: 'photos', desc: 'Moody ambient lighting, vintage jazz vinyl playlist, and luxury Brooklyn lounge.' },
-  { id: '13', title: 'Studio Craft in Motion', image: '/images/nightshift_poster.jpg', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_portrait.mp4', desc: 'Watch our master stylist transform client flow with Japanese shears in 9:16 cinematic video.' },
-  { id: '14', title: 'Cinematic Salon Walkthrough', image: '/images/nightshift_poster.jpg', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_hd.mp4', desc: 'A cinematic look inside Apsara Saloon studio, vintage hydraulic chairs, and artisan craft.' },
+  { id: '1', title: 'Signature Haircut & Styling', image: '/images/gallery/gallery-scissors.webp', tag: 'Haircut', category: 'photos', desc: 'Custom shear architecture aligned with cranial contouring and natural hair growth.' },
+  { id: '2', title: 'Master Beard Sculpting', image: '/images/gallery/gallery-beard.webp', tag: 'Beard', category: 'photos', desc: 'Precision straight razor lineup with hot eucalyptus steam towel and sandalwood oil.' },
+  { id: '3', title: 'Modern Texture & Fade', image: '/images/gallery/gallery-fade.webp', tag: 'Fade', category: 'photos', desc: 'Surgical skin fade blending into a modern textured crop with matte clay finish.' },
+  { id: '4', title: 'Precision Hair Styling', image: '/images/gallery/gallery-tools.webp', tag: 'Styling', category: 'photos', desc: 'Scissor-over-comb detail work, sanitized ceramic blade equipment, and artisan grooming.' },
+  { id: '5', title: 'Balayage & Creative Color', image: '/images/services/service-color.webp', tag: 'Color', category: 'photos', desc: 'Hand-painted dimensional balayage with ammonia-free pigments and silken blowout.' },
+  { id: '6', title: 'Brazilian Keratin Smoothing', image: '/images/services/service-treatment.webp', tag: 'Treatment', category: 'photos', desc: 'Glassy, frizz-resistant hair therapy infused with botanical amino-keratin.' },
+  { id: '7', title: 'Hydra-Glow Rejuvenation', image: '/images/services/service-facial.webp', tag: 'Facial', category: 'photos', desc: 'Ultrasonic pore cleansing, cold jade rolling, and hyaluronic moisture infusion.' },
+  { id: '8', title: 'Moroccan Steam Hair Spa', image: '/images/services/service-spa.webp', tag: 'Spa', category: 'photos', desc: 'Deep cuticle replenishment with herbal steam wrap and tension-relief scalp massage.' },
+  { id: '9', title: 'Takara Belmont Luxury Chair', image: '/images/gallery/gallery-chair.webp', tag: 'Studio', category: 'photos', desc: 'Original leather hydraulic salon chair with Japanese steel frame and ergonomic comfort.' },
+  { id: '10', title: 'Zero-Gap Clipper Fade', image: '/images/gallery/gallery-clippers.webp', tag: 'Fade', category: 'photos', desc: 'Rotary motor clippers delivering clean transitions and micro-taper detail.' },
+  { id: '11', title: 'Master Stylist in Action', image: '/images/barbers/barber-alex.webp', tag: 'Stylist', category: 'photos', desc: 'Bespoke scissor consultation crafting hair flow aligned with facial geometry.' },
+  { id: '12', title: 'Nightshift Lounge Atmosphere', image: '/images/nightshift_poster.webp', tag: 'Studio', category: 'photos', desc: 'Moody ambient lighting, vintage jazz vinyl playlist, and luxury Brooklyn lounge.' },
+  { id: '13', title: 'Studio Craft in Motion', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_portrait.mp4', desc: 'Watch our master stylist transform client flow with Japanese shears in 9:16 cinematic video.' },
+  { id: '14', title: 'Cinematic Salon Walkthrough', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_hd.mp4', desc: 'A cinematic look inside Apsara Saloon studio, vintage hydraulic chairs, and artisan craft.' },
 ];
 
 export const TMV_TEMPLATES: Template[] = [
@@ -322,7 +322,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Barbershop · scroll video',
     price: 39.99,
     was: 197,
-    image: '/images/templates/north-blade-hero.jpg',
+    image: '/images/templates/north-blade-hero.webp',
     live: '/',
     guide: {
       id: 'guide_barbershop_once',
@@ -337,7 +337,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Online clothing store + 3D showroom',
     price: 39.99,
     was: 197,
-    image: '/images/templates/vyrn-store.jpg',
+    image: '/images/templates/vyrn-store.webp',
     live: 'https://vyrn.tmvdesigns.com',
   },
   {
@@ -347,7 +347,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Drink shop + floating 3D can',
     price: 39.99,
     was: 197,
-    image: '/images/templates/bubblez-soda.jpg',
+    image: '/images/templates/bubblez-soda.webp',
     live: 'https://bubblezdrink.lovable.app',
   },
   {
@@ -357,7 +357,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Coffee & matcha house',
     price: 39.99,
     was: 197,
-    image: '/images/templates/kodo-matcha-hero.png',
+    image: '/images/templates/kodo-matcha-hero.webp',
     live: 'https://kodohouse.lovable.app',
   },
   {
@@ -367,7 +367,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Fine jewelry · scroll film',
     price: 39.99,
     was: 197,
-    image: '/images/templates/maison-aurelle-hero.jpg',
+    image: '/images/templates/maison-aurelle-hero.webp',
     live: 'https://aurelletemplate.lovable.app',
   },
   {
@@ -377,7 +377,7 @@ export const TMV_TEMPLATES: Template[] = [
     kind: 'Restaurant',
     price: 39.99,
     was: 197,
-    image: '/images/templates/fuoco-doro-hero.png',
+    image: '/images/templates/fuoco-doro-hero.webp',
     live: 'https://fuocodoro.lovable.app',
   },
 ];

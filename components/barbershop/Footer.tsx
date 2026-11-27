@@ -396,7 +396,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="md:col-span-5 space-y-3.5">
             <div className="flex items-center gap-3.5">
               <img
-                src="/images/apsara-logo-icon.png"
+                src="/images/.webp"
                 alt="Apsara Salon Emblem"
                 className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] shrink-0"
               />

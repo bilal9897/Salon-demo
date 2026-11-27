@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { VIDEO_CONFIG, BRAND_CONFIG } from '@/lib/data';
 
@@ -9,15 +9,128 @@ interface ScrollHeroVideoProps {
   onHeroActiveChange?: (isActive: boolean) => void;
 }
 
+const TOTAL_FRAMES = 241;
+const PLAY_PORTION = VIDEO_CONFIG.playPortion || 0.86;
+
+const getFramePath = (index: number) =>
+  `/videos/frames/frame_${String(index).padStart(4, '0')}.webp`;
+
 export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
   onOpenBooking,
   onHeroActiveChange,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
+  // Cache for preloaded HTMLImageElements
+  const framesCache = useRef<Map<number, HTMLImageElement>>(new Map());
+  const currentDrawnFrame = useRef<number>(1);
+  const targetFrameRef = useRef<number>(1);
+
+  // Draw a frame to canvas, with seamless fallback to closest loaded frame
+  const drawFrame = useCallback((frameNum: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Check if the requested frame is ready in cache
+    const targetImg = framesCache.current.get(frameNum);
+    if (targetImg && targetImg.complete && targetImg.naturalWidth > 0) {
+      ctx.drawImage(targetImg, 0, 0, canvas.width, canvas.height);
+      currentDrawnFrame.current = frameNum;
+      return;
+    }
+
+    // Otherwise, draw the closest available frame to prevent any blank flickers
+    let bestFrame = currentDrawnFrame.current;
+    let minDiff = Infinity;
+    for (const [f, img] of framesCache.current.entries()) {
+      if (img.complete && img.naturalWidth > 0) {
+        const diff = Math.abs(f - frameNum);
+        if (diff < minDiff) {
+          minDiff = diff;
+          bestFrame = f;
+        }
+      }
+    }
+
+    const nearestImg = framesCache.current.get(bestFrame);
+    if (nearestImg && nearestImg.complete && nearestImg.naturalWidth > 0) {
+      ctx.drawImage(nearestImg, 0, 0, canvas.width, canvas.height);
+    }
+
+    // Trigger load for the desired frame if not already cached
+    if (!targetImg) {
+      const img = new Image();
+      img.src = getFramePath(frameNum);
+      img.onload = () => {
+        framesCache.current.set(frameNum, img);
+        if (Math.abs(frameNum - targetFrameRef.current) <= 2) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentDrawnFrame.current = frameNum;
+        }
+      };
+      framesCache.current.set(frameNum, img);
+    }
+  }, []);
+
+  // Initialize canvas and progressive preloading
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    // Internal 1080p resolution matching the source WebP frames
+    canvas.width = 1920;
+    canvas.height = 1080;
+
+    // 1. Immediately load frame 1 (poster frame)
+    const firstImg = new Image();
+    firstImg.src = getFramePath(1);
+    firstImg.onload = () => {
+      framesCache.current.set(1, firstImg);
+      drawFrame(1);
+      setIsReady(true);
+    };
+
+    // 2. Preload coarse keyframes first (every 5th frame)
+    const keyframes: number[] = [];
+    for (let i = 1; i <= TOTAL_FRAMES; i += 5) {
+      if (i !== 1) keyframes.push(i);
+    }
+
+    let keyIdx = 0;
+    const preloadKeyframes = () => {
+      if (keyIdx >= keyframes.length) {
+        preloadRemaining();
+        return;
+      }
+      const f = keyframes[keyIdx++];
+      const img = new Image();
+      img.src = getFramePath(f);
+      img.onload = () => {
+        framesCache.current.set(f, img);
+        preloadKeyframes();
+      };
+      img.onerror = () => preloadKeyframes();
+    };
+    preloadKeyframes();
+
+    // 3. Preload all remaining intermediate frames in background
+    const preloadRemaining = () => {
+      for (let i = 1; i <= TOTAL_FRAMES; i++) {
+        if (!framesCache.current.has(i)) {
+          const img = new Image();
+          img.src = getFramePath(i);
+          img.onload = () => framesCache.current.set(i, img);
+        }
+      }
+    };
+  }, [drawFrame]);
+
+  // Handle scroll and map scroll position to WebP frame index
   useEffect(() => {
     let animationFrameId: number;
 
@@ -30,15 +143,17 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
       setProgress(rawProgress);
 
-      if (videoRef.current && videoRef.current.duration) {
-        // Scrub video timestamp safely
-        const targetTime = rawProgress * videoRef.current.duration * VIDEO_CONFIG.playPortion;
-        if (Math.abs(videoRef.current.currentTime - targetTime) > 0.05) {
-          videoRef.current.currentTime = targetTime;
-        }
-      }
+      // Map progress to WebP frame sequence
+      const maxActiveFrames = Math.floor((TOTAL_FRAMES - 1) * PLAY_PORTION);
+      const targetFrame = Math.max(
+        1,
+        Math.min(TOTAL_FRAMES, Math.floor(rawProgress * maxActiveFrames) + 1)
+      );
+      targetFrameRef.current = targetFrame;
 
-      // Hero is active while the bottom of the hero section is within/above view
+      drawFrame(targetFrame);
+
+      // Hero is active while the bottom of the hero section is within view
       const isHeroActive = rect.bottom > 80;
       onHeroActiveChange?.(isHeroActive);
     };
@@ -55,7 +170,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [drawFrame, onHeroActiveChange]);
 
   // Determine active beat based on progress
   const beat1Active = progress >= 0 && progress < 0.28;
@@ -70,22 +185,24 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       className="relative h-[320vh] md:h-[400vh] bg-background"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden grain">
-        {/* Scrim overlays */}
-        <div className="absolute inset-x-0 top-0 h-40 scrim-top z-10" />
-        <div className="absolute inset-0 scrim-bottom opacity-75 z-10" />
+        {/* Scrim overlays for cinematic contrast */}
+        <div className="absolute inset-x-0 top-0 h-40 scrim-top z-10 pointer-events-none" />
+        <div className="absolute inset-0 scrim-bottom opacity-75 z-10 pointer-events-none" />
 
-        {/* Video Element */}
-        <video
-          ref={videoRef}
-          playsInline
-          muted
-          preload="auto"
-          poster={VIDEO_CONFIG.poster}
-          onLoadedMetadata={() => setIsVideoLoaded(true)}
-          className="absolute inset-0 h-full w-full object-cover object-center filter brightness-[0.78] contrast-[1.05]"
-        >
-          <source src={VIDEO_CONFIG.video} type="video/mp4" />
-        </video>
+        {/* Fallback poster background while canvas initializes */}
+        <div
+          className="absolute inset-0 h-full w-full bg-cover bg-center filter brightness-[0.78] contrast-[1.05]"
+          style={{ backgroundImage: `url(${getFramePath(1)})` }}
+        />
+
+        {/* Interactive WebP Frame Canvas Scrubber */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={`absolute inset-0 h-full w-full object-cover object-center filter brightness-[0.78] contrast-[1.05] transition-opacity duration-300 ${
+            isReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
 
         {/* Scroll timeline indicator for desktop */}
         <div className="pointer-events-none absolute bottom-8 right-8 z-20 hidden sm:block">
@@ -94,7 +211,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
           </div>
         </div>
 
-        {/* Kinetic Beat 1: WELCOME IN. */}
+        {/* Kinetic Beat 1: WELCOME. */}
         <div
           className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 pointer-events-none ${
             beat1Active ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
@@ -111,7 +228,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
           </p>
         </div>
 
-        {/* Centered Scroll Down Cue (Pushed up above bottom action bar) */}
+        {/* Centered Scroll Down Cue */}
         {beat1Active && (
           <div className="pointer-events-none absolute inset-x-0 bottom-24 sm:bottom-28 md:bottom-24 z-30 flex flex-col items-center justify-center text-center transition-opacity duration-500">
             <div className="flex flex-col items-center gap-2 text-muted-foreground/90 animate-bounce">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     siteName: 'APSARA SALOON',
     images: [
       {
-        url: '/images/gallery/gallery-scissors.jpg',
+        url: '/images/.webp',
         width: 1200,
         height: 800,
         alt: 'Apsara Saloon Services and Pricing Menu',
