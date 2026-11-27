@@ -71,8 +71,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section id="services" className="relative z-10 px-4 py-12 sm:py-16 md:py-24 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
       <div className="mx-auto max-w-6xl space-y-8 sm:space-y-12">
-        {/* Section Header */}
-        <div className="text-center space-y-3 max-w-2xl mx-auto">
+        {/* Section Header (Left-Aligned) */}
+        <div className="text-left space-y-3 max-w-2xl">
           <span className="eyebrow text-bronze text-xs sm:text-sm tracking-widest">SERVICES &amp; PRICING</span>
           <h2 className="display text-4xl sm:text-6xl md:text-7xl text-foreground">
             Services &amp; Rates.
