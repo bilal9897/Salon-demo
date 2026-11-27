@@ -49,24 +49,29 @@ if (fs.existsSync('public/_redirects')) {
 
 // 3. Copy Next.js prerendered production output
 console.log('3. Copying Next.js prerendered output...');
-if (fs.existsSync('.next/server/app/index.html')) {
-  fs.copyFileSync('.next/server/app/index.html', path.join(distDir, 'index.html'));
-  console.log('✓ Copied .next/server/app/index.html -> dist/index.html');
+const sourceDir = fs.existsSync('out') ? 'out' : '.next/server/app';
+
+if (fs.existsSync(path.join(sourceDir, 'index.html'))) {
+  fs.copyFileSync(path.join(sourceDir, 'index.html'), path.join(distDir, 'index.html'));
+  console.log(`✓ Copied ${sourceDir}/index.html -> dist/index.html`);
 }
 
-if (fs.existsSync('.next/server/app/gallery.html')) {
-  fs.copyFileSync('.next/server/app/gallery.html', path.join(distDir, 'gallery.html'));
-  fs.copyFileSync('.next/server/app/gallery.html', path.join(distDir, 'gallery', 'index.html'));
-  console.log('✓ Copied .next/server/app/gallery.html -> dist/gallery/index.html');
+if (fs.existsSync(path.join(sourceDir, 'gallery.html'))) {
+  fs.copyFileSync(path.join(sourceDir, 'gallery.html'), path.join(distDir, 'gallery.html'));
+  fs.copyFileSync(path.join(sourceDir, 'gallery.html'), path.join(distDir, 'gallery', 'index.html'));
+  console.log(`✓ Copied ${sourceDir}/gallery.html -> dist/gallery/index.html`);
 }
 
-if (fs.existsSync('.next/server/app/services.html')) {
-  fs.copyFileSync('.next/server/app/services.html', path.join(distDir, 'services.html'));
-  fs.copyFileSync('.next/server/app/services.html', path.join(distDir, 'services', 'index.html'));
-  console.log('✓ Copied .next/server/app/services.html -> dist/services/index.html');
+if (fs.existsSync(path.join(sourceDir, 'services.html'))) {
+  fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services.html'));
+  fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services', 'index.html'));
+  console.log(`✓ Copied ${sourceDir}/services.html -> dist/services/index.html`);
 }
 
-if (fs.existsSync('.next/static')) {
+if (fs.existsSync(path.join(sourceDir, '_next'))) {
+  fs.cpSync(path.join(sourceDir, '_next'), path.join(distDir, '_next'), { recursive: true });
+  console.log(`✓ Copied ${sourceDir}/_next -> dist/_next`);
+} else if (fs.existsSync('.next/static')) {
   fs.cpSync('.next/static', path.join(distDir, '_next', 'static'), { recursive: true });
   console.log('✓ Copied .next/static -> dist/_next/static');
 }
