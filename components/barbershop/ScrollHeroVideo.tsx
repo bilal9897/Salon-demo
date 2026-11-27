@@ -154,8 +154,8 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
       drawFrame(targetFrame);
 
-      // Hero is active while the bottom of the hero section is within view
-      const isHeroActive = rect.bottom > 80;
+      // Hero is active strictly within hero scrubbing; hide as soon as reaching the end of hero/crossing ticker
+      const isHeroActive = rect.bottom > window.innerHeight && rawProgress < 0.94;
       onHeroActiveChange?.(isHeroActive);
     };
 
