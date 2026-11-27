@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { STUDIO_CATEGORY_CARDS } from '@/lib/data';
 import { StudioCategoryCard, PriceMenuItem } from '@/lib/types';
-import { ChevronLeft, ChevronRight, ArrowRight, Clock, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Clock } from 'lucide-react';
 
 interface ServicesSectionProps {
   onSelectService: (serviceId: string) => void;
@@ -146,109 +146,98 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             return (
               <div
                 key={card.id}
-                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[410px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
+                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-5 sm:p-6"
               >
-                {/* Photo Banner Header */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-background">
+                {/* Atmospheric Blurry Black & White Background Image */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                   <Image
                     src={card.image}
                     alt={card.name}
                     fill
-                    sizes="(max-width: 768px) 86vw, 410px"
-                    className="object-cover object-center grayscale contrast-105 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    sizes="(max-width: 768px) 86vw, 400px"
+                    className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-30 scale-105 transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/35 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-card/75 via-card/88 to-card" />
+                </div>
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="eyebrow bg-background/85 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
-                      {card.categoryLabel}
-                    </span>
-                    {card.popular && (
-                      <span className="eyebrow bg-bronze/90 text-background px-2.5 py-1 text-[9px] font-bold rounded-full flex items-center gap-1 shadow-md">
-                        <Sparkles className="h-3 w-3" />
-                        POPULAR
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Price & Duration Overlay */}
-                  <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                    <div>
-                      <span className="text-[10px] font-mono uppercase text-muted-foreground tracking-wider block">
-                        PRICE
-                      </span>
-                      <span className="font-doto text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-                        {currentPrice}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                      <Clock className="h-3 w-3 text-bronze" />
-                      <span>{card.minutes} MIN</span>
-                    </div>
+                {/* Card Header (Category Badges & Duration) */}
+                <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
+                  <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
+                    {card.categoryLabel}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+                    <Clock className="h-3 w-3 text-bronze" />
+                    <span>{card.minutes} MIN</span>
                   </div>
                 </div>
 
-                {/* Card Content & Service Price List */}
-                <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  {/* Category Title & Item Count Header */}
-                  <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                    <h4 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide">
+                {/* Title & Live Selected Price Overlay */}
+                <div className="relative z-10 flex items-end justify-between pt-3 pb-2">
+                  <div>
+                    <h4 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
                       {card.name}
                     </h4>
-                    <span className="text-xs font-mono text-muted-foreground bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
-                      {card.items.length} items
+                    <span className="text-[11px] font-mono text-muted-foreground">
+                      {card.items.length} items available
                     </span>
                   </div>
+                  <div className="text-right">
+                    <span className="text-[9px] font-mono uppercase text-muted-foreground tracking-wider block">
+                      PRICE
+                    </span>
+                    <span className="font-doto text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                      {currentPrice}
+                    </span>
+                  </div>
+                </div>
 
-                  {/* Authentic Service Rate Sheet List */}
-                  <div className="space-y-1 max-h-[380px] overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5">
-                    {card.items.map((item, idx) => {
-                      const isSelected = currentItem?.name === item.name;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => handleSelectItem(card.id, item)}
-                          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-xl transition-all cursor-pointer text-left ${
-                            isSelected
-                              ? 'bg-white/15 border border-bronze text-foreground shadow-sm'
-                              : 'hover:bg-white/5 border border-transparent text-foreground/85 hover:text-foreground'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
-                                isSelected ? 'bg-bronze ring-2 ring-bronze/40' : 'bg-white/30'
-                              }`}
-                            />
-                            <span className="text-xs sm:text-sm font-medium truncate">
-                              {item.name}
-                            </span>
-                          </div>
-                          <span className="font-mono text-xs sm:text-sm font-bold text-foreground shrink-0">
-                            {item.price}
+                {/* Authentic Service Rate Sheet List */}
+                <div className="relative z-10 my-3 space-y-0.5 max-h-[220px] sm:max-h-[250px] overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5 border-t border-b border-white/10 py-1">
+                  {card.items.map((item, idx) => {
+                    const isSelected = currentItem?.name === item.name;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleSelectItem(card.id, item)}
+                        className={`w-full flex items-center justify-between py-2 px-2.5 rounded-lg transition-all cursor-pointer text-left ${
+                          isSelected
+                            ? 'bg-white/15 border border-bronze text-foreground shadow-sm'
+                            : 'hover:bg-white/5 border border-transparent text-foreground/85 hover:text-foreground'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0 pr-2">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
+                              isSelected ? 'bg-bronze ring-2 ring-bronze/40' : 'bg-white/30'
+                            }`}
+                          />
+                          <span className="text-xs sm:text-sm font-medium truncate">
+                            {item.name}
                           </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                        </div>
+                        <span className="font-mono text-xs sm:text-sm font-bold text-foreground shrink-0">
+                          {item.price}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                  {/* Direct Reserve Button: Same dark pill button, just changed name */}
-                  <div className="pt-3 mt-auto">
-                    <button
-                      type="button"
-                      onClick={() => handleReserve(card, currentItem)}
-                      className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
-                    >
-                      <span>
-                        {currentItem && currentItem.name !== card.items[0].name
-                          ? `Book ${currentItem.name} (${currentItem.price})`
-                          : card.bookingLabel}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0" />
-                    </button>
-                  </div>
+                {/* Restored Previous Old Pill Button */}
+                <div className="relative z-10 pt-2 mt-auto">
+                  <button
+                    type="button"
+                    onClick={() => handleReserve(card, currentItem)}
+                    className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
+                  >
+                    <span>
+                      {currentItem
+                        ? `Reserve ${currentItem.name} for ${currentItem.price}`
+                        : `Reserve Chair for ₹${card.startingPrice}`}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0" />
+                  </button>
                 </div>
               </div>
             );

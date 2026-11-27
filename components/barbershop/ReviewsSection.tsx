@@ -195,43 +195,40 @@ export const ReviewsSection: React.FC = () => {
               <div
                 key={rev.id}
                 onClick={() => setCurrentIndex(index)}
-                className={`shrink-0 w-[84vw] sm:w-[380px] md:w-[420px] snap-center rounded-2xl border transition-all duration-500 p-4 sm:p-5 flex flex-col justify-between shadow-xl cursor-pointer ${
+                className={`shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] snap-center rounded-xl border transition-all duration-500 py-3 px-3.5 sm:py-3.5 sm:px-4 flex flex-col justify-between shadow-xl cursor-pointer ${
                   isActive
                     ? 'border-white/40 bg-[#161619] scale-[1.01]'
                     : 'border-white/10 bg-[#121215]/80 opacity-75 hover:opacity-100 hover:border-white/25'
                 }`}
               >
-                {/* Reviewer Header: Name, Tag & Star Pill */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2.5">
+                {/* Reviewer Header: Name, Tag & Star Pill (Compact) */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-archivo text-sm sm:text-base font-bold text-white tracking-wide">
+                      <h3 className="font-archivo text-xs sm:text-sm font-bold text-white tracking-wide">
                         {rev.name}
                       </h3>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[10px] text-muted-foreground">
                         {rev.tag}
                       </p>
                     </div>
 
                     {/* 5-Star Pill Badge */}
-                    <div className="flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-[#202126] border border-white/10 text-amber-400 shadow-sm shrink-0">
+                    <div className="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#202126] border border-white/10 text-amber-400 shadow-sm shrink-0">
                       {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
+                        <Star key={i} className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
                   </div>
 
-                  {/* Subtle Divider */}
-                  <div className="h-px w-full bg-white/10" />
-
-                  {/* Review Text */}
-                  <blockquote className="font-sans text-xs sm:text-sm text-foreground/90 leading-snug sm:leading-relaxed">
+                  {/* Review Text (Compact Line Clamp) */}
+                  <blockquote className="font-sans text-xs text-foreground/90 leading-snug line-clamp-2 sm:line-clamp-3 pt-0.5">
                     &ldquo;{rev.quote}&rdquo;
                   </blockquote>
                 </div>
 
                 {/* Bottom Source Note */}
-                <div className="pt-2.5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-muted-foreground border-t border-white/5 mt-3 sm:mt-4">
+                <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-muted-foreground border-t border-white/5 mt-2">
                   <div className="flex items-center gap-1.5">
                     <GoogleLogoIcon className="h-3 w-3" />
                     <span>Verified Google Review</span>
