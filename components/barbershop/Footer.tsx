@@ -493,19 +493,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               Artisan hair styling, keratin therapies, skin glow facials, and grooming in Faridabad since 1970.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{BRAND_CONFIG.hoursStatus || 'OPEN TODAY • CLOSES 9:00 PM'}</span>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-neutral-300 shadow-sm backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 animate-pulse" />
+                <span className="tracking-wide uppercase">{BRAND_CONFIG.hoursStatus || 'OPEN TODAY • CLOSES 9:00 PM'}</span>
               </div>
               <a
                 href={BRAND_CONFIG.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-amber-400 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-bronze/40 text-[11px] font-mono text-neutral-300 transition-all shadow-sm backdrop-blur-sm group"
               >
-                <Star className="h-3 w-3 fill-amber-400" />
-                <span>4.6 ★ (78 Google Reviews)</span>
+                <Star className="h-3 w-3 text-bronze group-hover:scale-110 transition-transform" />
+                <span className="tracking-wide">4.6 ★ (78 Google Reviews)</span>
               </a>
             </div>
           </div>

@@ -34,14 +34,14 @@ export const FloatingBottomBar: React.FC<FloatingBottomBarProps> = ({
           <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
         </button>
 
-        {/* Right Dark Glassy Pill: [ Call ] */}
+        {/* Right Transparent Blurry Glass Pill: [ Call ] */}
         <a
           href={`tel:${BRAND_CONFIG.phone}`}
-          className="ios-btn-dark-pill w-28 sm:w-32 h-12 sm:h-14 justify-center !text-sm sm:!text-[15px] font-bold tracking-wide shadow-2xl hover:border-bronze active:scale-[0.98] shrink-0 group flex items-center gap-1.5"
+          className="w-28 sm:w-32 h-12 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 active:scale-[0.98] border border-white/25 backdrop-blur-2xl text-white font-sans text-sm sm:text-[15px] font-bold tracking-wide shadow-2xl flex items-center justify-center gap-1.5 transition-all duration-200 shrink-0 group"
           title={`Call ${BRAND_CONFIG.phone}`}
           aria-label={`Call ${BRAND_CONFIG.phone}`}
         >
-          <Phone className="h-3.5 w-3.5 text-bronze" />
+          <Phone className="h-3.5 w-3.5 text-bronze group-hover:scale-110 transition-transform" />
           <span>Call</span>
         </a>
       </div>

@@ -10,7 +10,6 @@ if (fs.existsSync(distDir)) {
 }
 fs.mkdirSync(distDir, { recursive: true });
 fs.mkdirSync(path.join(distDir, 'assets'), { recursive: true });
-fs.mkdirSync(path.join(distDir, 'templates'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'gallery'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'services'), { recursive: true });
 fs.mkdirSync(path.join(distDir, '_next'), { recursive: true });
@@ -55,12 +54,6 @@ if (fs.existsSync('.next/server/app/index.html')) {
   console.log('✓ Copied .next/server/app/index.html -> dist/index.html');
 }
 
-if (fs.existsSync('.next/server/app/templates.html')) {
-  fs.copyFileSync('.next/server/app/templates.html', path.join(distDir, 'templates.html'));
-  fs.copyFileSync('.next/server/app/templates.html', path.join(distDir, 'templates', 'index.html'));
-  console.log('✓ Copied .next/server/app/templates.html -> dist/templates/index.html');
-}
-
 if (fs.existsSync('.next/server/app/gallery.html')) {
   fs.copyFileSync('.next/server/app/gallery.html', path.join(distDir, 'gallery.html'));
   fs.copyFileSync('.next/server/app/gallery.html', path.join(distDir, 'gallery', 'index.html'));
@@ -86,7 +79,6 @@ const assetFiles = [
   { src: 'barbershop_events.1851fa895e86309c.js', dest: 'assets/events.1851fa895e86309c.js' },
   { src: 'index.js', dest: 'assets/index-BYOyIjk8.js' },
   { src: 'index.css', dest: 'assets/index-BZxfZx2h.css' },
-  { src: 'Templates-BQqxbgIO.js', dest: 'assets/Templates-BQqxbgIO.js' },
   { src: 'manifest.json', dest: 'manifest.json' }
 ];
 
@@ -121,28 +113,23 @@ if (fs.existsSync('barbershop_clean.html')) {
 // 6. Write README.md in dist
 const readmeContent = `# Production Distribution (dist)
 
-Complete standalone distribution package for **APSARA SALOON** and **TMV Designs Template Catalog**.
+Complete standalone distribution package for **APSARA SALON (UNISEX)**.
 
 ## Directory Structure
 \`\`\`
 dist/
-├── index.html                   # Next.js 16 + React 19 Apsara Saloon Landing Page (with 5-img swipe carousel & services carousel)
+├── index.html                   # Next.js 16 + React 19 Apsara Salon Landing Page
 ├── services.html                # Dedicated SEO-optimized Services & Pricing Menu Page
 ├── services/
 │   └── index.html               # Clean route /services/ with Schema.org OfferCatalog & Booking
 ├── gallery.html                 # Dedicated SEO-optimized Gallery & Lookbook Page
 ├── gallery/
 │   └── index.html               # Clean route /gallery/ with Schema.org ImageGallery & Lightbox
-├── templates.html               # TMV Designs Templates Catalog
-├── templates/
-│   └── index.html               # Handles ?p=north-blade template drawer
 ├── barbershop-live.html         # Self-contained standalone live site with local assets
 ├── images/
 │   ├── barbers/                 # Master barbers portraits (Alex, Jordan, Marcus)
 │   ├── gallery/                 # High-resolution gallery archive
-│   ├── templates/               # TMV templates preview thumbnails
-│   ├── nightshift_poster.jpg    # Video scrub poster
-│   └── og-image.png             # OpenGraph social card
+│   └── nightshift_poster.webp   # Video scrub poster
 ├── videos/
 │   ├── nightshift_hero_hd.mp4       # 1080p Desktop cinematic scroll video
 │   └── nightshift_hero_portrait.mp4 # 9:16 Mobile portrait video

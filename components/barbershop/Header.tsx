@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowUpRight, MapPin, Scissors, ArrowRight, Phone } from 'lucide-react';
+import { Menu, X, MapPin, ArrowRight } from 'lucide-react';
 import { BRAND_CONFIG } from '@/lib/data';
 
 interface HeaderProps {
@@ -76,28 +76,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             >
               LOOKBOOK
             </Link>
-            <Link
-              href="/templates?p=north-blade"
-              className="text-bronze hover:text-foreground transition-colors tracking-wider flex items-center gap-1 font-semibold"
-            >
-              <span>TEMPLATES</span>
-              <ArrowUpRight className="h-2.5 w-2.5" />
-            </Link>
           </nav>
 
           {/* Right Side: Saloon Action Buttons */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Saloon Direct Call Button (Transparent Blurry Glass) */}
-            <a
-              href={`tel:${BRAND_CONFIG.phone}`}
-              className="h-8 px-2.5 sm:px-3 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/20 backdrop-blur-xl text-white font-sans text-xs font-semibold tracking-wide shadow-md flex items-center gap-1.5 transition-all duration-200"
-              title={`Call Apsara Salon ${BRAND_CONFIG.phone}`}
-              aria-label={`Call Apsara Salon ${BRAND_CONFIG.phone}`}
-            >
-              <Phone className="h-3 w-3 text-bronze shrink-0" />
-              <span>Call</span>
-            </a>
-
             {/* 1. Saloon Location Pin */}
             <a
               href="#contact"
@@ -190,25 +172,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               <span>HAIR &amp; BEAUTY LOOKBOOK</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
-            <Link
-              href="/templates?p=north-blade"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-bronze font-bold transition-colors flex items-center justify-between"
-            >
-              <span>TEMPLATES CATALOG</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-bronze" />
-            </Link>
           </div>
 
           <div className="pt-2 border-t border-white/10 space-y-2">
-            <a
-              href={`tel:${BRAND_CONFIG.phone}`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full justify-center !py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-xl text-xs font-semibold text-white flex items-center gap-2 shadow-sm transition-all"
-            >
-              <Phone className="h-3.5 w-3.5 text-bronze" />
-              <span>Call Salon ({BRAND_CONFIG.phone})</span>
-            </a>
             <button
               type="button"
               onClick={() => {

@@ -68,22 +68,7 @@ export interface GalleryItem {
   videoUrl?: string;
 }
 
-export interface Template {
-  id: string;
-  slug: string;
-  name: string;
-  kind: string;
-  price: number;
-  was: number;
-  image: string;
-  live: string;
-  guideFree?: boolean;
-  guide?: {
-    id: string;
-    href: string;
-    title: string;
-  };
-}
+
 
 export interface BookingState {
   serviceId: string | null;

@@ -1,4 +1,4 @@
-import { ServiceItem, ReceiptLine, Barber, GalleryItem, Template, PriceMenuCategory, StudioCategoryCard } from './types';
+import { ServiceItem, ReceiptLine, Barber, GalleryItem, PriceMenuCategory, StudioCategoryCard } from './types';
 
 export const BRAND_CONFIG = {
   name: 'APSARA SALON',
@@ -487,72 +487,4 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '12', title: 'Nightshift Lounge Atmosphere', image: '/images/nightshift_poster.webp', tag: 'Studio', category: 'photos', desc: 'Moody ambient lighting, vintage jazz vinyl playlist, and luxury Brooklyn lounge.' },
   { id: '13', title: 'Studio Craft in Motion', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_portrait.mp4', desc: 'Watch our master stylist transform client flow with Japanese shears in 9:16 cinematic video.' },
   { id: '14', title: 'Cinematic Salon Walkthrough', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_hd.mp4', desc: 'A cinematic look inside Apsara Saloon studio, vintage hydraulic chairs, and artisan craft.' },
-];
-
-export const TMV_TEMPLATES: Template[] = [
-  {
-    id: 'template_northblade_once',
-    slug: 'north-blade',
-    name: 'North & Blade',
-    kind: 'Barbershop · scroll video',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/north-blade-hero.webp',
-    live: '/',
-    guide: {
-      id: 'guide_barbershop_once',
-      href: '/barbershop-scroll-video-guide',
-      title: 'Scroll Video Barbershop Guide',
-    },
-  },
-  {
-    id: 'template_vyrn_once',
-    slug: 'vyrn-store',
-    name: 'VYRN Studio',
-    kind: 'Online clothing store + 3D showroom',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/vyrn-store.webp',
-    live: 'https://vyrn.tmvdesigns.com',
-  },
-  {
-    id: 'template_bubblez_once',
-    slug: 'bubblez-soda',
-    name: 'Bubblez Soda',
-    kind: 'Drink shop + floating 3D can',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/bubblez-soda.webp',
-    live: 'https://bubblezdrink.lovable.app',
-  },
-  {
-    id: 'template_kodo_once',
-    slug: 'kodo-matcha',
-    name: 'Kōdō Matcha House',
-    kind: 'Coffee & matcha house',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/kodo-matcha-hero.webp',
-    live: 'https://kodohouse.lovable.app',
-  },
-  {
-    id: 'template_maison_once',
-    slug: 'maison-aurelle',
-    name: 'Maison Aurelle',
-    kind: 'Fine jewelry · scroll film',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/maison-aurelle-hero.webp',
-    live: 'https://aurelletemplate.lovable.app',
-  },
-  {
-    id: 'template_fuoco_once',
-    slug: 'fuoco-doro',
-    name: 'Fuoco d\'Oro',
-    kind: 'Restaurant',
-    price: 39.99,
-    was: 197,
-    image: '/images/templates/fuoco-doro-hero.webp',
-    live: 'https://fuocodoro.lovable.app',
-  },
 ];

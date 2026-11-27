@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'APSARA SALON — Luxury Hair & Beauty Studio',
     description: 'A modern luxury approach to hair styling, precision cuts, and beauty sculpting.',
-    url: 'https://tmvdesigns.com/templates?p=north-blade',
+    url: 'https://apsarasalon.in',
     siteName: 'APSARA SALON',
     images: [
       {
