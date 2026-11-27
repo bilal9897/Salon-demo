@@ -19,14 +19,23 @@ import {
 
 interface GallerySectionProps {
   onOpenBooking?: () => void;
+  onModalStateChange?: (isOpen: boolean) => void;
 }
 
-export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking }) => {
+export const GallerySection: React.FC<GallerySectionProps> = ({
+  onOpenBooking,
+  onModalStateChange,
+}) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedVideo, setSelectedVideo] = useState<GalleryItem | null>(null);
+
+  // Notify parent of modal open/close state so header and review popups can hide
+  useEffect(() => {
+    onModalStateChange?.(selectedVideo !== null);
+  }, [selectedVideo, onModalStateChange]);
 
   // Video Reel Player State
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -35,25 +44,36 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
   const [videoProgress, setVideoProgress] = useState(0);
   const [showPlayIcon, setShowPlayIcon] = useState(false);
 
-  const allReels = GALLERY_ITEMS.filter(i => i.isVideo);
-  const currentReelIndex = selectedVideo
-    ? allReels.findIndex(i => i.id === selectedVideo.id)
+  // Showcase a premier mix of real salon reels and signature transformations
+  const previewItems: GalleryItem[] = [
+    GALLERY_ITEMS.find(i => i.id === '12'), // Reel 1: Artisan Scissor & Crop Styling
+    GALLERY_ITEMS.find(i => i.id === '13'), // Reel 2: Precision Fade & Crisp Edge
+    GALLERY_ITEMS.find(i => i.id === '14'), // Reel 3: Bespoke Hair Transformation
+    GALLERY_ITEMS.find(i => i.id === '1'),  // Photo 1: Signature Shear Architecture
+    GALLERY_ITEMS.find(i => i.id === '15'), // Reel 4: Hot Towel Beard Sculpting
+    GALLERY_ITEMS.find(i => i.id === '3'),  // Photo 3: Modern Texture & Fade
+    GALLERY_ITEMS.find(i => i.id === '16'), // Reel 5: Keratin Smoothing & Glass Finish
+    GALLERY_ITEMS.find(i => i.id === '2'),  // Photo 2: Master Beard Sculpting
+  ].filter(Boolean) as GalleryItem[];
+
+  const currentIndex = selectedVideo
+    ? previewItems.findIndex(i => i.id === selectedVideo.id)
     : -1;
 
   const handlePrevReel = (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    if (!allReels.length) return;
-    const newIdx = currentReelIndex > 0 ? currentReelIndex - 1 : allReels.length - 1;
-    setSelectedVideo(allReels[newIdx]);
+    if (!previewItems.length) return;
+    const newIdx = currentIndex > 0 ? currentIndex - 1 : previewItems.length - 1;
+    setSelectedVideo(previewItems[newIdx]);
     setIsPlaying(true);
     setVideoProgress(0);
   };
 
   const handleNextReel = (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    if (!allReels.length) return;
-    const newIdx = currentReelIndex < allReels.length - 1 ? currentReelIndex + 1 : 0;
-    setSelectedVideo(allReels[newIdx]);
+    if (!previewItems.length) return;
+    const newIdx = currentIndex < previewItems.length - 1 ? currentIndex + 1 : 0;
+    setSelectedVideo(previewItems[newIdx]);
     setIsPlaying(true);
     setVideoProgress(0);
   };
@@ -86,18 +106,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
     if (!vid || !vid.duration) return;
     setVideoProgress((vid.currentTime / vid.duration) * 100);
   };
-
-  // Showcase a premier mix of real salon reels and signature transformations
-  const previewItems: GalleryItem[] = [
-    GALLERY_ITEMS.find(i => i.id === '12'), // Reel 1: Artisan Scissor & Crop Styling
-    GALLERY_ITEMS.find(i => i.id === '13'), // Reel 2: Precision Fade & Crisp Edge
-    GALLERY_ITEMS.find(i => i.id === '14'), // Reel 3: Bespoke Hair Transformation
-    GALLERY_ITEMS.find(i => i.id === '1'),  // Photo 1: Signature Shear Architecture
-    GALLERY_ITEMS.find(i => i.id === '15'), // Reel 4: Hot Towel Beard Sculpting
-    GALLERY_ITEMS.find(i => i.id === '3'),  // Photo 3: Modern Texture & Fade
-    GALLERY_ITEMS.find(i => i.id === '16'), // Reel 5: Keratin Smoothing & Glass Finish
-    GALLERY_ITEMS.find(i => i.id === '2'),  // Photo 2: Master Beard Sculpting
-  ].filter(Boolean) as GalleryItem[];
 
   const checkScroll = () => {
     if (!scrollContainerRef.current) return;
@@ -206,13 +214,9 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
             <div
               key={item.id}
               onClick={() => {
-                if (item.isVideo) {
-                  setSelectedVideo(item);
-                }
+                setSelectedVideo(item);
               }}
-              className={`relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-card shadow-2xl transition-all duration-500 hover:border-bronze ${
-                item.isVideo ? 'cursor-pointer' : ''
-              }`}
+              className="relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-card shadow-2xl transition-all duration-500 hover:border-bronze cursor-pointer"
             >
               <Image
                 src={item.image}
@@ -291,28 +295,40 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
                 style={{ backgroundImage: `url(${selectedVideo.image})` }}
               />
 
-              {/* Video Element */}
-              <video
-                ref={videoRef}
-                key={selectedVideo.id}
-                src={selectedVideo.videoUrl}
-                poster={selectedVideo.image}
-                playsInline
-                autoPlay
-                muted={isMuted}
-                loop
-                onTimeUpdate={handleTimeUpdate}
-                onClick={togglePlay}
-                className="absolute inset-0 h-full w-full object-cover cursor-pointer z-0"
-              />
-
-              {/* Play/Pause Animated Center Feedback Icon */}
-              {showPlayIcon && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-in zoom-in duration-150">
-                  <div className="h-20 w-20 rounded-full bg-black/60 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl">
-                    {isPlaying ? <Play className="h-9 w-9 fill-current ml-1" /> : <Pause className="h-9 w-9 fill-current" />}
-                  </div>
-                </div>
+              {/* Media Content: Video or High-Res Image */}
+              {selectedVideo.isVideo && selectedVideo.videoUrl ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    key={selectedVideo.id}
+                    src={selectedVideo.videoUrl}
+                    poster={selectedVideo.image}
+                    playsInline
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    onTimeUpdate={handleTimeUpdate}
+                    onClick={togglePlay}
+                    className="absolute inset-0 h-full w-full object-cover cursor-pointer z-0"
+                  />
+                  {/* Play/Pause Animated Center Feedback Icon */}
+                  {showPlayIcon && (
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-in zoom-in duration-150">
+                      <div className="h-20 w-20 rounded-full bg-black/60 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl">
+                        {isPlaying ? <Play className="h-9 w-9 fill-current ml-1" /> : <Pause className="h-9 w-9 fill-current" />}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Image
+                  src={selectedVideo.image}
+                  alt={selectedVideo.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  priority
+                  className="absolute inset-0 h-full w-full object-cover z-0"
+                />
               )}
 
               {/* Top Floating Glass Header Bar */}
@@ -320,31 +336,33 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
                 <div className="flex items-center gap-2 bg-black/55 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full shadow-lg">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-[11px] font-mono uppercase text-white/95 font-bold tracking-wider">
-                    APSARA REEL
+                    {selectedVideo.isVideo ? 'APSARA REEL' : 'APSARA LOOKBOOK'}
                   </span>
                   <span className="text-white/30 text-[10px]">•</span>
                   <span className="text-[11px] font-mono text-bronze font-semibold">
-                    {currentReelIndex >= 0 ? `${currentReelIndex + 1}/${allReels.length}` : ''}
+                    {currentIndex >= 0 ? `${currentIndex + 1}/${previewItems.length}` : ''}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* Sound Toggle (Mute/Unmute) */}
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    className="h-9 w-9 rounded-full bg-black/55 hover:bg-black/85 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 hover:text-white transition-all shadow-lg cursor-pointer"
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                  >
-                    {isMuted ? <VolumeX className="h-4 w-4 text-white/70" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
-                  </button>
+                  {/* Sound Toggle (Shown only for videos) */}
+                  {selectedVideo.isVideo && (
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="h-9 w-9 rounded-full bg-black/55 hover:bg-black/85 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 hover:text-white transition-all shadow-lg cursor-pointer"
+                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    >
+                      {isMuted ? <VolumeX className="h-4 w-4 text-white/70" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
+                    </button>
+                  )}
 
                   {/* Close Modal Button */}
                   <button
                     type="button"
                     onClick={() => setSelectedVideo(null)}
                     className="h-9 w-9 rounded-full bg-black/55 hover:bg-black/85 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 hover:text-white transition-all shadow-lg cursor-pointer"
-                    aria-label="Close video"
+                    aria-label="Close modal"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -353,13 +371,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking })
 
               {/* Bottom Floating Glass Card & Controls */}
               <div className="relative z-20 pt-16 px-4 pb-5 bg-gradient-to-t from-black/95 via-black/75 to-transparent space-y-3 pointer-events-auto">
-                {/* Thin Video Scrubbing Progress Bar */}
-                <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-bronze transition-all duration-100 ease-linear"
-                    style={{ width: `${videoProgress}%` }}
-                  />
-                </div>
+                {/* Thin Video Scrubbing Progress Bar (Videos only) */}
+                {selectedVideo.isVideo && (
+                  <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-bronze transition-all duration-100 ease-linear"
+                      style={{ width: `${videoProgress}%` }}
+                    />
+                  </div>
+                )}
 
                 {/* Title & Description (Full, Readable, Luxury Typography) */}
                 <div className="space-y-1 text-left">

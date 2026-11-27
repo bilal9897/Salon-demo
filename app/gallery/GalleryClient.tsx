@@ -100,7 +100,11 @@ export default function GalleryClient() {
   return (
     <main className="min-h-screen bg-[#0e0e10] text-foreground relative selection:bg-accent selection:text-background pb-12">
       {/* Top Header: [← Back]  Apsara.  [Book] */}
-      <header className="sticky top-0 z-40 bg-[#0e0e10]/90 backdrop-blur-xl border-b border-white/5 px-4 py-3 sm:px-6">
+      <header
+        className={`sticky top-0 z-40 bg-[#0e0e10]/90 backdrop-blur-xl border-b border-white/5 px-4 py-3 sm:px-6 transition-all duration-300 ${
+          activeLightboxIndex !== null ? 'opacity-0 -translate-y-8 pointer-events-none' : 'opacity-100 translate-y-0'
+        }`}
+      >
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link
             href="/"
@@ -195,9 +199,9 @@ export default function GalleryClient() {
         <Footer onOpenBooking={() => setIsBookingOpen(true)} />
       </div>
 
-      {/* Google Reviews Pop Button */}
+      {/* Google Reviews Pop Button: Hidden when full-screen image/video lightbox or modal is open */}
       <GoogleReviewButton
-        isVisible={true}
+        isVisible={activeLightboxIndex === null && !isReviewOpen && !isBookingOpen}
         onClick={() => setIsReviewOpen(true)}
       />
 

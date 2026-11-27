@@ -19,9 +19,12 @@ import { Footer } from '@/components/barbershop/Footer';
 export default function Home() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isReviewOpen, setIsReviewOpen] = useState(false);
+  const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [isInHero, setIsInHero] = useState(true);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [selectedBarberId, setSelectedBarberId] = useState<string | null>(null);
+
+  const isAnyModalOpen = isMediaModalOpen || isBookingOpen || isReviewOpen;
 
   const handleOpenBooking = () => {
     setIsBookingOpen(true);
@@ -40,7 +43,10 @@ export default function Home() {
   return (
     <main id="top" className="relative min-h-screen bg-background text-foreground">
       <AuraBackground />
-      <Header onOpenBooking={handleOpenBooking} />
+      <Header
+        onOpenBooking={handleOpenBooking}
+        isHidden={isAnyModalOpen}
+      />
 
       {/* Cinematic Hero Video Scrub Section */}
       <ScrollHeroVideo
@@ -61,7 +67,10 @@ export default function Home() {
       <BarbersSection onSelectBarber={handleSelectBarber} />
 
       {/* Visual Proof / Gallery */}
-      <GallerySection onOpenBooking={handleOpenBooking} />
+      <GallerySection
+        onOpenBooking={handleOpenBooking}
+        onModalStateChange={setIsMediaModalOpen}
+      />
 
       {/* Real Auto-Rotating Client Reviews - Directly before Footer */}
       <ReviewsSection />
@@ -72,12 +81,12 @@ export default function Home() {
       {/* Modern iOS Floating Dual Bottom Action Bar: Shown ONLY in Hero */}
       <FloatingBottomBar
         onOpenBooking={handleOpenBooking}
-        isVisible={isInHero}
+        isVisible={isInHero && !isAnyModalOpen}
       />
 
-      {/* Google Reviews Pop Button: Pops in AFTER Hero */}
+      {/* Google Reviews Pop Button: Pops in AFTER Hero and hides during any modal */}
       <GoogleReviewButton
-        isVisible={!isInHero}
+        isVisible={!isInHero && !isAnyModalOpen}
         onClick={() => setIsReviewOpen(true)}
       />
 

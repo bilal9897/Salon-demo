@@ -7,9 +7,10 @@ import { BRAND_CONFIG } from '@/lib/data';
 
 interface HeaderProps {
   onOpenBooking: () => void;
+  isHidden?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -21,10 +22,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <>
       {/* Ultra-Slim iOS Floating Capsule Header */}
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300">
+      <header
+        className={`fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300 ${
+          isHidden ? 'opacity-0 -translate-y-8 pointer-events-none' : 'opacity-100 translate-y-0'
+        }`}
+      >
         <div
           className={`pointer-events-auto w-full max-w-4xl rounded-full ios-glass-capsule px-3 py-1.5 sm:px-4 sm:py-2 flex items-center justify-between transition-all duration-300 ${
             scrolled ? 'scale-[0.98] shadow-2xl' : 'scale-100'
@@ -131,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
 
       {/* iOS-Style Glass Dropdown Menu Sheet */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-4 top-16 sm:top-20 z-50 mx-auto max-w-md rounded-3xl ios-glass-capsule p-5 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-300">
+        <div className="fixed inset-x-4 top-16 sm:top-20 z-50 mx-auto max-w-md !rounded-3xl bg-[#141416]/95 backdrop-blur-2xl border border-white/15 p-5 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-300 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <img
@@ -142,8 +159,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               <span className="eyebrow text-bronze text-[10px]">APSARA SALON MENU</span>
             </div>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-1 text-muted-foreground hover:text-foreground"
+              className="p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+              aria-label="Close menu"
             >
               <X className="h-4 w-4" />
             </button>
@@ -184,14 +203,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             </Link>
           </div>
 
-          <div className="pt-2 border-t border-white/10 space-y-2">
+          <div className="pt-2 border-t border-white/10">
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenBooking();
               }}
-              className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold hover:border-bronze shadow-md group"
+              className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold hover:border-bronze shadow-md group cursor-pointer"
             >
               <span>Book Appointment at Apsara</span>
               <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
