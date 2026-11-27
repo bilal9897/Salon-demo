@@ -296,7 +296,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         </div>
 
         {/* CONTACT / Find us Section - Inspired by Luxury Studio Layout */}
-        <div className="space-y-6 pt-4">
+        <div id="contact" className="space-y-6 pt-4 scroll-mt-24">
           {/* Section Header */}
           <div className="space-y-2">
             <span className="text-[11px] font-mono tracking-[0.25em] text-bronze uppercase font-semibold block">

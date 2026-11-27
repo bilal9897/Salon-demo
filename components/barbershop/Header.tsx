@@ -31,7 +31,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
           }`}
         >
           {/* Left Brand: Silver Laurel Emblem + Apsara Salon */}
-          <Link href="#top" className="flex items-center gap-2.5 group" aria-label="Apsara Salon home">
+          <Link
+            href="/"
+            onClick={(e) => {
+              if (typeof window !== 'undefined' && window.location.pathname === '/') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center gap-2.5 group"
+            aria-label="Apsara Salon home"
+          >
             {/* Elegant Silver Laurel Wreath Emblem */}
             <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white/5 border border-white/10 p-0.5 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-bronze/40 transition-all shadow-md">
               <img
@@ -53,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
           {/* Center Navigation Links (Hidden on small screens) */}
           <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-[11px]">
             <Link
-              href="#club"
+              href="/#club"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
             >
               ABOUT
@@ -65,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               SERVICES
             </Link>
             <Link
-              href="#barbers"
+              href="/#barbers"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
             >
               STYLISTS
@@ -82,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* 1. Saloon Location Pin */}
             <a
-              href="#contact"
+              href="/#contact"
               className="ios-glass-btn-circle hidden sm:flex"
               title="Saloon Location & Studio"
               aria-label="Location"
@@ -141,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
 
           <div className="flex flex-col space-y-2 font-mono text-xs">
             <Link
-              href="#club"
+              href="/#club"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >
@@ -157,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
-              href="#barbers"
+              href="/#barbers"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >

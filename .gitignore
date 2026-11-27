@@ -24,6 +24,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# build info
+*.tsbuildinfo
+
 # OS files
 .DS_Store
 Thumbs.db

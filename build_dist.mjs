@@ -46,6 +46,14 @@ if (fs.existsSync('public/_redirects')) {
   fs.copyFileSync('public/_redirects', path.join(distDir, '_redirects'));
   console.log('✓ Copied public/_redirects -> dist/_redirects');
 }
+if (fs.existsSync('public/robots.txt')) {
+  fs.copyFileSync('public/robots.txt', path.join(distDir, 'robots.txt'));
+  console.log('✓ Copied public/robots.txt -> dist/robots.txt');
+}
+if (fs.existsSync('public/sitemap.xml')) {
+  fs.copyFileSync('public/sitemap.xml', path.join(distDir, 'sitemap.xml'));
+  console.log('✓ Copied public/sitemap.xml -> dist/sitemap.xml');
+}
 
 // 3. Copy Next.js prerendered production output
 console.log('3. Copying Next.js prerendered output...');

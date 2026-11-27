@@ -48,7 +48,6 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://barbershoptemplatepd.lovable.app" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-background">
         {children}

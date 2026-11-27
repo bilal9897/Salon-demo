@@ -39,6 +39,17 @@ export default function ServicesClient() {
     { id: 'beard', label: 'Beard & Shave' },
   ];
 
+  // Auto-select category if URL contains a category hash (e.g. /services#hair-cut)
+  React.useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const hash = window.location.hash.replace('#', '');
+      const valid = categories.find(c => c.id === hash);
+      if (valid) {
+        setSelectedCategory(valid.id);
+      }
+    }
+  }, []);
+
   const filteredServices = useMemo(() => {
     return SERVICES.filter(svc => {
       const matchesCategory = selectedCategory === 'all' || svc.category === selectedCategory;
@@ -131,13 +142,14 @@ export default function ServicesClient() {
           </div>
 
           {/* Category Selector Pills */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div id="categories" className="flex flex-wrap items-center gap-2 scroll-mt-28">
             <Filter className="h-4 w-4 text-muted-foreground mr-1 shrink-0" />
             {categories.map(cat => (
               <button
                 key={cat.id}
+                id={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all ${
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all scroll-mt-32 ${
                   selectedCategory === cat.id
                     ? 'border border-bronze bg-elevated text-foreground font-bold shadow-md'
                     : 'text-muted-foreground hover:text-foreground hover:bg-white/5 border border-white/5'

@@ -3,19 +3,19 @@ import ServicesClient from './ServicesClient';
 import { SERVICES } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Services & Pricing Menu | Apsara Saloon',
-  description: 'Complete salon services and pricing menu for Apsara Saloon. Transparent prices for precision haircuts, master skin fades, balayage hair color, keratin smoothing, deep facials, and hot towel beard sculpting.',
+  title: 'Services & Pricing Menu | Apsara Salon (Unisex)',
+  description: 'Complete salon services and pricing menu for Apsara Salon. Transparent prices for precision haircuts, master skin fades, balayage hair color, keratin smoothing, deep facials, and hot towel beard sculpting.',
   openGraph: {
-    title: 'Services & Pricing Menu | Apsara Saloon',
-    description: 'Explore all haircuts, hair color, treatments, facials, and beard sculpting services with upfront pricing at Apsara Saloon.',
-    url: 'https://apsarasaloon.com/services',
-    siteName: 'APSARA SALOON',
+    title: 'Services & Pricing Menu | Apsara Salon (Unisex)',
+    description: 'Explore all haircuts, hair color, treatments, facials, and beard sculpting services with upfront pricing at Apsara Salon.',
+    url: 'https://apsarasalon.in/services',
+    siteName: 'APSARA SALON',
     images: [
       {
         url: '/images/apsara-logo-full.webp',
         width: 1200,
         height: 800,
-        alt: 'Apsara Saloon Services and Pricing Menu',
+        alt: 'Apsara Salon Services and Pricing Menu',
       },
     ],
     locale: 'en_US',
@@ -27,9 +27,9 @@ export default function ServicesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
-    name: 'Apsara Saloon',
+    name: 'Apsara Salon (Unisex) & Academy',
     description: 'Luxury hair, color, skin treatment, and grooming studio.',
-    url: 'https://apsarasaloon.com/services',
+    url: 'https://apsarasalon.in/services',
     telephone: '099110 11193',
     priceRange: '₹₹',
     address: {
@@ -52,7 +52,7 @@ export default function ServicesPage() {
           category: svc.categoryLabel,
         },
         price: svc.price,
-        priceCurrency: 'USD',
+        priceCurrency: 'INR',
         availability: 'https://schema.org/InStock',
       })),
     },

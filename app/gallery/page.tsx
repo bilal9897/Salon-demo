@@ -2,19 +2,19 @@ import type { Metadata } from 'next';
 import GalleryClient from './GalleryClient';
 
 export const metadata: Metadata = {
-  title: 'Lookbook & Style Gallery | Apsara Saloon',
-  description: 'Explore the official Apsara Saloon style gallery. High-resolution portfolio of precision skin fades, beard sculpting, custom hair color, and luxury salon studio atmosphere.',
+  title: 'Lookbook & Style Gallery | Apsara Salon (Unisex)',
+  description: 'Explore the official Apsara Salon style gallery. High-resolution portfolio of precision skin fades, beard sculpting, custom hair color, and luxury salon studio atmosphere.',
   openGraph: {
-    title: 'Lookbook & Style Gallery | Apsara Saloon',
-    description: 'Explore the official Apsara Saloon style gallery. High-resolution portfolio of precision skin fades, beard sculpting, and hair transformations.',
-    url: 'https://apsarasaloon.com/gallery',
-    siteName: 'APSARA SALOON',
+    title: 'Lookbook & Style Gallery | Apsara Salon (Unisex)',
+    description: 'Explore the official Apsara Salon style gallery. High-resolution portfolio of precision skin fades, beard sculpting, and hair transformations.',
+    url: 'https://apsarasalon.in/gallery',
+    siteName: 'APSARA SALON',
     images: [
       {
         url: '/images/apsara-logo-full.webp',
         width: 1200,
         height: 800,
-        alt: 'Apsara Saloon Signature Style Portfolio',
+        alt: 'Apsara Salon Signature Style Portfolio',
       },
     ],
     locale: 'en_US',
@@ -26,9 +26,9 @@ export default function GalleryPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
-    name: 'Apsara Saloon Official Style Lookbook',
+    name: 'Apsara Salon Official Style Lookbook',
     description: 'Professional portfolio of hair transformations, skin fades, and studio atmosphere.',
-    url: 'https://apsarasaloon.com/gallery',
+    url: 'https://apsarasalon.in/gallery',
     publisher: {
       '@type': 'BeautySalon',
       name: 'Apsara Salon (Unisex) & Academy',
