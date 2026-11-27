@@ -124,7 +124,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
           </div>
 
           <a
-            href={BRAND_CONFIG.mapsUrl}
+            href={BRAND_CONFIG.reviewUrl}
             target="_blank"
             rel="noreferrer"
             className="ios-btn-dark-pill !py-1.5 !px-3.5 text-xs font-semibold hover:border-bronze flex items-center gap-1.5 shrink-0 shadow-md"
@@ -183,7 +183,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
         {/* Action Buttons Footer */}
         <div className="pt-2 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
           <a
-            href={BRAND_CONFIG.mapsUrl}
+            href={BRAND_CONFIG.reviewUrl}
             target="_blank"
             rel="noreferrer"
             className="ios-btn-dark-pill flex-1 !py-3 !px-4 text-xs font-semibold justify-center hover:border-bronze flex items-center gap-2 shadow-lg"

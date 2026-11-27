@@ -150,13 +150,13 @@ export const ReviewsSection: React.FC = () => {
           {/* Controls: Prev/Next Buttons + Direct Google Review Link */}
           <div className="flex items-center gap-3">
             <a
-              href={BRAND_CONFIG.mapsUrl}
+              href={BRAND_CONFIG.reviewUrl}
               target="_blank"
               rel="noreferrer"
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-all shadow-sm"
             >
               <GoogleLogoIcon className="h-3.5 w-3.5" />
-              <span>Google Profile</span>
+              <span>Review on Google</span>
               <ExternalLink className="h-3 w-3 text-[#d4d8de]" />
             </a>
 

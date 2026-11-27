@@ -5,14 +5,87 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { GALLERY_ITEMS } from '@/lib/data';
 import { GalleryItem } from '@/lib/types';
-import { ChevronLeft, ChevronRight, ArrowRight, Play, X, Film, Sparkles } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Play,
+  Pause,
+  X,
+  Volume2,
+  VolumeX,
+  Calendar,
+} from 'lucide-react';
 
-export const GallerySection: React.FC = () => {
+interface GallerySectionProps {
+  onOpenBooking?: () => void;
+}
+
+export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenBooking }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedVideo, setSelectedVideo] = useState<GalleryItem | null>(null);
+
+  // Video Reel Player State
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [showPlayIcon, setShowPlayIcon] = useState(false);
+
+  const allReels = GALLERY_ITEMS.filter(i => i.isVideo);
+  const currentReelIndex = selectedVideo
+    ? allReels.findIndex(i => i.id === selectedVideo.id)
+    : -1;
+
+  const handlePrevReel = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!allReels.length) return;
+    const newIdx = currentReelIndex > 0 ? currentReelIndex - 1 : allReels.length - 1;
+    setSelectedVideo(allReels[newIdx]);
+    setIsPlaying(true);
+    setVideoProgress(0);
+  };
+
+  const handleNextReel = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!allReels.length) return;
+    const newIdx = currentReelIndex < allReels.length - 1 ? currentReelIndex + 1 : 0;
+    setSelectedVideo(allReels[newIdx]);
+    setIsPlaying(true);
+    setVideoProgress(0);
+  };
+
+  const togglePlay = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+    setShowPlayIcon(true);
+    setTimeout(() => setShowPlayIcon(false), 600);
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsMuted(vid.muted);
+  };
+
+  const handleTimeUpdate = () => {
+    const vid = videoRef.current;
+    if (!vid || !vid.duration) return;
+    setVideoProgress((vid.currentTime / vid.duration) * 100);
+  };
 
   // Showcase a premier mix of real salon reels and signature transformations
   const previewItems: GalleryItem[] = [
@@ -176,64 +249,166 @@ export const GallerySection: React.FC = () => {
         </div>
       </div>
 
-      {/* Landing Page Video Lightbox Player Modal */}
+      {/* Immersive Instagram Reels / TikTok Luxury Video Player Modal */}
       {selectedVideo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selectedVideo.title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-2xl animate-in fade-in duration-200"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-6 bg-black/95 backdrop-blur-2xl animate-in fade-in duration-200"
           onClick={() => setSelectedVideo(null)}
         >
-          <div
-            onClick={e => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-3xl border border-white/20 bg-[#121215]/95 shadow-[0_25px_80px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
-          >
-            {/* Header bar */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-bronze uppercase bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
-                  {selectedVideo.tag} • REEL
-                </span>
-                <span className="font-archivo text-xs sm:text-sm text-white font-bold truncate max-w-[220px]">
-                  {selectedVideo.title}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedVideo(null)}
-                className="h-8 w-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition-all cursor-pointer"
-                aria-label="Close video"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+          {/* Outer Centered Wrapper with Floating Desktop Prev / Next Buttons */}
+          <div className="relative flex items-center justify-center w-full max-w-[420px] h-[88vh] sm:h-[86vh] max-h-[820px]">
+            {/* Desktop Left Prev Arrow */}
+            <button
+              type="button"
+              onClick={handlePrevReel}
+              className="hidden md:flex absolute -left-16 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/70 hover:bg-black/95 border border-white/20 text-white items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-2xl z-30 cursor-pointer"
+              aria-label="Previous reel"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
 
-            {/* Video Player */}
-            <div className="relative aspect-[9/16] max-h-[68vh] w-full bg-black flex items-center justify-center overflow-hidden">
+            {/* Desktop Right Next Arrow */}
+            <button
+              type="button"
+              onClick={handleNextReel}
+              className="hidden md:flex absolute -right-16 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/70 hover:bg-black/95 border border-white/20 text-white items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-2xl z-30 cursor-pointer"
+              aria-label="Next reel"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+
+            {/* Smartphone Aspect 9:16 Frame */}
+            <div
+              onClick={e => e.stopPropagation()}
+              className="relative w-full h-full rounded-[28px] sm:rounded-[32px] border border-white/20 bg-black shadow-[0_25px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col justify-between select-none animate-in zoom-in-95 duration-200"
+            >
+              {/* Ambient Blurry Poster Glow behind video (Zero dead black bars) */}
+              <div
+                className="absolute inset-0 bg-cover bg-center filter blur-3xl scale-125 opacity-40 pointer-events-none"
+                style={{ backgroundImage: `url(${selectedVideo.image})` }}
+              />
+
+              {/* Video Element */}
               <video
+                ref={videoRef}
+                key={selectedVideo.id}
                 src={selectedVideo.videoUrl}
                 poster={selectedVideo.image}
-                controls
-                autoPlay
                 playsInline
-                className="h-full w-full object-contain"
+                autoPlay
+                muted={isMuted}
+                loop
+                onTimeUpdate={handleTimeUpdate}
+                onClick={togglePlay}
+                className="absolute inset-0 h-full w-full object-cover cursor-pointer z-0"
               />
-            </div>
 
-            {/* Bottom Actions */}
-            <div className="p-4 border-t border-white/10 bg-white/[0.02] flex items-center justify-between gap-3 shrink-0">
-              <p className="font-sans text-xs text-neutral-400 truncate flex-1">
-                {selectedVideo.desc}
-              </p>
-              <Link
-                href="/gallery"
-                onClick={() => setSelectedVideo(null)}
-                className="text-xs font-mono text-bronze hover:underline shrink-0 flex items-center gap-1 font-semibold"
-              >
-                <span>Full Gallery</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
+              {/* Play/Pause Animated Center Feedback Icon */}
+              {showPlayIcon && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-in zoom-in duration-150">
+                  <div className="h-20 w-20 rounded-full bg-black/60 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl">
+                    {isPlaying ? <Play className="h-9 w-9 fill-current ml-1" /> : <Pause className="h-9 w-9 fill-current" />}
+                  </div>
+                </div>
+              )}
+
+              {/* Top Floating Glass Header Bar */}
+              <div className="relative z-20 pt-4 px-4 pb-12 bg-gradient-to-b from-black/90 via-black/45 to-transparent flex items-center justify-between pointer-events-auto">
+                <div className="flex items-center gap-2 bg-black/55 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full shadow-lg">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-[11px] font-mono uppercase text-white/95 font-bold tracking-wider">
+                    APSARA REEL
+                  </span>
+                  <span className="text-white/30 text-[10px]">•</span>
+                  <span className="text-[11px] font-mono text-bronze font-semibold">
+                    {currentReelIndex >= 0 ? `${currentReelIndex + 1}/${allReels.length}` : ''}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {/* Sound Toggle (Mute/Unmute) */}
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    className="h-9 w-9 rounded-full bg-black/55 hover:bg-black/85 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 hover:text-white transition-all shadow-lg cursor-pointer"
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                  >
+                    {isMuted ? <VolumeX className="h-4 w-4 text-white/70" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
+                  </button>
+
+                  {/* Close Modal Button */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideo(null)}
+                    className="h-9 w-9 rounded-full bg-black/55 hover:bg-black/85 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 hover:text-white transition-all shadow-lg cursor-pointer"
+                    aria-label="Close video"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Bottom Floating Glass Card & Controls */}
+              <div className="relative z-20 pt-16 px-4 pb-5 bg-gradient-to-t from-black/95 via-black/75 to-transparent space-y-3 pointer-events-auto">
+                {/* Thin Video Scrubbing Progress Bar */}
+                <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-bronze transition-all duration-100 ease-linear"
+                    style={{ width: `${videoProgress}%` }}
+                  />
+                </div>
+
+                {/* Title & Description (Full, Readable, Luxury Typography) */}
+                <div className="space-y-1 text-left">
+                  <div className="inline-block px-2 py-0.5 rounded-full bg-bronze/20 border border-bronze/40 text-[10px] font-mono text-bronze font-semibold uppercase tracking-wider mb-1">
+                    {selectedVideo.tag}
+                  </div>
+                  <h3 className="font-archivo text-base sm:text-lg font-bold text-white tracking-wide drop-shadow-md leading-snug">
+                    {selectedVideo.title}
+                  </h3>
+                  <p className="font-sans text-xs text-white/80 line-clamp-2 leading-relaxed drop-shadow-sm">
+                    {selectedVideo.desc}
+                  </p>
+                </div>
+
+                {/* Action Row: Book Style + Full Gallery */}
+                <div className="flex items-center gap-2 pt-1">
+                  {onOpenBooking ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedVideo(null);
+                        onOpenBooking();
+                      }}
+                      className="flex-1 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] hover:brightness-110 active:scale-95 text-black font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
+                    >
+                      <Calendar className="h-3.5 w-3.5" />
+                      <span>Book This Style</span>
+                    </button>
+                  ) : (
+                    <Link
+                      href="/#services"
+                      onClick={() => setSelectedVideo(null)}
+                      className="flex-1 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] hover:brightness-110 active:scale-95 text-black font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xl transition-all"
+                    >
+                      <Calendar className="h-3.5 w-3.5" />
+                      <span>Book Service</span>
+                    </Link>
+                  )}
+
+                  <Link
+                    href="/gallery"
+                    onClick={() => setSelectedVideo(null)}
+                    className="bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 active:scale-95 text-white text-xs py-2.5 px-3.5 rounded-xl flex items-center justify-center gap-1.5 font-semibold transition-all shadow-md shrink-0"
+                  >
+                    <span>Lookbook</span>
+                    <ArrowRight className="h-3 w-3 text-bronze" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import NextImage from 'next/image';
 import { ArrowDown } from 'lucide-react';
 import { VIDEO_CONFIG, BRAND_CONFIG } from '@/lib/data';
 
@@ -220,7 +221,18 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             beat1Active ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
           }`}
         >
-          <span className="eyebrow mb-4 text-bronze">
+          {/* Apsara Salon Official Laurel Emblem Logo */}
+          <div className="mb-3 sm:mb-4 relative h-14 w-14 sm:h-18 sm:w-18 md:h-20 md:w-20 drop-shadow-[0_4px_24px_rgba(212,175,55,0.45)]">
+            <NextImage
+              src="/images/apsara-logo-icon.webp"
+              alt="Apsara Salon Logo"
+              fill
+              className="object-contain filter brightness-110 drop-shadow-md"
+              priority
+            />
+          </div>
+
+          <span className="eyebrow mb-3 sm:mb-4 text-bronze tracking-[0.25em]">
             {VIDEO_CONFIG.beats.entrance.label}
           </span>
           <h1 className="display text-6xl sm:text-8xl md:text-9xl tracking-tight text-foreground">

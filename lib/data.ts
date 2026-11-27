@@ -17,7 +17,7 @@ export const BRAND_CONFIG = {
   address: 'Shop No-5B, Singh Marg, 20, Sardar Kulbir Marg, near Lenskart, Kasak, New Industrial Twp 5, NIT, Faridabad, Haryana 121001',
   shortAddress: 'Shop 5B/20, NIT 5, near Lenskart, Faridabad, Haryana 121001',
   mapsUrl: 'https://www.google.com/maps/place/apsara+salon+unisex+delhi+faridabad/data=!4m2!3m1!1s0x390cdc34a9074f89:0xc5327d29e3055434',
-  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJCU8HqTTPDDkRNETl4yl9MsU',
+  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJiU8HqTTcDDkRNFQF4yl9MsU',
   googleRating: 4.6,
   googleReviewCount: 78,
   hoursStatus: 'Open · Closes 9:00 PM',

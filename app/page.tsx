@@ -61,7 +61,7 @@ export default function Home() {
       <BarbersSection onSelectBarber={handleSelectBarber} />
 
       {/* Visual Proof / Gallery */}
-      <GallerySection />
+      <GallerySection onOpenBooking={handleOpenBooking} />
 
       {/* Real Auto-Rotating Client Reviews - Directly before Footer */}
       <ReviewsSection />
