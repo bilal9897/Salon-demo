@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js build
+/.next/
+/out/
+
+# temp archives
+dist.zip
+/_reference/
+
+# local env files
+.env*.local
+
+# cloudflare & vercel
+.wrangler/
+.vercel/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

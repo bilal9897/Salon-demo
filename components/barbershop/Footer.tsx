@@ -1,0 +1,548 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ArrowUpRight,
+  CheckCircle2,
+  Sparkles,
+  ArrowUp,
+  Star,
+  User,
+  Calendar,
+  ChevronDown,
+  Navigation
+} from 'lucide-react';
+import { BRAND_CONFIG, SERVICES } from '@/lib/data';
+import { GoogleLogoIcon } from './GoogleReviewButton';
+
+export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.456 5.711 1.456h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+);
+
+export const GreenWhatsAppIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="#25D366">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.456 5.711 1.456h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+);
+
+export const PinkInstagramIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="#E1306C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+export const InstagramColorIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ig-real-gradient" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#feda75" />
+        <stop offset="25%" stopColor="#fa7e1e" />
+        <stop offset="50%" stopColor="#d62976" />
+        <stop offset="75%" stopColor="#962fbf" />
+        <stop offset="100%" stopColor="#4f5bd5" />
+      </linearGradient>
+    </defs>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" fill="url(#ig-real-gradient)" />
+    <path
+      d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4z"
+      fill="#ffffff"
+    />
+    <circle cx="16.5" cy="7.5" r="1.1" fill="#ffffff" />
+  </svg>
+);
+
+interface FooterProps {
+  onOpenBooking?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    service: '',
+    date: '',
+    time: '',
+    message: '',
+  });
+
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const { name, phone, service, date, time, message } = formData;
+    
+    const lines = [
+      '✨ *Appointment Booking Request — Apsara Salon (Unisex)* ✨',
+      '',
+      `👤 *Name:* ${name.trim() || 'Guest'}`,
+      `📞 *Phone:* ${phone.trim() || 'Not specified'}`,
+      `✂️ *Service:* ${service || 'General Hair & Beauty Consultation'}`,
+      `📅 *Date:* ${date || 'Earliest Available'}`,
+      `⏰ *Time:* ${time || 'Flexible'}`,
+      message.trim() ? `💬 *Preferences / Notes:* ${message.trim()}` : null,
+      '',
+      '📍 *Location:* Apsara Salon, Shop 5B/20, NIT 5, Faridabad',
+      '🔗 _Sent via Apsara Salon Website_',
+    ].filter(Boolean);
+
+    const waText = encodeURIComponent(lines.join('\n'));
+    const waUrl = `https://wa.me/919911011193?text=${waText}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="relative z-10 border-t border-border/40 bg-[#0a0a0c] text-foreground pt-12 sm:pt-16 md:pt-20 pb-28 sm:pb-16 px-4 sm:px-8 md:px-16 overflow-hidden">
+      {/* Subtle background ambient glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-bronze/5 blur-[120px] pointer-events-none rounded-full" />
+
+      <div className="mx-auto max-w-7xl space-y-12 sm:space-y-16 relative">
+        {/* WhatsApp Direct Appointment Booking Form */}
+        <div className="max-w-xl mx-auto w-full">
+          <form
+            onSubmit={handleWhatsAppSubmit}
+            className="rounded-[28px] sm:rounded-3xl border border-white/10 bg-[#141416]/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 shadow-2xl space-y-4"
+          >
+            {/* YOUR NAME */}
+            <div className="space-y-1.5">
+              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                YOUR NAME
+              </label>
+              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
+                <User className="h-4 w-4 text-neutral-400 shrink-0" />
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="Full Name"
+                  className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-3"
+                />
+              </div>
+            </div>
+
+            {/* PHONE NUMBER */}
+            <div className="space-y-1.5">
+              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                PHONE NUMBER
+              </label>
+              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
+                <Phone className="h-4 w-4 text-neutral-400 shrink-0" />
+                <input
+                  type="tel"
+                  required
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="+91 98765 43210"
+                  className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-3 font-mono"
+                />
+              </div>
+            </div>
+
+            {/* SELECT SERVICE */}
+            <div className="space-y-1.5">
+              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                SELECT SERVICE
+              </label>
+              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
+                <select
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="w-full bg-transparent text-sm text-white focus:outline-none appearance-none cursor-pointer pr-6 [&>option]:bg-[#141416] [&>option]:text-white"
+                >
+                  <option value="" className="text-neutral-500">Choose a service</option>
+                  <option value="Signature Haircut & Styling">Signature Haircut &amp; Styling</option>
+                  <option value="Skin Fade & Taper">Skin Fade &amp; Taper</option>
+                  <option value="Hot Towel Beard Shave">Hot Towel Beard Shave</option>
+                  <option value="Keratin Therapy & Smoothening">Keratin Therapy &amp; Smoothening</option>
+                  <option value="Hair Spa & Scalp Therapy">Hair Spa &amp; Scalp Therapy</option>
+                  <option value="Custom Color & Highlights">Custom Color &amp; Highlights</option>
+                  <option value="Hydra-Glow Facial & Clean-up">Hydra-Glow Facial &amp; Clean-up</option>
+                  <option value="Bridal / Groom Makeover">Bridal / Groom Makeover</option>
+                </select>
+                <ChevronDown className="h-4 w-4 text-neutral-400 pointer-events-none absolute right-4" />
+              </div>
+            </div>
+
+            {/* DATE & TIME (2 Columns) */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {/* DATE */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                  DATE
+                </label>
+                <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-3.5 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
+                  <Calendar className="h-4 w-4 text-neutral-400 shrink-0" />
+                  <input
+                    type={formData.date ? "date" : "text"}
+                    onFocus={(e) => (e.target.type = "date")}
+                    onBlur={(e) => {
+                      if (!formData.date) e.target.type = "text";
+                    }}
+                    placeholder="Pick date"
+                    value={formData.date}
+                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    className="[color-scheme:dark] bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-2 cursor-pointer text-xs sm:text-sm"
+                  />
+                </div>
+              </div>
+
+              {/* TIME */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                  TIME
+                </label>
+                <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-3.5 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
+                  <select
+                    value={formData.time}
+                    onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                    className="w-full bg-transparent text-sm text-white focus:outline-none appearance-none cursor-pointer pr-5 [&>option]:bg-[#141416] [&>option]:text-white text-xs sm:text-sm"
+                  >
+                    <option value="" className="text-neutral-500">Time</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                    <option value="07:00 PM">07:00 PM</option>
+                    <option value="08:00 PM">08:00 PM</option>
+                  </select>
+                  <ChevronDown className="h-4 w-4 text-neutral-400 pointer-events-none absolute right-3.5" />
+                </div>
+              </div>
+            </div>
+
+            {/* MESSAGE (OPTIONAL) */}
+            <div className="space-y-1.5">
+              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                MESSAGE (OPTIONAL)
+              </label>
+              <textarea
+                rows={2}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                placeholder="Special preferences..."
+                className="bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition-all resize-none w-full"
+              />
+            </div>
+
+            {/* SUBMIT BUTTON */}
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full py-3.5 sm:py-4 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#25D366] hover:text-white transition-all duration-300 shadow-xl flex items-center justify-center gap-2 group active:scale-[0.99] cursor-pointer"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-black group-hover:text-white transition-colors" />
+                <span>Confirm on WhatsApp</span>
+              </button>
+              <p className="text-center text-[11px] font-sans text-neutral-500 mt-2.5">
+                Direct booking confirmation via WhatsApp
+              </p>
+            </div>
+          </form>
+        </div>
+
+        {/* CONTACT / Find us Section - Inspired by Luxury Studio Layout */}
+        <div className="space-y-6 pt-4">
+          {/* Section Header */}
+          <div className="space-y-2">
+            <span className="text-[11px] font-mono tracking-[0.25em] text-bronze uppercase font-semibold block">
+              C O N T A C T
+            </span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white tracking-tight">
+              Find <span className="italic font-serif font-normal">us</span>
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-400 font-sans max-w-xl leading-relaxed">
+              Visit our unisex salon in NIT 5, Faridabad or reach out via WhatsApp &amp; call. Walk-ins always welcome.
+            </p>
+          </div>
+
+          {/* 2-Column Grid: Contact Card (Left) & Map Card (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+            {/* Find Us Information Card */}
+            <div className="rounded-[28px] sm:rounded-[32px] border border-white/10 bg-[#131316] p-6 sm:p-8 md:p-9 space-y-5 sm:space-y-6 shadow-2xl flex flex-col justify-between">
+              {/* LOCATION */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
+                  LOCATION
+                </span>
+                <p className="font-serif text-lg sm:text-xl font-medium text-white leading-snug">
+                  {BRAND_CONFIG.address}
+                </p>
+              </div>
+
+              <div className="border-b border-white/10" />
+
+              {/* PHONE */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
+                  PHONE
+                </span>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-serif text-lg sm:text-xl font-medium text-white tracking-wide">
+                    {BRAND_CONFIG.phone}
+                  </span>
+                  <a
+                    href={`tel:${BRAND_CONFIG.phone}`}
+                    className="px-6 py-2 rounded-full bg-[#2a2a2e] hover:bg-white hover:text-black border border-white/10 text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
+                  >
+                    Call
+                  </a>
+                </div>
+              </div>
+
+              <div className="border-b border-white/10" />
+
+              {/* OPENING HOURS */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
+                  OPENING HOURS
+                </span>
+                <p className="font-serif text-base sm:text-lg font-medium text-white">
+                  Daily: 8:30 AM – 9:00 PM
+                </p>
+              </div>
+
+              <div className="border-b border-white/10" />
+
+              {/* DUAL PILL BUTTONS: WhatsApp & Instagram */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-1">
+                <a
+                  href="https://wa.me/919911011193"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-3 px-4 rounded-full bg-[#222226] hover:bg-[#25D366] hover:border-[#25D366] hover:text-white border border-white/10 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm group active:scale-95"
+                >
+                  <GreenWhatsAppIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
+                  <span>WhatsApp</span>
+                </a>
+
+                <a
+                  href={BRAND_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-3 px-4 rounded-full bg-[#222226] hover:bg-white hover:text-black border border-white/10 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm group active:scale-95"
+                >
+                  <PinkInstagramIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Map Card */}
+            <div className="rounded-[28px] sm:rounded-[32px] border border-white/10 overflow-hidden bg-[#131316] shadow-2xl relative min-h-[340px] sm:min-h-[400px] flex flex-col justify-between">
+              {/* Interactive Google Map Iframe with Luxury Dark Filter */}
+              <iframe
+                title="Apsara Salon Unisex Faridabad Location Map"
+                src="https://maps.google.com/maps?q=Apsara+Salon+(Unisex)+Shop+No-5B+Singh+Marg+20+Sardar+Kulbir+Marg+near+lenskart+New+Industrial+Twp+5+Faridabad+Haryana+121001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{
+                  border: 0,
+                  filter: 'invert(90%) hue-rotate(180deg) brightness(85%) contrast(110%)',
+                }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 w-full h-full"
+              />
+
+              {/* Floating Top Location Tag */}
+              <div className="relative z-10 m-4 sm:m-6 self-start pointer-events-auto">
+                <a
+                  href={BRAND_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-white hover:bg-white hover:text-black transition-all shadow-xl"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-bronze" />
+                  <span>Shop 5B/20, NIT 5, Faridabad</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-bronze" />
+                </a>
+              </div>
+
+              {/* Floating Bottom Directions Button */}
+              <div className="relative z-10 m-4 sm:m-6 self-end pointer-events-auto">
+                <a
+                  href={BRAND_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs hover:bg-[#25D366] hover:text-white transition-all shadow-2xl"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation Links: Explore & Services */}
+        <div className="pt-8 sm:pt-10 border-t border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          {/* Studio Overview */}
+          <div className="md:col-span-5 space-y-3.5">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/apsara-logo-icon.png"
+                alt="Apsara Salon Emblem"
+                className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] shrink-0"
+              />
+              <div className="space-y-0.5">
+                <span className="font-serif italic text-2xl sm:text-3xl font-bold tracking-tight text-foreground block">
+                  {BRAND_CONFIG.fullName || BRAND_CONFIG.name}
+                </span>
+                <span className="text-xs font-mono text-bronze block">
+                  {BRAND_CONFIG.descriptor}
+                </span>
+              </div>
+            </div>
+
+            <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm">
+              Artisan hair styling, keratin therapies, skin glow facials, and grooming in Faridabad since 1970.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>{BRAND_CONFIG.hoursStatus || 'OPEN TODAY • CLOSES 9:00 PM'}</span>
+              </div>
+              <a
+                href={BRAND_CONFIG.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-amber-400 hover:bg-white/10 transition-colors"
+              >
+                <Star className="h-3 w-3 fill-amber-400" />
+                <span>4.6 ★ (78 Google Reviews)</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Explore (Left) & Services (Right) in One Row */}
+          <div className="md:col-span-7 grid grid-cols-2 gap-6 sm:gap-8">
+            {/* Quick Explore (Left Column) */}
+            <div className="space-y-3.5">
+              <span className="eyebrow text-bronze block text-[11px]">EXPLORE</span>
+              <ul className="space-y-2 text-xs font-sans text-muted-foreground">
+                <li>
+                  <Link href="/gallery" className="hover:text-foreground transition-colors">
+                    Photo Lookbook (14)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#barbers" className="hover:text-foreground transition-colors">
+                    Resident Stylists
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#club" className="hover:text-foreground transition-colors">
+                    Craft Philosophy
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href={BRAND_CONFIG.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                  >
+                    <span>Google Reviews (4.6★)</span>
+                    <ArrowUpRight className="h-3 w-3 text-bronze shrink-0" />
+                  </a>
+                </li>
+                {onOpenBooking && (
+                  <li className="pt-1">
+                    <button
+                      type="button"
+                      onClick={onOpenBooking}
+                      className="text-bronze font-semibold flex items-center gap-1 hover:underline cursor-pointer"
+                    >
+                      <span>Book Appointment</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0" />
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Services Column (Right Column) */}
+            <div className="space-y-3.5">
+              <span className="eyebrow text-bronze block text-[11px]">SERVICES</span>
+              <ul className="space-y-2 text-xs font-sans text-muted-foreground">
+                <li>
+                  <Link href="/services#hair-cut" className="hover:text-foreground transition-colors">
+                    Signature Haircut
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#hair-cut" className="hover:text-foreground transition-colors">
+                    Skin Fade &amp; Taper
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#beard" className="hover:text-foreground transition-colors">
+                    Hot Towel Beard Shave
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#color" className="hover:text-foreground transition-colors">
+                    Custom Color &amp; Highlights
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#treatment" className="hover:text-foreground transition-colors">
+                    Keratin &amp; Hair Spa
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#face-care" className="hover:text-foreground transition-colors">
+                    Hydra-Glow Facial
+                  </Link>
+                </li>
+                <li className="pt-1">
+                  <Link href="/services" className="text-bronze font-semibold flex items-center gap-1 hover:underline">
+                    <span>Services &amp; Pricing</span>
+                    <ArrowUpRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Credits & Legal Sub-Bar */}
+        <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] font-mono text-muted-foreground">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <span>© {new Date().getFullYear()} APSARA SALON (UNISEX) &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
+            <span className="hidden sm:inline opacity-30">•</span>
+            <span>NIT 5, FARIDABAD, HARYANA</span>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              <span>BACK TO TOP</span>
+              <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 text-bronze" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
