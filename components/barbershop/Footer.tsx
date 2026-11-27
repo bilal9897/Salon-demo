@@ -417,14 +417,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Map Card */}
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze min-h-[380px] sm:min-h-[440px] flex flex-col justify-between group p-5 sm:p-6">
-              {/* Interactive Google Map Iframe with Luxury Dark Filter */}
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#131316] shadow-2xl transition-all duration-500 hover:border-bronze h-[260px] sm:h-[290px] lg:h-full min-h-[260px] flex flex-col justify-between group p-3.5 sm:p-5">
+              {/* Interactive Google Map Iframe with Luxury Dark Filter (Full-fit Edge to Edge) */}
               <iframe
                 title="Apsara Salon Unisex Faridabad Location Map"
                 src="https://maps.google.com/maps?q=Apsara+Salon+(Unisex)+Shop+No-5B+Singh+Marg+20+Sardar+Kulbir+Marg+near+lenskart+New+Industrial+Twp+5+Faridabad+Haryana+121001&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
                 style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  minWidth: '100%',
+                  minHeight: '100%',
                   border: 0,
                   filter: 'invert(90%) hue-rotate(180deg) brightness(85%) contrast(110%)',
                 }}
@@ -433,38 +438,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 className="absolute inset-0 w-full h-full z-0"
               />
 
-              {/* Map Gradient Vignette Overlay to integrate with card border */}
-              <div className="absolute inset-0 bg-gradient-to-t from-card/85 via-transparent to-card/70 pointer-events-none z-0" />
-
-              {/* Floating Top Header (Matching Service Card Header) */}
-              <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10 backdrop-blur-md bg-background/80 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 px-5 sm:px-6 pt-5 sm:pt-6">
-                <span className="eyebrow bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
-                  INTERACTIVE MAP
-                </span>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
-                  <MapPin className="h-3 w-3 text-bronze" />
-                  <span>NIT 5 FARIDABAD</span>
-                </div>
-              </div>
-
-              {/* Floating Bottom Location & Directions Bar */}
-              <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4">
+              {/* Floating Top Location Tag */}
+              <div className="relative z-10 self-start pointer-events-auto">
                 <a
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="ios-btn-dark-pill !py-2 !px-3.5 text-xs font-semibold hover:border-bronze group flex items-center justify-center gap-2 shadow-xl"
+                  className="ios-btn-dark-pill !py-1.5 !px-3 text-[11px] font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-xl backdrop-blur-md"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-bronze" />
-                  <span className="truncate">Shop 5B/20, NIT 5</span>
+                  <MapPin className="h-3 w-3 text-bronze" />
+                  <span>Shop 5B/20, NIT 5, Faridabad</span>
                   <ArrowUpRight className="h-3 w-3 text-bronze" />
                 </a>
+              </div>
 
+              {/* Floating Bottom Directions Button */}
+              <div className="relative z-10 self-end pointer-events-auto">
                 <a
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center justify-center gap-2 shadow-2xl"
+                  className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-2xl backdrop-blur-md"
                 >
                   <Navigation className="h-3.5 w-3.5 text-bronze" />
                   <span>Get Directions</span>
