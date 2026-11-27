@@ -3,13 +3,11 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { BARBERS } from '@/lib/data';
-import { Calendar, ChevronLeft, ChevronRight, ArrowRight, Scissors, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 interface BarbersSectionProps {
   onSelectBarber: (barberId: string) => void;
 }
-
-const DAYS_MAP = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -105,47 +103,34 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
           {BARBERS.map((barber) => (
             <div
               key={barber.id}
-              className="relative shrink-0 w-[84vw] sm:w-[380px] md:w-[420px] snap-center rounded-2xl overflow-hidden bg-card border border-white/10 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
+              className="relative shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] aspect-[3/4] sm:aspect-[4/5] snap-center rounded-2xl overflow-hidden bg-card border border-white/10 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between p-5 sm:p-6 group"
             >
-              {/* Barber Image with Dark Aesthetic */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-elevated">
-                <Image
-                  src={barber.image}
-                  alt={barber.name}
-                  fill
-                  sizes="(max-width: 768px) 85vw, 420px"
-                  className="object-cover object-center grayscale contrast-125 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" />
+              {/* Full-Fill Barber Image */}
+              <Image
+                src={barber.image}
+                alt={barber.name}
+                fill
+                sizes="(max-width: 768px) 85vw, 390px"
+                className="object-cover object-center grayscale contrast-125 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0 z-0"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent z-0 opacity-95" />
 
-                {/* Role Pill Badge */}
-                <div className="absolute top-4 right-4">
-                  <span className="eyebrow bg-background/80 backdrop-blur-md px-3 py-1 text-[10px] text-bronze border border-white/15 rounded-full shadow-md">
-                    {barber.role}
-                  </span>
-                </div>
-
-                {/* Name & Bio Overlay */}
-                <div className="absolute bottom-6 left-6 right-6 space-y-2">
-                  <h3 className="display text-4xl sm:text-5xl text-foreground tracking-wide">
-                    {barber.name}
-                  </h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2">
-                    {barber.bio}
-                  </p>
-                </div>
+              {/* Role Pill Badge (Top Right) */}
+              <div className="relative z-10 self-end">
+                <span className="eyebrow bg-background/80 backdrop-blur-md px-3 py-1 text-[10px] text-bronze border border-white/15 rounded-full shadow-md font-bold">
+                  {barber.role}
+                </span>
               </div>
 
-              {/* Schedule and Direct Booking Action */}
-              <div className="p-5 sm:p-6 space-y-4 border-t border-white/10 bg-card/70">
-                <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-bronze" />
-                    <span>In the chair:</span>
-                  </span>
-                  <span className="text-foreground font-semibold">
-                    {barber.workDays.map(d => DAYS_MAP[d]).join(', ')}
-                  </span>
+              {/* Bottom Content: Name, Bio & Direct WhatsApp Booking Button (No Calendar) */}
+              <div className="relative z-10 space-y-3 mt-auto pt-6">
+                <div className="space-y-1">
+                  <h3 className="display text-3xl sm:text-4xl text-foreground tracking-wide">
+                    {barber.name}
+                  </h3>
+                  <p className="text-xs text-muted-foreground/90 line-clamp-2">
+                    {barber.bio}
+                  </p>
                 </div>
 
                 <a
@@ -153,7 +138,7 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => onSelectBarber(barber.id)}
-                  className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
+                  className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer backdrop-blur-md bg-background/80"
                   aria-label={`Book appointment on WhatsApp with ${barber.name}`}
                 >
                   <span>Book with {barber.name}</span>
