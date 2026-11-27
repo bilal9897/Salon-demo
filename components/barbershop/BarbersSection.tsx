@@ -148,14 +148,17 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
                   </span>
                 </div>
 
-                <button
-                  type="button"
+                <a
+                  href={`https://wa.me/919911011193?text=${encodeURIComponent(`Hello Apsara Salon, I would like to book an appointment with ${barber.name} at NIT 5, Faridabad.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => onSelectBarber(barber.id)}
-                  className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze"
+                  className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
+                  aria-label={`Book appointment on WhatsApp with ${barber.name}`}
                 >
                   <span>Book with {barber.name}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-bronze" />
-                </button>
+                </a>
               </div>
             </div>
           ))}
@@ -163,15 +166,17 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
 
         {/* Section Footer: Right-aligned small glassy button (no hint text) */}
         <div className="pt-4 flex justify-end border-t border-border/30">
-          <button
-            type="button"
+          <a
+            href={`https://wa.me/919911011193?text=${encodeURIComponent('Hello Apsara Salon, I would like to reserve a stylist chair at NIT 5, Faridabad.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => onSelectBarber('alex')}
             className="ios-glass-capsule !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
-            aria-label="Book a stylist appointment"
+            aria-label="Book a stylist appointment on WhatsApp"
           >
             <span>Reserve Stylist Chair</span>
             <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
-          </button>
+          </a>
         </div>
       </div>
     </section>
