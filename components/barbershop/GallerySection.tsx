@@ -136,11 +136,11 @@ export const GallerySection: React.FC = () => {
           ))}
         </div>
 
-        {/* Right-aligned small glassy button (no hint text) */}
-        <div className="pt-4 flex justify-end border-t border-border/30">
+        {/* Right-aligned small glassy button with border line AFTER button */}
+        <div className="pt-2 pb-5 flex justify-end border-b border-border/30">
           <Link
             href="/gallery"
-            className="ios-glass-capsule !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
+            className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
             aria-label="View Full Gallery"
           >
             <span>More Photos</span>

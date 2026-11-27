@@ -149,14 +149,14 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
           ))}
         </div>
 
-        {/* Section Footer: Right-aligned small glassy button (no hint text) */}
-        <div className="pt-4 flex justify-end border-t border-border/30">
+        {/* Section Footer: Right-aligned small glassy button with border line AFTER button */}
+        <div className="pt-2 pb-5 border-b border-border/30 flex justify-end">
           <a
             href={`https://wa.me/919911011193?text=${encodeURIComponent('Hello Apsara Salon, I would like to reserve a stylist chair at NIT 5, Faridabad.')}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => onSelectBarber('alex')}
-            className="ios-glass-capsule !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
+            className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
             aria-label="Book a stylist appointment on WhatsApp"
           >
             <span>Reserve Stylist Chair</span>

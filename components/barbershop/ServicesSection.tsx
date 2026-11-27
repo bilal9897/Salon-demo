@@ -244,11 +244,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           })}
         </div>
 
-        {/* Right-aligned link to full directory */}
-        <div className="pt-2 flex justify-end">
+        {/* Right-aligned link to full directory with border line AFTER button */}
+        <div className="pt-2 pb-5 flex justify-end border-b border-border/30">
           <Link
             href="/services"
-            className="ios-glass-capsule !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
+            className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
             aria-label="View Full Services &amp; Pricing Directory"
           >
             <span>Full Directory &amp; Pricing</span>
