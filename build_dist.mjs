@@ -141,11 +141,11 @@ dist/
 ├── barbershop-live.html         # Self-contained standalone live site with local assets
 ├── images/
 │   ├── barbers/                 # Master barbers portraits (Alex, Jordan, Marcus)
-│   ├── gallery/                 # High-resolution gallery archive
-│   └── nightshift_poster.webp   # Video scrub poster
+│   └── gallery/                 # High-resolution gallery archive
 ├── videos/
-│   ├── nightshift_hero_hd.mp4       # 1080p Desktop cinematic scroll video
-│   └── nightshift_hero_portrait.mp4 # 9:16 Mobile portrait video
+│   ├── frames/                  # Cinematic scroll scrubber frames (241 WebP frames)
+│   ├── posters/                 # Reel posters (salon-reel-1-poster through 9)
+│   └── salon-reel-1.mp4..9.mp4  # 9 HD client transformations & salon reels
 ├── _next/static/                # Next.js client chunks & modern CSS
 └── assets/                      # Production JS & CSS stylesheets
 \`\`\`

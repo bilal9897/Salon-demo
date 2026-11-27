@@ -7,7 +7,6 @@ import {
   MapPin,
   Phone,
   Mail,
-  Clock,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -125,17 +124,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-25 scale-105 transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" />
-            </div>
-
-            {/* Card Header (Category Badge & Live Status) */}
-            <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
-                ONLINE RESERVATIONS
-              </span>
-              <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
-                <Clock className="h-3 w-3 text-bronze" />
-                <span>INSTANT CONFIRM</span>
-              </div>
             </div>
 
             {/* Title & Subtitle */}
@@ -518,7 +506,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <ul className="space-y-2 text-xs font-sans text-muted-foreground">
                 <li>
                   <Link href="/gallery" className="hover:text-foreground transition-colors">
-                    Photo Lookbook (14)
+                    Style Lookbook &amp; Reels (20)
                   </Link>
                 </li>
                 <li>

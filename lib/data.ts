@@ -38,11 +38,11 @@ export const BRAND_CONFIG = {
 };
 
 export const VIDEO_CONFIG = {
-  video: '/videos/nightshift_hero_hd.mp4',
-  videoMobile: '/videos/nightshift_hero_portrait.mp4',
-  poster: '/images/nightshift_poster.webp',
+  video: '/videos/nightshift_hero_portrait_5fa38fc4_1080p.mp4',
+  videoMobile: '/videos/nightshift_hero_portrait_5fa38fc4_1080p.mp4',
+  poster: '/videos/frames/frame_0001.webp',
   framesDirectory: '/videos/frames',
-  totalFrames: 241,
+  totalFrames: 240,
   playPortion: 0.86,
   beats: {
     entrance: { label: 'Apsara Salon · Since 1970', title: 'WELCOME.', from: 0, to: 1.8 },
@@ -484,7 +484,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '9', title: 'Takara Belmont Luxury Chair', image: '/images/gallery/gallery-chair.webp', tag: 'Studio', category: 'photos', desc: 'Original leather hydraulic salon chair with Japanese steel frame and ergonomic comfort.' },
   { id: '10', title: 'Zero-Gap Clipper Fade', image: '/images/gallery/gallery-clippers.webp', tag: 'Fade', category: 'photos', desc: 'Rotary motor clippers delivering clean transitions and micro-taper detail.' },
   { id: '11', title: 'Master Stylist in Action', image: '/images/barbers/barber-alex.webp', tag: 'Stylist', category: 'photos', desc: 'Bespoke scissor consultation crafting hair flow aligned with facial geometry.' },
-  { id: '12', title: 'Nightshift Lounge Atmosphere', image: '/images/nightshift_poster.webp', tag: 'Studio', category: 'photos', desc: 'Moody ambient lighting, vintage jazz vinyl playlist, and luxury Brooklyn lounge.' },
-  { id: '13', title: 'Studio Craft in Motion', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_portrait.mp4', desc: 'Watch our master stylist transform client flow with Japanese shears in 9:16 cinematic video.' },
-  { id: '14', title: 'Cinematic Salon Walkthrough', image: '/images/nightshift_poster.webp', tag: 'Reel', category: 'reels', isVideo: true, videoUrl: '/videos/nightshift_hero_hd.mp4', desc: 'A cinematic look inside Apsara Saloon studio, vintage hydraulic chairs, and artisan craft.' },
+  { id: '12', title: 'Artisan Scissor & Crop Styling', image: '/videos/posters/salon-reel-1-poster.webp', tag: 'Styling', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-1.mp4', desc: 'Watch our master stylist sculpt and finish modern textured hair architecture.' },
+  { id: '13', title: 'Precision Fade & Crisp Edge', image: '/videos/posters/salon-reel-2-poster.webp', tag: 'Fade', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-2.mp4', desc: 'Seamless skin fade transition and surgical razor edge-up in motion.' },
+  { id: '14', title: 'Bespoke Hair Transformation', image: '/videos/posters/salon-reel-3-poster.webp', tag: 'Haircut', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-3.mp4', desc: 'Full custom haircut tailored to facial geometry and natural hair flow.' },
+  { id: '15', title: 'Hot Towel Beard Sculpting', image: '/videos/posters/salon-reel-4-poster.webp', tag: 'Beard', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-4.mp4', desc: 'Straight razor contouring, hot steam compress, and artisan beard shaping.' },
+  { id: '16', title: 'Keratin Smoothing & Glass Finish', image: '/videos/posters/salon-reel-5-poster.webp', tag: 'Treatment', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-5.mp4', desc: 'Intensive smoothing therapy delivering mirror shine and frizz-free locks.' },
+  { id: '17', title: 'Dimensional Balayage & Highlights', image: '/videos/posters/salon-reel-6-poster.webp', tag: 'Color', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-6.mp4', desc: 'Multi-tonal Italian pigment blending and silken salon blowout finish.' },
+  { id: '18', title: 'Hydra-Glow Facial Rejuvenation', image: '/videos/posters/salon-reel-7-poster.webp', tag: 'Facial', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-7.mp4', desc: 'Ultrasonic pore cleansing, cooling jade roll, and radiant skin rejuvenation.' },
+  { id: '19', title: 'Moroccan Steam Hair Spa Therapy', image: '/videos/posters/salon-reel-8-poster.webp', tag: 'Spa', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-8.mp4', desc: 'Herbal steam wrap, deep cuticle replenishment, and scalp tension relief.' },
+  { id: '20', title: 'Apsara Salon Studio Experience', image: '/videos/posters/salon-reel-9-poster.webp', tag: 'Studio', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-9.mp4', desc: 'Inside our NIT 5, Faridabad studio: luxury hydraulic chairs, heritage craft, and atmosphere.' },
 ];

@@ -9,7 +9,7 @@ interface ScrollHeroVideoProps {
   onHeroActiveChange?: (isActive: boolean) => void;
 }
 
-const TOTAL_FRAMES = 241;
+const TOTAL_FRAMES = VIDEO_CONFIG.totalFrames || 240;
 const PLAY_PORTION = VIDEO_CONFIG.playPortion || 0.86;
 
 const getFramePath = (index: number) =>
@@ -77,19 +77,19 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
     }
   }, []);
 
-  // Initialize canvas and progressive preloading
+  // Initialize canvas and progressive preloading matching portrait frames
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Internal 1080p resolution matching the source WebP frames
-    canvas.width = 1920;
-    canvas.height = 1080;
-
-    // 1. Immediately load frame 1 (poster frame)
+    // 1. Immediately load frame 1 (poster frame) and configure exact canvas dimensions
     const firstImg = new Image();
     firstImg.src = getFramePath(1);
     firstImg.onload = () => {
+      if (canvas) {
+        canvas.width = firstImg.naturalWidth || 1080;
+        canvas.height = firstImg.naturalHeight || 1920;
+      }
       framesCache.current.set(1, firstImg);
       drawFrame(1);
       setIsReady(true);
@@ -191,7 +191,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Fallback poster background while canvas initializes */}
         <div
-          className="absolute inset-0 h-full w-full bg-cover bg-center filter brightness-[0.78] contrast-[1.05]"
+          className="absolute inset-0 h-full w-full bg-cover bg-center filter brightness-[0.76] contrast-[1.08]"
           style={{ backgroundImage: `url(${getFramePath(1)})` }}
         />
 
@@ -199,10 +199,13 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover object-center filter brightness-[0.78] contrast-[1.05] transition-opacity duration-300 ${
+          className={`absolute inset-0 h-full w-full object-cover object-center filter brightness-[0.76] contrast-[1.08] transition-opacity duration-300 ${
             isReady ? 'opacity-100' : 'opacity-0'
           }`}
         />
+
+        {/* Ambient Dark Overlay to blend with dark luxury salon theme */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/80 z-[5] pointer-events-none" />
 
         {/* Scroll timeline indicator for desktop */}
         <div className="pointer-events-none absolute bottom-8 right-8 z-20 hidden sm:block">
