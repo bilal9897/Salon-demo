@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import { X, Check, Calendar as CalendarIcon, Clock, Scissors, User, Phone, Mail } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { X, Check, Calendar as CalendarIcon, Clock, Scissors, User, Phone, Mail, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 import { SERVICES, BARBERS, BRAND_CONFIG } from '@/lib/data';
 import { BookingState } from '@/lib/types';
 
@@ -16,6 +17,14 @@ const AVAILABLE_TIMES = [
   '10:00 AM', '11:00 AM', '12:00 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:30 PM', '5:30 PM', '6:30 PM'
 ];
 
+const CATEGORY_FILTERS = [
+  { id: 'all', label: 'All Services' },
+  { id: 'hair-cut', label: 'Hair Cut' },
+  { id: 'color', label: 'Hair Color' },
+  { id: 'treatment', label: 'Treatments' },
+  { id: 'face-care', label: 'Face Care' },
+];
+
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
@@ -23,6 +32,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   initialBarberId = null,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [activeCategory, setActiveCategory] = useState<string>('all');
   const [booking, setBooking] = useState<BookingState>({
     serviceId: initialServiceId || 'signature',
     barberId: initialBarberId || 'alex',
@@ -36,184 +46,392 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
 
+  // Sync initial props whenever modal opens or props change
+  useEffect(() => {
+    if (isOpen) {
+      if (initialServiceId) {
+        setBooking(prev => ({ ...prev, serviceId: initialServiceId }));
+      }
+      if (initialBarberId) {
+        setBooking(prev => ({ ...prev, barberId: initialBarberId }));
+      }
+    }
+  }, [isOpen, initialServiceId, initialBarberId]);
+
+  // Lock body scroll and handle Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const selectedService = SERVICES.find(s => s.id === booking.serviceId) || SERVICES[0];
   const selectedBarber = BARBERS.find(b => b.id === booking.barberId) || BARBERS[0];
 
-  const handleConfirm = async (e: React.FormEvent) => {
+  const filteredServices = activeCategory === 'all'
+    ? SERVICES
+    : SERVICES.filter(s => s.category === activeCategory);
+
+  const getWhatsAppMessage = () => {
+    return `Hello Apsara Salon (Unisex), I would like to reserve my chair:
+
+*Customer:* ${booking.name || 'Valued Client'}
+*Phone:* ${booking.phone || 'Provided upon visit'}
+*Service:* ${selectedService.name} (₹${selectedService.price})
+*Stylist:* ${selectedBarber.name} (${selectedBarber.role})
+*Date:* ${booking.date}
+*Time:* ${booking.time}
+
+Please confirm my appointment slot. Thank you!`;
+  };
+
+  const handleWhatsAppBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanPhone = '919911011193';
+    const message = encodeURIComponent(getWhatsAppMessage());
+    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+    setIsConfirmed(true);
+  };
+
+  const handleDirectConfirm = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate booking API call
     setTimeout(() => {
       setIsSubmitting(false);
       setIsConfirmed(true);
-    }, 1000);
+    }, 600);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-background/85 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl bg-card border border-border shadow-2xl p-6 sm:p-8 md:p-10 font-sans max-h-[90vh] overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Appointment Reservation"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="relative w-full max-w-xl sm:max-w-2xl rounded-3xl border border-white/15 bg-[#121215]/95 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-8 font-sans max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 text-muted-foreground hover:text-foreground transition-colors"
+          type="button"
+          className="absolute top-5 right-5 sm:top-6 sm:right-6 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 hover:border-bronze/40 flex items-center justify-center text-neutral-400 hover:text-white transition-all shadow-md z-20"
           aria-label="Close booking modal"
         >
-          <X className="h-6 w-6" />
+          <X className="h-4 w-4" />
         </button>
 
         {isConfirmed ? (
-          <div className="text-center py-12 space-y-6">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-bronze/20 text-bronze border border-bronze">
-              <Check className="h-8 w-8" />
+          /* Confirmation Success Screen */
+          <div className="text-center py-8 sm:py-12 space-y-6 overflow-y-auto pr-1 scrollbar-none animate-in fade-in duration-300">
+            <div className="mx-auto flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-bronze/15 text-bronze border border-bronze/40 shadow-[0_0_30px_rgba(205,162,116,0.2)]">
+              <Check className="h-8 w-8 sm:h-10 sm:w-10 stroke-[2.5]" />
             </div>
+
             <div className="space-y-2">
-              <span className="eyebrow text-bronze">CHAIR RESERVED</span>
-              <h3 className="display text-4xl sm:text-5xl text-foreground">
+              <span className="eyebrow text-bronze text-xs font-bold tracking-widest uppercase">
+                CHAIR RESERVED
+              </span>
+              <h3 className="font-serif text-3xl sm:text-4xl text-white tracking-tight">
                 You&apos;re on the schedule.
               </h3>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto pt-2">
-                A confirmation text &amp; calendar invite have been dispatched to {booking.phone || booking.email || 'your contact details'}.
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto pt-1 leading-relaxed">
+                Your chair reservation has been prepared for <span className="text-white font-medium">{booking.name || 'you'}</span> at Apsara Salon (Unisex), NIT 5, Faridabad.
               </p>
             </div>
 
-            <div className="border border-border/40 bg-elevated/50 p-6 max-w-md mx-auto text-left space-y-3 font-mono text-xs">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">SERVICE:</span>
-                <span className="text-foreground font-bold">{selectedService.name}</span>
+            {/* Receipt Summary Card */}
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 max-w-md mx-auto text-left space-y-3 font-mono text-xs shadow-inner">
+              <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                <span className="text-neutral-400">SERVICE</span>
+                <span className="text-white font-bold">{selectedService.name}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">BARBER:</span>
-                <span className="text-foreground font-bold">{selectedBarber.name}</span>
+              <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                <span className="text-neutral-400">STYLIST</span>
+                <span className="text-white font-bold">{selectedBarber.name} ({selectedBarber.role})</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">DATE &amp; TIME:</span>
+              <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                <span className="text-neutral-400">DATE &amp; TIME</span>
                 <span className="text-bronze font-bold">{booking.date} at {booking.time}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">TOTAL:</span>
-                <span className="text-foreground font-bold">₹{selectedService.price}</span>
+              <div className="flex justify-between items-center pt-1">
+                <span className="text-neutral-400">TOTAL RATE</span>
+                <span className="text-white font-bold text-sm">₹{selectedService.price}</span>
               </div>
             </div>
 
-            <button
-              onClick={() => {
-                setIsConfirmed(false);
-                setStep(1);
-                onClose();
-              }}
-              className="ios-btn-dark-pill !py-3.5 !px-8 text-xs font-semibold hover:border-bronze shadow-md"
-            >
-              Done
-            </button>
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-md mx-auto">
+              <a
+                href={`https://wa.me/919911011193?text=${encodeURIComponent(getWhatsAppMessage())}`}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto ios-btn-dark-pill !py-3 !px-6 text-xs font-semibold hover:border-bronze flex items-center justify-center gap-2 shadow-lg"
+              >
+                <span>Notify via WhatsApp</span>
+                <ArrowRight className="h-3.5 w-3.5 text-bronze" />
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsConfirmed(false);
+                  setStep(1);
+                  onClose();
+                }}
+                className="w-full sm:w-auto px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 transition-all"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="space-y-8">
+          /* Multi-Step Reservation Flow */
+          <div className="flex flex-col h-full overflow-hidden space-y-5">
             {/* Modal Header & Stepper */}
-            <div className="space-y-4 border-b border-border/40 pb-6">
-              <span className="eyebrow text-bronze">APPOINTMENT RESERVATION</span>
-              <h2 className="display text-3xl sm:text-4xl text-foreground">
-                Book your chair
-              </h2>
+            <div className="space-y-3.5 border-b border-white/10 pb-4 shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-6 rounded-full bg-white/5 border border-white/10 p-0.5 flex items-center justify-center shrink-0">
+                  <img
+                    src="/images/apsara-logo-icon.webp"
+                    alt="Apsara Emblem"
+                    className="h-full w-full object-contain filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]"
+                  />
+                </div>
+                <span className="eyebrow text-bronze text-[10px] font-bold tracking-[0.2em]">
+                  APPOINTMENT RESERVATION
+                </span>
+              </div>
 
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <h2 className="font-serif text-2xl sm:text-3xl text-white tracking-tight">
+                  Book your chair
+                </h2>
+                <span className="text-[11px] font-mono text-neutral-400">
+                  NIT 5, Faridabad • Unisex Salon
+                </span>
+              </div>
+
+              {/* Step Navigation Tabs */}
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2 pt-1 font-mono text-[11px]">
                 {[
                   { n: 1, label: 'Service' },
-                  { n: 2, label: 'Barber' },
-                  { n: 3, label: 'Date' },
-                  { n: 4, label: 'Details' },
-                ].map(s => (
-                  <button
-                    key={s.n}
-                    onClick={() => setStep(s.n as any)}
-                    className={`flex items-center gap-1.5 pb-1 border-b-2 transition-colors ${
-                      step === s.n
-                        ? 'border-bronze text-foreground font-bold'
-                        : step > s.n
-                        ? 'border-muted text-muted-foreground'
-                        : 'border-transparent text-muted-foreground/40'
-                    }`}
-                  >
-                    <span>0{s.n}</span>
-                    <span className="hidden sm:inline">{s.label}</span>
-                  </button>
-                ))}
+                  { n: 2, label: 'Stylist' },
+                  { n: 3, label: 'Time' },
+                  { n: 4, label: 'Confirm' },
+                ].map(s => {
+                  const isActive = step === s.n;
+                  const isDone = step > s.n;
+                  return (
+                    <button
+                      key={s.n}
+                      type="button"
+                      onClick={() => setStep(s.n as any)}
+                      className={`flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-1.5 px-2 rounded-lg border transition-all text-center ${
+                        isActive
+                          ? 'border-bronze bg-bronze/10 text-white font-bold shadow-sm'
+                          : isDone
+                          ? 'border-white/10 bg-white/[0.02] text-neutral-300 hover:border-white/20'
+                          : 'border-transparent text-neutral-500 hover:text-neutral-400'
+                      }`}
+                    >
+                      <span className={`text-[10px] ${isActive ? 'text-bronze' : 'text-neutral-400'}`}>0{s.n}</span>
+                      <span className="hidden sm:inline text-xs">{s.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Step 1: Select Service */}
             {step === 1 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-2.5 max-h-[48vh] overflow-y-auto pr-1 scrollbar-none">
-                  {SERVICES.map(svc => (
-                    <div
-                      key={svc.id}
-                      onClick={() => setBooking({ ...booking, serviceId: svc.id })}
-                      className={`flex items-center justify-between p-3.5 border cursor-pointer rounded-xl transition-all ${
-                        booking.serviceId === svc.id
-                          ? 'border-bronze bg-elevated shadow-lg'
-                          : 'border-border/40 bg-background/50 hover:border-border'
+              <div className="flex flex-col flex-1 overflow-hidden space-y-3.5 animate-in fade-in duration-200">
+                {/* Category Pills Filter */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none shrink-0">
+                  {CATEGORY_FILTERS.map(cat => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setActiveCategory(cat.id)}
+                      className={`whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-mono transition-all ${
+                        activeCategory === cat.id
+                          ? 'bg-bronze text-black font-bold shadow-sm'
+                          : 'bg-white/5 border border-white/10 text-neutral-400 hover:text-white hover:bg-white/10'
                       }`}
                     >
-                      <div className="space-y-1 pr-3">
-                        <div className="flex items-center gap-2">
-                          <span className="eyebrow text-[9px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-bronze">
-                            {svc.categoryLabel}
-                          </span>
-                          <span className="font-archivo text-sm sm:text-base text-foreground font-semibold">{svc.name}</span>
-                        </div>
-                        <div className="text-xs text-muted-foreground">{svc.minutes} MIN • {svc.desc}</div>
-                      </div>
-                      <div className="font-doto text-lg sm:text-xl font-bold text-foreground shrink-0">
-                        ₹{svc.price}
-                      </div>
-                    </div>
+                      {cat.label}
+                    </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="ios-btn-dark-pill w-full justify-center !py-3.5 mt-4 text-xs font-semibold hover:border-bronze shadow-md"
-                >
-                  Continue to Barber Selection →
-                </button>
+
+                {/* Service Cards Scrollable List */}
+                <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 scrollbar-none max-h-[44vh]">
+                  {filteredServices.map(svc => {
+                    const isSelected = booking.serviceId === svc.id;
+                    return (
+                      <div
+                        key={svc.id}
+                        onClick={() => setBooking({ ...booking, serviceId: svc.id })}
+                        className={`flex items-center justify-between p-3.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group ${
+                          isSelected
+                            ? 'border-bronze bg-bronze/10 shadow-[0_0_20px_rgba(205,162,116,0.12)] ring-1 ring-bronze/30'
+                            : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20'
+                        }`}
+                      >
+                        <div className="space-y-1 pr-3 flex-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="whitespace-nowrap inline-block text-[10px] font-mono tracking-wider text-bronze uppercase bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                              {svc.categoryLabel}
+                            </span>
+                            <span className="font-archivo text-sm sm:text-[15px] text-white font-bold group-hover:text-bronze transition-colors truncate">
+                              {svc.name}
+                            </span>
+                          </div>
+                          <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                            <span className="font-mono text-neutral-300 font-medium">{svc.minutes} MIN</span> • {svc.desc}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0 pl-2">
+                          <span className="font-mono text-base sm:text-lg font-bold text-white">
+                            ₹{svc.price}
+                          </span>
+                          <div
+                            className={`h-5 w-5 rounded-full flex items-center justify-center text-xs transition-all ${
+                              isSelected
+                                ? 'bg-bronze text-black font-bold shadow-sm'
+                                : 'border border-white/20 group-hover:border-white/40'
+                            }`}
+                          >
+                            {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Bottom CTA */}
+                <div className="pt-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="ios-btn-dark-pill w-full justify-center !py-3.5 text-xs sm:text-sm font-bold hover:border-bronze shadow-xl group flex items-center gap-2"
+                  >
+                    <span>Continue to Stylist Selection</span>
+                    <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
               </div>
             )}
 
-            {/* Step 2: Select Barber */}
+            {/* Step 2: Select Stylist */}
             {step === 2 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {BARBERS.map(barber => (
-                    <div
-                      key={barber.id}
-                      onClick={() => setBooking({ ...booking, barberId: barber.id })}
-                      className={`p-4 border cursor-pointer text-center space-y-2 transition-all ${
-                        booking.barberId === barber.id
-                          ? 'border-bronze bg-elevated'
-                          : 'border-border/40 bg-background/50 hover:border-border'
-                      }`}
-                    >
-                      <div className="display text-2xl text-foreground">{barber.name}</div>
-                      <div className="eyebrow text-[10px] text-bronze">{barber.role}</div>
-                    </div>
-                  ))}
+              <div className="flex flex-col flex-1 overflow-hidden space-y-4 animate-in fade-in duration-200">
+                <div className="shrink-0">
+                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
+                    STEP 02 OF 04
+                  </span>
+                  <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
+                    Select Your Master Stylist
+                  </h3>
                 </div>
-                <div className="flex gap-3 pt-4">
+
+                {/* Stylist Cards Grid with Images */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 overflow-y-auto pr-1 scrollbar-none flex-1 max-h-[44vh]">
+                  {BARBERS.map(barber => {
+                    const isSelected = booking.barberId === barber.id;
+                    return (
+                      <div
+                        key={barber.id}
+                        onClick={() => setBooking({ ...booking, barberId: barber.id })}
+                        className={`p-4 sm:p-5 border rounded-2xl cursor-pointer text-center flex flex-col items-center justify-between transition-all duration-200 group ${
+                          isSelected
+                            ? 'border-bronze bg-bronze/10 shadow-[0_0_25px_rgba(205,162,116,0.18)] ring-1 ring-bronze/40 scale-[1.01]'
+                            : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20'
+                        }`}
+                      >
+                        {/* Stylist Avatar */}
+                        <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border-2 mb-3 shadow-md transition-transform duration-300 group-hover:scale-105 shrink-0">
+                          <Image
+                            src={barber.image}
+                            alt={barber.name}
+                            fill
+                            sizes="96px"
+                            className={`object-cover object-top transition-all duration-300 ${
+                              isSelected ? 'grayscale-0' : 'grayscale group-hover:grayscale-0'
+                            }`}
+                          />
+                          {isSelected && (
+                            <div className="absolute inset-0 bg-bronze/15 ring-2 ring-bronze" />
+                          )}
+                        </div>
+
+                        {/* Name & Role */}
+                        <div className="space-y-1">
+                          <div className="font-archivo text-base sm:text-lg font-bold text-white tracking-wide">
+                            {barber.name}
+                          </div>
+                          <div className="text-[10px] font-mono text-bronze uppercase tracking-widest bg-white/5 border border-white/10 px-2 py-0.5 rounded-full inline-block">
+                            {barber.role}
+                          </div>
+                          {barber.bio && (
+                            <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed pt-1">
+                              {barber.bio}
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Selection Pill */}
+                        <div className="mt-3 w-full pt-1">
+                          <div
+                            className={`py-1.5 px-3 rounded-full text-[11px] font-mono font-semibold transition-all ${
+                              isSelected
+                                ? 'bg-bronze text-black'
+                                : 'bg-white/5 text-neutral-400 group-hover:text-white group-hover:bg-white/10'
+                            }`}
+                          >
+                            {isSelected ? '✓ Selected' : 'Choose'}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Back & Next Navigation */}
+                <div className="flex gap-2.5 sm:gap-3 pt-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
+                    className="flex-1 py-3 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 flex items-center justify-center gap-1.5 transition-all active:scale-95"
                   >
-                    ← Back
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Back</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md"
+                    className="flex-[2] ios-btn-dark-pill !py-3 text-xs sm:text-sm font-bold hover:border-bronze shadow-lg flex items-center justify-center gap-2"
                   >
-                    Select Time →
+                    <span>Select Date &amp; Time</span>
+                    <ArrowRight className="h-4 w-4 text-bronze" />
                   </button>
                 </div>
               </div>
@@ -221,52 +439,83 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {/* Step 3: Date & Time */}
             {step === 3 && (
-              <div className="space-y-6">
-                <div>
-                  <label className="eyebrow text-xs block mb-2 text-muted-foreground">Select Date</label>
-                  <input
-                    type="date"
-                    value={booking.date || ''}
-                    min={new Date().toISOString().split('T')[0]}
-                    onChange={e => setBooking({ ...booking, date: e.target.value })}
-                    className="w-full bg-elevated border border-border p-3 text-foreground font-mono focus:border-bronze focus:outline-none"
-                  />
+              <div className="flex flex-col flex-1 overflow-hidden space-y-4 animate-in fade-in duration-200">
+                <div className="shrink-0">
+                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
+                    STEP 03 OF 04
+                  </span>
+                  <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
+                    Select Appointment Schedule
+                  </h3>
                 </div>
 
-                <div>
-                  <label className="eyebrow text-xs block mb-2 text-muted-foreground">Select Chair Slot</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {AVAILABLE_TIMES.map(t => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setBooking({ ...booking, time: t })}
-                        className={`p-2.5 font-mono text-xs border text-center transition-all ${
-                          booking.time === t
-                            ? 'border-bronze bg-bronze text-background font-bold'
-                            : 'border-border/40 bg-elevated/40 hover:border-border text-foreground'
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
+                <div className="flex-1 overflow-y-auto pr-1 scrollbar-none space-y-4 max-h-[44vh]">
+                  {/* Date Input with Dark Luxury Theme */}
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                      APPOINTMENT DATE
+                    </label>
+                    <div className="relative flex items-center bg-[#18181d] border border-white/15 rounded-xl px-3.5 py-3 focus-within:border-bronze focus-within:ring-1 focus-within:ring-bronze/40 transition-all shadow-inner">
+                      <CalendarIcon className="h-4 w-4 text-bronze shrink-0" />
+                      <input
+                        type="date"
+                        required
+                        value={booking.date || ''}
+                        min={new Date().toISOString().split('T')[0]}
+                        onChange={e => setBooking({ ...booking, date: e.target.value })}
+                        className="[color-scheme:dark] bg-transparent text-sm text-white focus:outline-none w-full ml-2.5 font-mono cursor-pointer"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Available Time Slots Grid */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                        AVAILABLE CHAIR SLOTS
+                      </label>
+                      <span className="text-[11px] font-mono text-bronze">Walk-ins Also Welcome</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                      {AVAILABLE_TIMES.map(t => {
+                        const isSelected = booking.time === t;
+                        return (
+                          <button
+                            key={t}
+                            type="button"
+                            onClick={() => setBooking({ ...booking, time: t })}
+                            className={`py-3 px-2 rounded-xl font-mono text-xs font-semibold border transition-all text-center ${
+                              isSelected
+                                ? 'border-bronze bg-bronze text-black font-bold shadow-[0_0_20px_rgba(205,162,116,0.35)] scale-[1.02]'
+                                : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-neutral-300 hover:border-white/20 hover:text-white'
+                            }`}
+                          >
+                            {t}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex gap-3 pt-4">
+                {/* Back & Next Navigation */}
+                <div className="flex gap-2.5 sm:gap-3 pt-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
+                    className="flex-1 py-3 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 flex items-center justify-center gap-1.5 transition-all active:scale-95"
                   >
-                    ← Back
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Back</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md"
+                    className="flex-[2] ios-btn-dark-pill !py-3 text-xs sm:text-sm font-bold hover:border-bronze shadow-lg flex items-center justify-center gap-2"
                   >
-                    Enter Details →
+                    <span>Enter Client Details</span>
+                    <ArrowRight className="h-4 w-4 text-bronze" />
                   </button>
                 </div>
               </div>
@@ -274,63 +523,130 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {/* Step 4: Client Info & Submit */}
             {step === 4 && (
-              <form onSubmit={handleConfirm} className="space-y-4">
-                <div>
-                  <label className="eyebrow text-[11px] block mb-1 text-muted-foreground">Full Name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Liam Vance"
-                    value={booking.name}
-                    onChange={e => setBooking({ ...booking, name: e.target.value })}
-                    className="w-full bg-elevated border border-border p-3 text-sm text-foreground focus:border-bronze focus:outline-none"
-                  />
+              <form onSubmit={handleDirectConfirm} className="flex flex-col flex-1 overflow-hidden space-y-4 animate-in fade-in duration-200">
+                <div className="shrink-0">
+                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
+                    STEP 04 OF 04
+                  </span>
+                  <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
+                    Client Details &amp; Confirmation
+                  </h3>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="eyebrow text-[11px] block mb-1 text-muted-foreground">Mobile Phone</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 99110 11193"
-                      value={booking.phone}
-                      onChange={e => setBooking({ ...booking, phone: e.target.value })}
-                      className="w-full bg-elevated border border-border p-3 text-sm text-foreground focus:border-bronze focus:outline-none"
-                    />
+
+                <div className="flex-1 overflow-y-auto pr-1 scrollbar-none space-y-3.5 max-h-[44vh]">
+                  {/* Full Name */}
+                  <div className="space-y-1">
+                    <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                      FULL NAME
+                    </label>
+                    <div className="relative flex items-center bg-[#18181d] border border-white/15 rounded-xl px-3.5 py-3 focus-within:border-bronze focus-within:ring-1 focus-within:ring-bronze/40 transition-all shadow-inner">
+                      <User className="h-4 w-4 text-bronze shrink-0" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Full Name (e.g. Rahul Sharma)"
+                        value={booking.name}
+                        onChange={e => setBooking({ ...booking, name: e.target.value })}
+                        className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-2.5 font-sans"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <label className="eyebrow text-[11px] block mb-1 text-muted-foreground">Email Address</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="client@gmail.com"
-                      value={booking.email}
-                      onChange={e => setBooking({ ...booking, email: e.target.value })}
-                      className="w-full bg-elevated border border-border p-3 text-sm text-foreground focus:border-bronze focus:outline-none"
-                    />
+
+                  {/* Phone & Email (2 columns on sm) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                        MOBILE PHONE
+                      </label>
+                      <div className="relative flex items-center bg-[#18181d] border border-white/15 rounded-xl px-3.5 py-3 focus-within:border-bronze focus-within:ring-1 focus-within:ring-bronze/40 transition-all shadow-inner">
+                        <Phone className="h-4 w-4 text-bronze shrink-0" />
+                        <input
+                          type="tel"
+                          required
+                          placeholder="+91 99110 11193"
+                          value={booking.phone}
+                          onChange={e => setBooking({ ...booking, phone: e.target.value })}
+                          className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-2.5 font-mono"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
+                        EMAIL (OPTIONAL)
+                      </label>
+                      <div className="relative flex items-center bg-[#18181d] border border-white/15 rounded-xl px-3.5 py-3 focus-within:border-bronze focus-within:ring-1 focus-within:ring-bronze/40 transition-all shadow-inner">
+                        <Mail className="h-4 w-4 text-bronze shrink-0" />
+                        <input
+                          type="email"
+                          placeholder="client@gmail.com"
+                          value={booking.email}
+                          onChange={e => setBooking({ ...booking, email: e.target.value })}
+                          className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-2.5 font-sans"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Summary Breakdown Card */}
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-2.5 font-mono text-xs shadow-inner">
+                    <div className="flex items-center justify-between text-neutral-400 text-[10px] uppercase tracking-wider pb-1 border-b border-white/5">
+                      <span>APPOINTMENT SUMMARY</span>
+                      <span className="text-bronze">APSARA SALON</span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-neutral-400">Service:</span>
+                      <span className="text-white font-bold">{selectedService.name}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-neutral-400">Stylist:</span>
+                      <span className="text-white font-bold">{selectedBarber.name} ({selectedBarber.role})</span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-neutral-400">Schedule:</span>
+                      <span className="text-bronze font-bold">{booking.date} at {booking.time}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1 border-t border-white/5">
+                      <span className="text-neutral-400">Estimated Total:</span>
+                      <span className="text-white font-bold text-sm">₹{selectedService.price}</span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-4 border border-border/40 bg-elevated/40 space-y-1 font-mono text-xs">
-                  <div className="text-muted-foreground uppercase text-[10px]">Summary:</div>
-                  <div className="text-foreground">{selectedService.name} with {selectedBarber.name}</div>
-                  <div className="text-bronze">{booking.date} at {booking.time} • ₹{selectedService.price}</div>
-                </div>
+                {/* Submit & WhatsApp Buttons */}
+                <div className="space-y-2 pt-2 shrink-0">
+                  <div className="flex gap-2.5 sm:gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="flex-1 py-3 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 flex items-center justify-center gap-1.5 transition-all active:scale-95"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>Back</span>
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="flex-[2] ios-btn-dark-pill !py-3 text-xs sm:text-sm font-bold hover:border-bronze shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
+                    >
+                      <span>{isSubmitting ? 'Reserving...' : 'Confirm Chair'}</span>
+                      <ArrowRight className="h-4 w-4 text-bronze" />
+                    </button>
+                  </div>
 
-                <div className="flex gap-3 pt-4">
                   <button
                     type="button"
-                    onClick={() => setStep(3)}
-                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
+                    onClick={handleWhatsAppBooking}
+                    className="w-full py-2.5 px-4 rounded-full bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all"
                   >
-                    ← Back
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md disabled:opacity-50"
-                  >
-                    {isSubmitting ? 'Reserving...' : 'Confirm Chair'}
+                    <svg className="h-4 w-4 fill-emerald-400" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                    <span>Instant WhatsApp Confirmation</span>
                   </button>
                 </div>
               </form>

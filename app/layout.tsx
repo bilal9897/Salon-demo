@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://apsarasalon.in'),
   title: 'APSARA SALON — Luxury Hair & Beauty Studio',
   description: 'A modern luxury approach to hair styling, precision cuts, and beauty sculpting. Book your appointment at Apsara Salon.',
   icons: {

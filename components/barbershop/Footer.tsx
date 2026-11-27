@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             {/* Atmospheric Blurry Black & White Background Image */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
               <Image
-                src="/images/service-hair-treatment.webp"
+                src="/images/services/service-treatment.webp"
                 alt="Apsara Salon Studio"
                 fill
                 sizes="(max-width: 768px) 100vw, 640px"
@@ -317,7 +317,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               {/* Atmospheric Blurry Black & White Background Image */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 <Image
-                  src="/images/service-hair-colour.webp"
+                  src="/images/services/service-color.webp"
                   alt="Apsara Salon Faridabad Studio"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"

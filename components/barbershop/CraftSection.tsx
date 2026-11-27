@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Scissors, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
+import { Scissors, ShieldCheck, Clock } from 'lucide-react';
 
 interface CraftSectionProps {
   onOpenBooking: () => void;
@@ -9,21 +9,21 @@ interface CraftSectionProps {
 
 export const CraftSection: React.FC<CraftSectionProps> = ({ onOpenBooking }) => {
   return (
-    <section id="club" className="relative z-10 px-4 py-8 sm:py-14 md:py-20 sm:px-8 md:px-16">
+    <section id="club" className="relative z-10 px-4 pt-12 pb-8 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14 sm:px-8 md:px-16">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-14 items-center">
           {/* Left Column: Editorial Statement & Stats */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <div className="space-y-2 sm:space-y-3">
               <span className="eyebrow text-bronze">THE PHILOSOPHY</span>
-              <h2 className="display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground">
+              <h2 className="display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground leading-[1.05]">
                 Not your<br />
                 <span className="text-muted-foreground">average</span><br />
                 barbershop.
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <p className="font-sans text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
                 We stripped away the noise and returned to what made classic grooming legendary: meticulous hand craftsmanship and unhurried chair time.
                 <span className="hidden sm:inline">
@@ -33,30 +33,19 @@ export const CraftSection: React.FC<CraftSectionProps> = ({ onOpenBooking }) => 
             </div>
 
             {/* Key Important Stats */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-6 border-t border-border/40 pt-6 sm:pt-8 max-w-lg">
-              <div className="p-2 sm:p-0">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 border-t border-border/40 pt-4 sm:pt-5 max-w-lg">
+              <div className="p-1 sm:p-0">
                 <div className="font-doto text-2xl sm:text-4xl font-bold text-foreground">12+</div>
                 <div className="eyebrow text-[9px] sm:text-[10px] text-muted-foreground mt-0.5 sm:mt-1">Years in craft</div>
               </div>
-              <div className="p-2 sm:p-0">
+              <div className="p-1 sm:p-0">
                 <div className="font-doto text-2xl sm:text-4xl font-bold text-foreground">100%</div>
                 <div className="eyebrow text-[9px] sm:text-[10px] text-muted-foreground mt-0.5 sm:mt-1">Straight Razor</div>
               </div>
-              <div className="p-2 sm:p-0">
+              <div className="p-1 sm:p-0">
                 <div className="font-doto text-2xl sm:text-4xl font-bold text-bronze">0.0mm</div>
                 <div className="eyebrow text-[9px] sm:text-[10px] text-muted-foreground mt-0.5 sm:mt-1">Zero Blade Blend</div>
               </div>
-            </div>
-
-            <div className="pt-2 sm:pt-4 flex items-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="ios-btn-dark-pill !py-3 !px-6 sm:!py-3.5 sm:!px-8 text-xs font-bold hover:border-bronze shadow-md group"
-              >
-                <span>Experience the difference</span>
-                <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
-              </button>
             </div>
           </div>
 
