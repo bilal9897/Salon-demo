@@ -131,6 +131,19 @@ Please confirm my appointment slot. Thank you!`;
         onClick={e => e.stopPropagation()}
         className="relative w-full max-w-xl sm:max-w-2xl rounded-3xl border border-white/15 bg-[#121215]/95 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-8 font-sans max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
       >
+        {/* Atmospheric Blurry Salon Studio Background Image */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          <Image
+            src="/images/gallery/gallery-chair.webp"
+            alt="Apsara Salon Sanctuary"
+            fill
+            sizes="700px"
+            className="object-cover object-center grayscale contrast-125 brightness-[0.28] blur-[2.5px] opacity-25 scale-105"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#121215]/85 via-[#121215]/92 to-[#121215]/95" />
+        </div>
+
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -143,7 +156,7 @@ Please confirm my appointment slot. Thank you!`;
 
         {isConfirmed ? (
           /* Confirmation Success Screen */
-          <div className="text-center py-8 sm:py-12 space-y-6 overflow-y-auto pr-1 scrollbar-none animate-in fade-in duration-300">
+          <div className="relative z-10 text-center py-8 sm:py-12 space-y-6 overflow-y-auto pr-1 scrollbar-none animate-in fade-in duration-300">
             <div className="mx-auto flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-bronze/15 text-bronze border border-bronze/40 shadow-[0_0_30px_rgba(205,162,116,0.2)]">
               <Check className="h-8 w-8 sm:h-10 sm:w-10 stroke-[2.5]" />
             </div>
@@ -206,7 +219,7 @@ Please confirm my appointment slot. Thank you!`;
           </div>
         ) : (
           /* Multi-Step Reservation Flow */
-          <div className="flex flex-col h-full overflow-hidden space-y-5">
+          <div className="relative z-10 flex flex-col h-full overflow-hidden space-y-5">
             {/* Modal Header & Stepper */}
             <div className="space-y-3.5 border-b border-white/10 pb-4 shrink-0">
               <div className="flex items-center gap-2">
