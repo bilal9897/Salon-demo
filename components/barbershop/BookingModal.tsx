@@ -51,9 +51,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     if (isOpen) {
       if (initialServiceId) {
         setBooking(prev => ({ ...prev, serviceId: initialServiceId }));
-      }
-      if (initialBarberId) {
+        setStep(2); // Already selected service: direct ask for barber!
+      } else if (initialBarberId) {
         setBooking(prev => ({ ...prev, barberId: initialBarberId }));
+        setStep(3); // Already selected barber: direct ask for time!
+      } else {
+        setStep(1);
       }
     }
   }, [isOpen, initialServiceId, initialBarberId]);
@@ -343,37 +346,62 @@ Please confirm my appointment slot. Thank you!`;
 
             {/* Step 2: Select Stylist */}
             {step === 2 && (
-              <div className="flex flex-col flex-1 overflow-hidden space-y-4 animate-in fade-in duration-200">
-                <div className="shrink-0">
-                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                    STEP 02 OF 04
-                  </span>
-                  <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
-                    Select Your Master Stylist
-                  </h3>
+              <div className="flex flex-col flex-1 overflow-hidden space-y-3 animate-in fade-in duration-200">
+                {/* Header & Selected Service Recap */}
+                <div className="shrink-0 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
+                        STEP 02 OF 04
+                      </span>
+                      <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
+                        Select Your Master Stylist
+                      </h3>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="text-[11px] font-mono text-bronze hover:underline font-semibold flex items-center gap-1"
+                    >
+                      <span>Change Service</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </div>
+
+                  {/* Selected Service Recap Pill */}
+                  <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+                    <div className="flex items-center gap-2 truncate">
+                      <span className="text-[9.5px] font-mono text-bronze uppercase bg-white/5 border border-white/10 px-2 py-0.5 rounded-full shrink-0">
+                        {selectedService.categoryLabel}
+                      </span>
+                      <span className="font-bold text-white truncate">{selectedService.name}</span>
+                    </div>
+                    <span className="text-bronze font-mono font-bold shrink-0 ml-2">₹{selectedService.price}</span>
+                  </div>
                 </div>
 
-                {/* Stylist Cards Grid with Images */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 overflow-y-auto pr-1 scrollbar-none flex-1 max-h-[44vh]">
+                {/* Stylist Cards: Compact Horizontal on Mobile, 3-Col on Desktop */}
+                <div className="space-y-2 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-3 overflow-y-auto pr-1 scrollbar-none flex-1 max-h-[46vh]">
                   {BARBERS.map(barber => {
                     const isSelected = booking.barberId === barber.id;
                     return (
                       <div
                         key={barber.id}
                         onClick={() => setBooking({ ...booking, barberId: barber.id })}
-                        className={`p-4 sm:p-5 border rounded-2xl cursor-pointer text-center flex flex-col items-center justify-between transition-all duration-200 group ${
+                        className={`p-2.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group flex sm:flex-col items-center justify-between gap-3 ${
                           isSelected
-                            ? 'border-bronze bg-bronze/10 shadow-[0_0_25px_rgba(205,162,116,0.18)] ring-1 ring-bronze/40 scale-[1.01]'
+                            ? 'border-bronze bg-bronze/10 shadow-[0_0_20px_rgba(205,162,116,0.18)] ring-1 ring-bronze/40'
                             : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20'
                         }`}
                       >
                         {/* Stylist Avatar */}
-                        <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border-2 mb-3 shadow-md transition-transform duration-300 group-hover:scale-105 shrink-0">
+                        <div className="relative h-14 w-14 sm:h-20 sm:w-20 rounded-full overflow-hidden border-2 shrink-0 transition-transform duration-300 group-hover:scale-105">
                           <Image
                             src={barber.image}
                             alt={barber.name}
                             fill
-                            sizes="96px"
+                            sizes="80px"
                             className={`object-cover object-top transition-all duration-300 ${
                               isSelected ? 'grayscale-0' : 'grayscale group-hover:grayscale-0'
                             }`}
@@ -384,30 +412,37 @@ Please confirm my appointment slot. Thank you!`;
                         </div>
 
                         {/* Name & Role */}
-                        <div className="space-y-1">
-                          <div className="font-archivo text-base sm:text-lg font-bold text-white tracking-wide">
+                        <div className="flex-1 sm:flex-initial text-left sm:text-center min-w-0">
+                          <div className="font-archivo text-sm sm:text-base font-bold text-white tracking-wide truncate">
                             {barber.name}
                           </div>
-                          <div className="text-[10px] font-mono text-bronze uppercase tracking-widest bg-white/5 border border-white/10 px-2 py-0.5 rounded-full inline-block">
+                          <div className="text-[9.5px] font-mono text-bronze uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full inline-block mt-0.5">
                             {barber.role}
                           </div>
                           {barber.bio && (
-                            <p className="text-[11px] text-neutral-400 line-clamp-2 leading-relaxed pt-1">
+                            <p className="text-[11px] text-neutral-400 line-clamp-1 sm:line-clamp-2 leading-relaxed mt-1 hidden sm:block">
                               {barber.bio}
                             </p>
                           )}
                         </div>
 
                         {/* Selection Pill */}
-                        <div className="mt-3 w-full pt-1">
+                        <div className="shrink-0 sm:w-full sm:pt-1">
                           <div
-                            className={`py-1.5 px-3 rounded-full text-[11px] font-mono font-semibold transition-all ${
+                            className={`h-7 sm:h-auto sm:py-1.5 px-3 rounded-full text-[10.5px] sm:text-[11px] font-mono font-semibold flex items-center justify-center gap-1.5 transition-all ${
                               isSelected
-                                ? 'bg-bronze text-black'
-                                : 'bg-white/5 text-neutral-400 group-hover:text-white group-hover:bg-white/10'
+                                ? 'bg-bronze text-black font-bold shadow-sm'
+                                : 'border border-white/15 text-neutral-400 group-hover:text-white group-hover:border-white/30'
                             }`}
                           >
-                            {isSelected ? '✓ Selected' : 'Choose'}
+                            {isSelected ? (
+                              <>
+                                <Check className="h-3 w-3 stroke-[3]" />
+                                <span>Selected</span>
+                              </>
+                            ) : (
+                              <span>Select</span>
+                            )}
                           </div>
                         </div>
                       </div>
