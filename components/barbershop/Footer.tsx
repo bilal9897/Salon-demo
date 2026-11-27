@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   MapPin,
   Phone,
@@ -108,151 +109,187 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-bronze/5 blur-[120px] pointer-events-none rounded-full" />
 
       <div className="mx-auto max-w-7xl space-y-12 sm:space-y-16 relative">
-        {/* WhatsApp Direct Appointment Booking Form */}
+        {/* WhatsApp Direct Appointment Booking Form (Styled like Service & Price List Card) */}
         <div className="max-w-xl mx-auto w-full">
           <form
             onSubmit={handleWhatsAppSubmit}
-            className="rounded-[28px] sm:rounded-3xl border border-white/10 bg-[#141416]/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 shadow-2xl space-y-4"
+            className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-4"
           >
-            {/* YOUR NAME */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                YOUR NAME
-              </label>
-              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
-                <User className="h-4 w-4 text-neutral-400 shrink-0" />
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Full Name"
-                  className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-3"
-                />
+            {/* Atmospheric Blurry Black & White Background Image */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+              <Image
+                src="/images/service-hair-treatment.webp"
+                alt="Apsara Salon Studio"
+                fill
+                sizes="(max-width: 768px) 100vw, 640px"
+                className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-25 scale-105 transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" />
+            </div>
+
+            {/* Card Header (Category Badge & Live Status) */}
+            <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
+              <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
+                ONLINE RESERVATIONS
+              </span>
+              <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+                <Clock className="h-3 w-3 text-bronze" />
+                <span>INSTANT CONFIRM</span>
               </div>
             </div>
 
-            {/* PHONE NUMBER */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                PHONE NUMBER
-              </label>
-              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
-                <Phone className="h-4 w-4 text-neutral-400 shrink-0" />
-                <input
-                  type="tel"
-                  required
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
-                  className="bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-3 font-mono"
-                />
-              </div>
+            {/* Title & Subtitle */}
+            <div className="relative z-10 pt-1 pb-1">
+              <h3 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
+                Direct Appointment Booking
+              </h3>
+              <span className="text-[11px] font-mono text-muted-foreground block">
+                Instant chair reservation with Apsara Salon master team via WhatsApp
+              </span>
             </div>
 
-            {/* SELECT SERVICE */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                SELECT SERVICE
-              </label>
-              <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
-                <select
-                  value={formData.service}
-                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full bg-transparent text-sm text-white focus:outline-none appearance-none cursor-pointer pr-6 [&>option]:bg-[#141416] [&>option]:text-white"
-                >
-                  <option value="" className="text-neutral-500">Choose a service</option>
-                  <option value="Signature Haircut & Styling">Signature Haircut &amp; Styling</option>
-                  <option value="Skin Fade & Taper">Skin Fade &amp; Taper</option>
-                  <option value="Hot Towel Beard Shave">Hot Towel Beard Shave</option>
-                  <option value="Keratin Therapy & Smoothening">Keratin Therapy &amp; Smoothening</option>
-                  <option value="Hair Spa & Scalp Therapy">Hair Spa &amp; Scalp Therapy</option>
-                  <option value="Custom Color & Highlights">Custom Color &amp; Highlights</option>
-                  <option value="Hydra-Glow Facial & Clean-up">Hydra-Glow Facial &amp; Clean-up</option>
-                  <option value="Bridal / Groom Makeover">Bridal / Groom Makeover</option>
-                </select>
-                <ChevronDown className="h-4 w-4 text-neutral-400 pointer-events-none absolute right-4" />
-              </div>
-            </div>
-
-            {/* DATE & TIME (2 Columns) */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {/* DATE */}
-              <div className="space-y-1.5">
-                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                  DATE
+            {/* Form Fields Container */}
+            <div className="relative z-10 space-y-3.5 border-t border-b border-white/10 py-3 my-1">
+              {/* YOUR NAME */}
+              <div className="space-y-1">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                  YOUR NAME
                 </label>
-                <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-3.5 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
-                  <Calendar className="h-4 w-4 text-neutral-400 shrink-0" />
+                <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 sm:py-3 focus-within:border-bronze transition-all">
+                  <User className="h-4 w-4 text-bronze shrink-0" />
                   <input
-                    type={formData.date ? "date" : "text"}
-                    onFocus={(e) => (e.target.type = "date")}
-                    onBlur={(e) => {
-                      if (!formData.date) e.target.type = "text";
-                    }}
-                    placeholder="Pick date"
-                    value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="[color-scheme:dark] bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full ml-2 cursor-pointer text-xs sm:text-sm"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Full Name"
+                    className="bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none w-full ml-2.5 font-sans"
                   />
                 </div>
               </div>
 
-              {/* TIME */}
-              <div className="space-y-1.5">
-                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                  TIME
+              {/* PHONE NUMBER */}
+              <div className="space-y-1">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                  PHONE NUMBER
                 </label>
-                <div className="relative flex items-center bg-[#101013] border border-white/10 rounded-2xl px-3.5 py-3 sm:py-3.5 focus-within:border-white/30 transition-all">
-                  <select
-                    value={formData.time}
-                    onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                    className="w-full bg-transparent text-sm text-white focus:outline-none appearance-none cursor-pointer pr-5 [&>option]:bg-[#141416] [&>option]:text-white text-xs sm:text-sm"
-                  >
-                    <option value="" className="text-neutral-500">Time</option>
-                    <option value="10:00 AM">10:00 AM</option>
-                    <option value="11:00 AM">11:00 AM</option>
-                    <option value="12:00 PM">12:00 PM</option>
-                    <option value="01:00 PM">01:00 PM</option>
-                    <option value="02:00 PM">02:00 PM</option>
-                    <option value="03:00 PM">03:00 PM</option>
-                    <option value="04:00 PM">04:00 PM</option>
-                    <option value="05:00 PM">05:00 PM</option>
-                    <option value="06:00 PM">06:00 PM</option>
-                    <option value="07:00 PM">07:00 PM</option>
-                    <option value="08:00 PM">08:00 PM</option>
-                  </select>
-                  <ChevronDown className="h-4 w-4 text-neutral-400 pointer-events-none absolute right-3.5" />
+                <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 sm:py-3 focus-within:border-bronze transition-all">
+                  <Phone className="h-4 w-4 text-bronze shrink-0" />
+                  <input
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+91 99110 11193"
+                    className="bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none w-full ml-2.5 font-mono"
+                  />
                 </div>
+              </div>
+
+              {/* SELECT SERVICE */}
+              <div className="space-y-1">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                  SELECT SERVICE
+                </label>
+                <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 sm:py-3 focus-within:border-bronze transition-all">
+                  <select
+                    value={formData.service}
+                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                    className="w-full bg-transparent text-xs sm:text-sm text-foreground focus:outline-none appearance-none cursor-pointer pr-6 [&>option]:bg-card [&>option]:text-foreground font-sans"
+                  >
+                    <option value="" className="text-muted-foreground">Choose a salon service</option>
+                    <option value="Signature Haircut & Styling">Signature Haircut &amp; Styling</option>
+                    <option value="Skin Fade & Taper">Skin Fade &amp; Taper</option>
+                    <option value="Hot Towel Beard Shave">Hot Towel Beard Shave</option>
+                    <option value="Keratin Therapy & Smoothening">Keratin Therapy &amp; Smoothening</option>
+                    <option value="Hair Spa & Scalp Therapy">Hair Spa &amp; Scalp Therapy</option>
+                    <option value="Custom Color & Highlights">Custom Color &amp; Highlights</option>
+                    <option value="Hydra-Glow Facial & Clean-up">Hydra-Glow Facial &amp; Clean-up</option>
+                    <option value="Bridal / Groom Makeover">Bridal / Groom Makeover</option>
+                  </select>
+                  <ChevronDown className="h-4 w-4 text-muted-foreground pointer-events-none absolute right-3.5" />
+                </div>
+              </div>
+
+              {/* DATE & TIME (2 Columns) */}
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                {/* DATE */}
+                <div className="space-y-1">
+                  <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                    DATE
+                  </label>
+                  <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2.5 focus-within:border-bronze transition-all">
+                    <Calendar className="h-3.5 w-3.5 text-bronze shrink-0" />
+                    <input
+                      type={formData.date ? "date" : "text"}
+                      onFocus={(e) => (e.target.type = "date")}
+                      onBlur={(e) => {
+                        if (!formData.date) e.target.type = "text";
+                      }}
+                      placeholder="Pick date"
+                      value={formData.date}
+                      onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                      className="[color-scheme:dark] bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none w-full ml-2 cursor-pointer font-sans"
+                    />
+                  </div>
+                </div>
+
+                {/* TIME */}
+                <div className="space-y-1">
+                  <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                    TIME
+                  </label>
+                  <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2.5 focus-within:border-bronze transition-all">
+                    <select
+                      value={formData.time}
+                      onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                      className="w-full bg-transparent text-xs text-foreground focus:outline-none appearance-none cursor-pointer pr-4 [&>option]:bg-card [&>option]:text-foreground font-sans"
+                    >
+                      <option value="" className="text-muted-foreground">Select time</option>
+                      <option value="10:00 AM">10:00 AM</option>
+                      <option value="11:00 AM">11:00 AM</option>
+                      <option value="12:00 PM">12:00 PM</option>
+                      <option value="01:00 PM">01:00 PM</option>
+                      <option value="02:00 PM">02:00 PM</option>
+                      <option value="03:00 PM">03:00 PM</option>
+                      <option value="04:00 PM">04:00 PM</option>
+                      <option value="05:00 PM">05:00 PM</option>
+                      <option value="06:00 PM">06:00 PM</option>
+                      <option value="07:00 PM">07:00 PM</option>
+                      <option value="08:00 PM">08:00 PM</option>
+                    </select>
+                    <ChevronDown className="h-3.5 w-3.5 text-muted-foreground pointer-events-none absolute right-2.5" />
+                  </div>
+                </div>
+              </div>
+
+              {/* MESSAGE (OPTIONAL) */}
+              <div className="space-y-1">
+                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                  SPECIAL REQUESTS (OPTIONAL)
+                </label>
+                <textarea
+                  rows={2}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Hair length, styling preference, or specialist request..."
+                  className="bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-bronze transition-all resize-none w-full font-sans"
+                />
               </div>
             </div>
 
-            {/* MESSAGE (OPTIONAL) */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-neutral-400 font-semibold block">
-                MESSAGE (OPTIONAL)
-              </label>
-              <textarea
-                rows={2}
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Special preferences..."
-                className="bg-[#101013] border border-white/10 rounded-2xl px-4 py-3 sm:py-3.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 transition-all resize-none w-full"
-              />
-            </div>
-
             {/* SUBMIT BUTTON */}
-            <div className="pt-2">
+            <div className="relative z-10 pt-1">
               <button
                 type="submit"
-                className="ios-btn-dark-pill w-full justify-center !py-3.5 sm:!py-4 text-sm font-semibold shadow-xl hover:border-bronze cursor-pointer group"
+                className="ios-btn-dark-pill w-full justify-center !py-3.5 text-xs sm:text-sm font-bold shadow-xl hover:border-bronze cursor-pointer group"
               >
                 <WhatsAppIcon className="h-4 w-4 text-emerald-400 group-hover:scale-110 transition-transform" />
                 <span>Confirm on WhatsApp</span>
                 <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
               </button>
-              <p className="text-center text-[11px] font-sans text-neutral-500 mt-2.5">
-                Direct booking confirmation via WhatsApp
+              <p className="text-center text-[10px] font-mono text-muted-foreground mt-2">
+                Direct booking confirmation via official WhatsApp
               </p>
             </div>
           </form>
@@ -273,63 +310,93 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </p>
           </div>
 
-          {/* 2-Column Grid: Contact Card (Left) & Map Card (Right) */}
+          {/* 2-Column Grid: Contact Card (Left) & Map Card (Right) - Styled like Service & Price List Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
             {/* Find Us Information Card */}
-            <div className="rounded-[28px] sm:rounded-[32px] border border-white/10 bg-[#131316] p-6 sm:p-8 md:p-9 space-y-5 sm:space-y-6 shadow-2xl flex flex-col justify-between">
-              {/* LOCATION */}
-              <div className="space-y-2">
-                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
-                  LOCATION
-                </span>
-                <p className="font-serif text-lg sm:text-xl font-medium text-white leading-snug">
-                  {BRAND_CONFIG.address}
-                </p>
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-5">
+              {/* Atmospheric Blurry Black & White Background Image */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                <Image
+                  src="/images/service-hair-colour.webp"
+                  alt="Apsara Salon Faridabad Studio"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-25 scale-105 transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" />
               </div>
 
-              <div className="border-b border-white/10" />
-
-              {/* PHONE */}
-              <div className="space-y-2">
-                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
-                  PHONE
+              {/* Card Header (Pill Badge & Status) */}
+              <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
+                <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
+                  STUDIO LOCATION
                 </span>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-serif text-lg sm:text-xl font-medium text-white tracking-wide">
-                    {BRAND_CONFIG.phone}
-                  </span>
-                  <a
-                    href={`tel:${BRAND_CONFIG.phone}`}
-                    className="ios-btn-dark-pill !py-2 !px-5 text-xs sm:text-sm font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-bronze" />
-                    <span>Call</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
-                  </a>
+                <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>OPEN TODAY</span>
                 </div>
               </div>
 
-              <div className="border-b border-white/10" />
-
-              {/* OPENING HOURS */}
-              <div className="space-y-2">
-                <span className="text-[11px] font-mono tracking-[0.2em] text-neutral-400 font-semibold block uppercase">
-                  OPENING HOURS
+              {/* Title & Subtitle */}
+              <div className="relative z-10 pt-1 pb-1">
+                <h4 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
+                  Apsara Salon (Unisex)
+                </h4>
+                <span className="text-[11px] font-mono text-muted-foreground block">
+                  Pioneering hair architecture and bespoke grooming in Faridabad
                 </span>
-                <p className="font-serif text-base sm:text-lg font-medium text-white">
-                  Daily: 8:30 AM – 9:00 PM
-                </p>
               </div>
 
-              <div className="border-b border-white/10" />
+              {/* Studio Details List */}
+              <div className="relative z-10 border-t border-b border-white/10 py-3 my-1 space-y-4 divide-y divide-white/5">
+                {/* LOCATION */}
+                <div className="space-y-1 pt-1">
+                  <span className="text-[10px] font-mono tracking-[0.2em] text-muted-foreground uppercase font-semibold block">
+                    STUDIO ADDRESS
+                  </span>
+                  <p className="font-serif text-base sm:text-lg font-medium text-foreground leading-snug">
+                    {BRAND_CONFIG.address}
+                  </p>
+                </div>
+
+                {/* PHONE */}
+                <div className="space-y-1 pt-3">
+                  <span className="text-[10px] font-mono tracking-[0.2em] text-muted-foreground uppercase font-semibold block">
+                    TELEPHONE &amp; DESK
+                  </span>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-serif text-base sm:text-lg font-medium text-foreground tracking-wide font-mono">
+                      {BRAND_CONFIG.phone}
+                    </span>
+                    <a
+                      href={`tel:${BRAND_CONFIG.phone}`}
+                      className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
+                    >
+                      <Phone className="h-3 w-3 text-bronze" />
+                      <span>Call</span>
+                      <ArrowRight className="h-3 w-3 text-bronze transition-transform group-hover:translate-x-1" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* OPENING HOURS */}
+                <div className="space-y-1 pt-3">
+                  <span className="text-[10px] font-mono tracking-[0.2em] text-muted-foreground uppercase font-semibold block">
+                    HOURS OF OPERATION
+                  </span>
+                  <p className="font-serif text-sm sm:text-base font-medium text-foreground">
+                    Daily: 8:30 AM – 9:00 PM <span className="text-xs font-mono text-bronze ml-2">(Walk-ins Welcome)</span>
+                  </p>
+                </div>
+              </div>
 
               {/* DUAL PILL BUTTONS: WhatsApp & Instagram */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-1">
+              <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
                 <a
                   href="https://wa.me/919911011193"
                   target="_blank"
                   rel="noreferrer"
-                  className="ios-btn-dark-pill !py-3 !px-4 text-xs sm:text-sm font-semibold justify-center hover:border-bronze group flex items-center gap-2 shadow-md active:scale-95"
+                  className="ios-btn-dark-pill !py-2.5 !px-3 text-xs font-semibold justify-center hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                 >
                   <GreenWhatsAppIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>WhatsApp</span>
@@ -340,7 +407,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={BRAND_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="ios-btn-dark-pill !py-3 !px-4 text-xs sm:text-sm font-semibold justify-center hover:border-bronze group flex items-center gap-2 shadow-md active:scale-95"
+                  className="ios-btn-dark-pill !py-2.5 !px-3 text-xs font-semibold justify-center hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                 >
                   <PinkInstagramIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>Instagram</span>
@@ -350,7 +417,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Map Card */}
-            <div className="rounded-[28px] sm:rounded-[32px] border border-white/10 overflow-hidden bg-[#131316] shadow-2xl relative min-h-[340px] sm:min-h-[400px] flex flex-col justify-between">
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze min-h-[380px] sm:min-h-[440px] flex flex-col justify-between group p-5 sm:p-6">
               {/* Interactive Google Map Iframe with Luxury Dark Filter */}
               <iframe
                 title="Apsara Salon Unisex Faridabad Location Map"
@@ -363,30 +430,41 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 w-full h-full"
+                className="absolute inset-0 w-full h-full z-0"
               />
 
-              {/* Floating Top Location Tag */}
-              <div className="relative z-10 m-4 sm:m-6 self-start pointer-events-auto">
-                <a
-                  href={BRAND_CONFIG.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-2 shadow-xl"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-bronze" />
-                  <span>Shop 5B/20, NIT 5, Faridabad</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-bronze" />
-                </a>
+              {/* Map Gradient Vignette Overlay to integrate with card border */}
+              <div className="absolute inset-0 bg-gradient-to-t from-card/85 via-transparent to-card/70 pointer-events-none z-0" />
+
+              {/* Floating Top Header (Matching Service Card Header) */}
+              <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10 backdrop-blur-md bg-background/80 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 px-5 sm:px-6 pt-5 sm:pt-6">
+                <span className="eyebrow bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
+                  INTERACTIVE MAP
+                </span>
+                <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+                  <MapPin className="h-3 w-3 text-bronze" />
+                  <span>NIT 5 FARIDABAD</span>
+                </div>
               </div>
 
-              {/* Floating Bottom Directions Button */}
-              <div className="relative z-10 m-4 sm:m-6 self-end pointer-events-auto">
+              {/* Floating Bottom Location & Directions Bar */}
+              <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4">
                 <a
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="ios-btn-dark-pill !py-2.5 !px-5 text-xs font-semibold hover:border-bronze group flex items-center gap-2 shadow-2xl"
+                  className="ios-btn-dark-pill !py-2 !px-3.5 text-xs font-semibold hover:border-bronze group flex items-center justify-center gap-2 shadow-xl"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-bronze" />
+                  <span className="truncate">Shop 5B/20, NIT 5</span>
+                  <ArrowUpRight className="h-3 w-3 text-bronze" />
+                </a>
+
+                <a
+                  href={BRAND_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center justify-center gap-2 shadow-2xl"
                 >
                   <Navigation className="h-3.5 w-3.5 text-bronze" />
                   <span>Get Directions</span>
