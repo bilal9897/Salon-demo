@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:dist": "next build && node build_dist.mjs",
+    "deploy": "wrangler pages deploy dist",
     "start": "next start",
     "lint": "next lint"
   },
