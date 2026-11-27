@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/images/.webp', type: 'image/png' },
+      { url: '/images/apsara-logo-icon.webp', type: 'image/webp' },
       { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
     ],
     apple: [
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     siteName: 'APSARA SALON',
     images: [
       {
-        url: '/images/.webp',
+        url: '/images/apsara-logo-full.webp',
         width: 1200,
         height: 630,
-        alt: 'NORTH & BLADE Hero',
+        alt: 'Apsara Salon',
       },
     ],
     locale: 'en_US',
@@ -43,7 +43,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/images/.webp" />
+        <link rel="icon" type="image/webp" sizes="192x192" href="/images/apsara-logo-icon.webp" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

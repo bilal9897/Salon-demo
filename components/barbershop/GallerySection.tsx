@@ -97,7 +97,7 @@ export const GallerySection: React.FC = () => {
         {/* 5-Image Horizontal Swipe / Scroll Carousel */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-1.5 sm:pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {previewItems.map((item, index) => (
@@ -137,7 +137,7 @@ export const GallerySection: React.FC = () => {
         </div>
 
         {/* Right-aligned small glassy button with border line AFTER button */}
-        <div className="pt-2 pb-5 flex justify-end border-b border-border/30">
+        <div className="!mt-1 sm:!mt-2 pt-1 pb-4 flex justify-end border-b border-border/30">
           <Link
             href="/gallery"
             className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"

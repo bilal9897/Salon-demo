@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             {/* Elegant Silver Laurel Wreath Emblem */}
             <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white/5 border border-white/10 p-0.5 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-bronze/40 transition-all shadow-md">
               <img
-                src="/images/.webp"
+                src="/images/apsara-logo-icon.webp"
                 alt="Apsara Salon Emblem"
                 className="h-full w-full object-contain filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]"
               />
@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <img
-                src="/images/.webp"
+                src="/images/apsara-logo-icon.webp"
                 alt="Apsara Salon Logo"
                 className="h-6 w-6 object-contain"
               />
@@ -196,9 +196,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                 setMobileMenuOpen(false);
                 onOpenBooking();
               }}
-              className="ios-btn-light-pill w-full justify-center !py-3 text-xs font-bold"
+              className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold hover:border-bronze shadow-md group"
             >
               <span>Book Appointment at Apsara</span>
+              <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
             </button>
           </div>
         </div>

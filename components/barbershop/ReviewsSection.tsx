@@ -181,12 +181,12 @@ export const ReviewsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Auto-Rotating Reviews Carousel */}
+        {/* Auto-Rotating Reviews Carousel (Pushed down with ample top padding to avoid top-edge clipping) */}
         <div
           ref={scrollRef}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory mt-4 sm:mt-6 pt-3 sm:pt-4 pb-4 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {REAL_REVIEWS.map((rev, index) => {
@@ -195,9 +195,9 @@ export const ReviewsSection: React.FC = () => {
               <div
                 key={rev.id}
                 onClick={() => setCurrentIndex(index)}
-                className={`shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] snap-center rounded-xl border transition-all duration-500 py-3 px-3.5 sm:py-3.5 sm:px-4 flex flex-col justify-between shadow-xl cursor-pointer ${
+                className={`shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] snap-center rounded-xl border transition-all duration-300 py-3.5 px-4 flex flex-col justify-between shadow-xl cursor-pointer ${
                   isActive
-                    ? 'border-white/40 bg-[#161619] scale-[1.01]'
+                    ? 'border-white/50 bg-[#18181c] shadow-2xl'
                     : 'border-white/10 bg-[#121215]/80 opacity-75 hover:opacity-100 hover:border-white/25'
                 }`}
               >

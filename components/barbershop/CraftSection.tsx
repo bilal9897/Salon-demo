@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Scissors, ShieldCheck, Clock } from 'lucide-react';
+import { Scissors, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
 
 interface CraftSectionProps {
   onOpenBooking: () => void;
@@ -52,9 +52,10 @@ export const CraftSection: React.FC<CraftSectionProps> = ({ onOpenBooking }) => 
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="ios-btn-light-pill !py-3 !px-6 sm:!py-3.5 sm:!px-8 text-xs font-bold"
+                className="ios-btn-dark-pill !py-3 !px-6 sm:!py-3.5 sm:!px-8 text-xs font-bold hover:border-bronze shadow-md group"
               >
-                Experience the difference
+                <span>Experience the difference</span>
+                <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
               </button>
             </div>
           </div>

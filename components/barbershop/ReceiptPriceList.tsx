@@ -94,7 +94,7 @@ export const ReceiptPriceList: React.FC<ReceiptPriceListProps> = ({ onSelectServ
                   onSelectService(selectedItem);
                 }
               }}
-              className="btn-solid w-full !py-4 justify-between"
+              className="ios-btn-dark-pill w-full !py-4 justify-between hover:border-bronze shadow-xl cursor-pointer"
             >
               <span>PROCEED WITH SELECTED CUT</span>
               <ArrowRight className="h-4 w-4" />

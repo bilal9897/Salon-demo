@@ -97,7 +97,7 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
         {/* Horizontal Left-Swipeable Barbers Carousel */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-1.5 sm:pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {BARBERS.map((barber) => (
@@ -150,7 +150,7 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
         </div>
 
         {/* Section Footer: Right-aligned small glassy button with border line AFTER button */}
-        <div className="pt-2 pb-5 border-b border-border/30 flex justify-end">
+        <div className="!mt-1 sm:!mt-2 pt-1 pb-4 border-b border-border/30 flex justify-end">
           <a
             href={`https://wa.me/919911011193?text=${encodeURIComponent('Hello Apsara Salon, I would like to reserve a stylist chair at NIT 5, Faridabad.')}`}
             target="_blank"

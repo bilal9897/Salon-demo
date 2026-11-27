@@ -319,9 +319,9 @@ export default function GalleryClient() {
                   setActiveLightboxIndex(null);
                   setIsBookingOpen(true);
                 }}
-                className="px-6 py-2.5 rounded-full bg-white text-black hover:bg-bronze hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xl shrink-0"
+                className="ios-btn-dark-pill !py-2.5 !px-6 text-xs font-semibold hover:border-bronze flex items-center justify-center gap-2 shadow-xl shrink-0"
               >
-                <Calendar className="h-3.5 w-3.5" />
+                <Calendar className="h-3.5 w-3.5 text-bronze" />
                 <span>Book This Style</span>
               </button>
             </div>

@@ -103,7 +103,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 setStep(1);
                 onClose();
               }}
-              className="btn-solid !py-3.5 !px-8 text-xs"
+              className="ios-btn-dark-pill !py-3.5 !px-8 text-xs font-semibold hover:border-bronze shadow-md"
             >
               Done
             </button>
@@ -174,7 +174,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="btn-solid w-full !py-3.5 mt-4"
+                  className="ios-btn-dark-pill w-full justify-center !py-3.5 mt-4 text-xs font-semibold hover:border-bronze shadow-md"
                 >
                   Continue to Barber Selection →
                 </button>
@@ -204,14 +204,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="btn-line !py-3.5 flex-1"
+                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
                   >
                     ← Back
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="btn-solid !py-3.5 flex-1"
+                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md"
                   >
                     Select Time →
                   </button>
@@ -257,14 +257,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="btn-line !py-3.5 flex-1"
+                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
                   >
                     ← Back
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="btn-solid !py-3.5 flex-1"
+                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md"
                   >
                     Enter Details →
                   </button>
@@ -321,14 +321,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="btn-line !py-3.5 flex-1"
+                    className="ios-glass-capsule !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze"
                   >
                     ← Back
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-solid !py-3.5 flex-1"
+                    className="ios-btn-dark-pill !py-3.5 flex-1 justify-center text-xs font-semibold hover:border-bronze shadow-md disabled:opacity-50"
                   >
                     {isSubmitting ? 'Reserving...' : 'Confirm Chair'}
                   </button>

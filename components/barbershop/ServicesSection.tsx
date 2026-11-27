@@ -134,7 +134,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Existing Card Presentation with Embedded Service & Price List */}
         <div
           ref={scrollContainerRef}
-          className={`flex gap-5 sm:gap-6 pb-6 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 ${
+          className={`flex gap-5 sm:gap-6 pb-1.5 sm:pb-2 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 ${
             filteredCards.length === 1 ? 'justify-center' : ''
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -245,7 +245,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         </div>
 
         {/* Right-aligned link to full directory with border line AFTER button */}
-        <div className="pt-2 pb-5 flex justify-end border-b border-border/30">
+        <div className="!mt-1 sm:!mt-2 pt-1 pb-4 flex justify-end border-b border-border/30">
           <Link
             href="/services"
             className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"

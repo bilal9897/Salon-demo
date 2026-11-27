@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { BRAND_CONFIG } from '@/lib/data';
+import { Phone, ArrowRight } from 'lucide-react';
 
 interface FloatingBottomBarProps {
   onOpenBooking: () => void;
@@ -26,20 +27,22 @@ export const FloatingBottomBar: React.FC<FloatingBottomBarProps> = ({
         <button
           type="button"
           onClick={onOpenBooking}
-          className="flex-1 h-12 sm:h-14 rounded-full bg-[#121214]/90 hover:bg-[#1a1a1e] active:scale-[0.98] border border-white/20 backdrop-blur-xl text-white font-sans text-sm sm:text-[15px] font-bold tracking-wide shadow-2xl flex items-center justify-center transition-all duration-200"
+          className="ios-btn-dark-pill flex-1 h-12 sm:h-14 justify-center !text-sm sm:!text-[15px] font-bold tracking-wide shadow-2xl hover:border-bronze active:scale-[0.98] group"
           aria-label="Book Appointment"
         >
           <span>Book Appointment</span>
+          <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
         </button>
 
-        {/* Right Frosted Smoke Glassy Pill: [ Contact ] */}
+        {/* Right Dark Glassy Pill: [ Call ] */}
         <a
           href={`tel:${BRAND_CONFIG.phone}`}
-          className="w-28 sm:w-32 h-12 sm:h-14 rounded-full bg-[#3d3833]/80 hover:bg-[#4a443e] active:scale-[0.98] border border-white/20 backdrop-blur-xl text-white font-sans text-sm sm:text-[15px] font-bold tracking-wide shadow-2xl flex items-center justify-center transition-all duration-200 shrink-0"
+          className="ios-btn-dark-pill w-28 sm:w-32 h-12 sm:h-14 justify-center !text-sm sm:!text-[15px] font-bold tracking-wide shadow-2xl hover:border-bronze active:scale-[0.98] shrink-0 group flex items-center gap-1.5"
           title={`Call ${BRAND_CONFIG.phone}`}
           aria-label={`Call ${BRAND_CONFIG.phone}`}
         >
-          <span>Contact</span>
+          <Phone className="h-3.5 w-3.5 text-bronze" />
+          <span>Call</span>
         </a>
       </div>
     </aside>

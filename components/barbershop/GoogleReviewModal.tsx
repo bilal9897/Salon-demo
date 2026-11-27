@@ -127,10 +127,10 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
             href={BRAND_CONFIG.mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-amber-400 hover:text-black text-xs font-bold transition-all shadow-md shrink-0"
+            className="ios-btn-dark-pill !py-1.5 !px-3.5 text-xs font-semibold hover:border-bronze flex items-center gap-1.5 shrink-0 shadow-md"
           >
             <span>Rate Us</span>
-            <ExternalLink className="h-3 w-3" />
+            <ExternalLink className="h-3 w-3 text-bronze" />
           </a>
         </div>
 
@@ -186,11 +186,11 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
             href={BRAND_CONFIG.mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex-1 py-3 px-4 rounded-full bg-white text-black hover:bg-amber-400 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg"
+            className="ios-btn-dark-pill flex-1 !py-3 !px-4 text-xs font-semibold justify-center hover:border-bronze flex items-center gap-2 shadow-lg"
           >
             <GoogleLogoIcon className="h-4 w-4" />
             <span>Write a Review on Google</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 text-bronze" />
           </a>
 
           {onOpenBooking && (
@@ -200,7 +200,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
                 onClose();
                 onOpenBooking();
               }}
-              className="py-3 px-5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-white flex items-center justify-center gap-2 transition-all shadow-md shrink-0"
+              className="ios-btn-dark-pill !py-3 !px-5 text-xs font-semibold justify-center hover:border-bronze flex items-center gap-2 shadow-md shrink-0"
             >
               <Calendar className="h-3.5 w-3.5 text-bronze" />
               <span>Book Appointment</span>

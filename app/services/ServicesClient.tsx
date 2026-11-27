@@ -291,7 +291,7 @@ export default function ServicesClient() {
             <button
               type="button"
               onClick={() => setShowReceiptTicket(!showReceiptTicket)}
-              className="ios-btn-light-pill !py-2.5 !px-5 text-xs font-bold shrink-0"
+              className="ios-btn-dark-pill !py-2.5 !px-5 text-xs font-semibold hover:border-bronze shrink-0 shadow-md"
             >
               <span>{showReceiptTicket ? 'Hide Ticket' : 'Show Thermal Ticket'}</span>
             </button>

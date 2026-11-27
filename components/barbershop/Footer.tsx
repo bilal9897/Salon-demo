@@ -7,6 +7,7 @@ import {
   Phone,
   Mail,
   Clock,
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Sparkles,
@@ -244,10 +245,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3.5 sm:py-4 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#25D366] hover:text-white transition-all duration-300 shadow-xl flex items-center justify-center gap-2 group active:scale-[0.99] cursor-pointer"
+                className="ios-btn-dark-pill w-full justify-center !py-3.5 sm:!py-4 text-sm font-semibold shadow-xl hover:border-bronze cursor-pointer group"
               >
-                <WhatsAppIcon className="h-4 w-4 text-black group-hover:text-white transition-colors" />
+                <WhatsAppIcon className="h-4 w-4 text-emerald-400 group-hover:scale-110 transition-transform" />
                 <span>Confirm on WhatsApp</span>
+                <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-center text-[11px] font-sans text-neutral-500 mt-2.5">
                 Direct booking confirmation via WhatsApp
@@ -298,9 +300,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   </span>
                   <a
                     href={`tel:${BRAND_CONFIG.phone}`}
-                    className="px-6 py-2 rounded-full bg-[#2a2a2e] hover:bg-white hover:text-black border border-white/10 text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
+                    className="ios-btn-dark-pill !py-2 !px-5 text-xs sm:text-sm font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                   >
-                    Call
+                    <Phone className="h-3.5 w-3.5 text-bronze" />
+                    <span>Call</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
@@ -325,20 +329,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href="https://wa.me/919911011193"
                   target="_blank"
                   rel="noreferrer"
-                  className="py-3 px-4 rounded-full bg-[#222226] hover:bg-[#25D366] hover:border-[#25D366] hover:text-white border border-white/10 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm group active:scale-95"
+                  className="ios-btn-dark-pill !py-3 !px-4 text-xs sm:text-sm font-semibold justify-center hover:border-bronze group flex items-center gap-2 shadow-md active:scale-95"
                 >
                   <GreenWhatsAppIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>WhatsApp</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
                 </a>
 
                 <a
                   href={BRAND_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="py-3 px-4 rounded-full bg-[#222226] hover:bg-white hover:text-black border border-white/10 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm group active:scale-95"
+                  className="ios-btn-dark-pill !py-3 !px-4 text-xs sm:text-sm font-semibold justify-center hover:border-bronze group flex items-center gap-2 shadow-md active:scale-95"
                 >
                   <PinkInstagramIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>Instagram</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
@@ -366,7 +372,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-white hover:bg-white hover:text-black transition-all shadow-xl"
+                  className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-2 shadow-xl"
                 >
                   <MapPin className="h-3.5 w-3.5 text-bronze" />
                   <span>Shop 5B/20, NIT 5, Faridabad</span>
@@ -380,10 +386,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs hover:bg-[#25D366] hover:text-white transition-all shadow-2xl"
+                  className="ios-btn-dark-pill !py-2.5 !px-5 text-xs font-semibold hover:border-bronze group flex items-center gap-2 shadow-2xl"
                 >
-                  <Navigation className="h-3.5 w-3.5" />
+                  <Navigation className="h-3.5 w-3.5 text-bronze" />
                   <span>Get Directions</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
@@ -396,7 +403,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="md:col-span-5 space-y-3.5">
             <div className="flex items-center gap-3.5">
               <img
-                src="/images/.webp"
+                src="/images/apsara-logo-full.webp"
                 alt="Apsara Salon Emblem"
                 className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] shrink-0"
               />
