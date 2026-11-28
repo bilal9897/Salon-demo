@@ -207,7 +207,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         {/* Horizontal Swipe / Scroll Carousel - Tall 9:16 Reels Showcase */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {previewItems.map((item, index) => (
@@ -216,7 +216,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               onClick={() => {
                 setSelectedVideo(item);
               }}
-              className="relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-card shadow-2xl transition-all duration-500 hover:border-bronze cursor-pointer"
+              className="relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] min-h-[440px] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze cursor-pointer"
             >
               <Image
                 src={item.image}

@@ -97,13 +97,13 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
         {/* Horizontal Left-Swipeable Barbers Carousel */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-1.5 sm:pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-1.5 sm:pb-2 scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {BARBERS.map((barber) => (
             <div
               key={barber.id}
-              className="relative shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] aspect-[3/4] sm:aspect-[4/5] snap-center rounded-2xl overflow-hidden bg-card border border-white/10 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between p-5 sm:p-6 group"
+              className="relative shrink-0 w-[84vw] sm:w-[360px] md:w-[390px] aspect-[3/4] sm:aspect-[4/5] min-h-[440px] sm:min-h-[480px] snap-center rounded-2xl overflow-hidden bg-[#141417] ios-hardware-card border border-white/10 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between p-5 sm:p-6 group"
             >
               {/* Full-Fill Barber Image */}
               <Image
@@ -113,7 +113,7 @@ export const BarbersSection: React.FC<BarbersSectionProps> = ({ onSelectBarber }
                 sizes="(max-width: 768px) 85vw, 390px"
                 className="object-cover object-center grayscale contrast-125 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0 z-0"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent z-0 opacity-95" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/70 to-transparent z-0 opacity-95" />
 
               {/* Role Pill Badge (Top Right) */}
               <div className="relative z-10 self-end">

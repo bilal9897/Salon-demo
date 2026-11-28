@@ -12,6 +12,8 @@ interface ScrollHeroVideoProps {
 
 const TOTAL_FRAMES = VIDEO_CONFIG.totalFrames || 240;
 const PLAY_PORTION = VIDEO_CONFIG.playPortion || 0.86;
+// iOS WebKit bounded memory budget: keep max 24 frames in memory at any time (~150MB instead of 2000MB)
+const MAX_CACHE_SIZE = 24;
 
 const getFramePath = (index: number) =>
   `/videos/frames/frame_${String(index).padStart(4, '0')}.webp`;
@@ -25,10 +27,70 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
   const [progress, setProgress] = useState(0);
   const [isReady, setIsReady] = useState(false);
 
-  // Cache for preloaded HTMLImageElements
+  // Sliding-window cache for preloaded HTMLImageElements
   const framesCache = useRef<Map<number, HTMLImageElement>>(new Map());
+  const pendingRequests = useRef<Set<number>>(new Set());
   const currentDrawnFrame = useRef<number>(1);
   const targetFrameRef = useRef<number>(1);
+
+  // Evict frames farthest from target frame to prevent WebKit memory exhaustion
+  const evictExcessFrames = useCallback(() => {
+    if (framesCache.current.size <= MAX_CACHE_SIZE) return;
+
+    let furthestFrame = -1;
+    let maxDistance = -1;
+    const target = targetFrameRef.current;
+
+    for (const frameNum of framesCache.current.keys()) {
+      // Never evict frame 1 (poster fallback)
+      if (frameNum === 1) continue;
+      const dist = Math.abs(frameNum - target);
+      if (dist > maxDistance) {
+        maxDistance = dist;
+        furthestFrame = frameNum;
+      }
+    }
+
+    if (furthestFrame !== -1) {
+      const img = framesCache.current.get(furthestFrame);
+      if (img) {
+        img.onload = null;
+        img.onerror = null;
+        img.src = ''; // Critical: tells iOS WebKit to deallocate the RGBA bitmap from GPU memory
+      }
+      framesCache.current.delete(furthestFrame);
+    }
+  }, []);
+
+  // Request a frame into cache with concurrent throttle
+  const requestFrame = useCallback((frameNum: number, priority = false) => {
+    if (framesCache.current.has(frameNum) || pendingRequests.current.has(frameNum)) return;
+    if (pendingRequests.current.size >= 4 && !priority) return;
+
+    pendingRequests.current.add(frameNum);
+    const img = new Image();
+    img.src = getFramePath(frameNum);
+    img.onload = () => {
+      pendingRequests.current.delete(frameNum);
+      framesCache.current.set(frameNum, img);
+      evictExcessFrames();
+
+      // If this is the frame the user currently needs, paint immediately
+      if (Math.abs(frameNum - targetFrameRef.current) <= 1) {
+        const canvas = canvasRef.current;
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            currentDrawnFrame.current = frameNum;
+          }
+        }
+      }
+    };
+    img.onerror = () => {
+      pendingRequests.current.delete(frameNum);
+    };
+  }, [evictExcessFrames]);
 
   // Draw a frame to canvas, with seamless fallback to closest loaded frame
   const drawFrame = useCallback((frameNum: number) => {
@@ -37,7 +99,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Check if the requested frame is ready in cache
+    // 1. Check if the exact requested frame is ready in cache
     const targetImg = framesCache.current.get(frameNum);
     if (targetImg && targetImg.complete && targetImg.naturalWidth > 0) {
       ctx.drawImage(targetImg, 0, 0, canvas.width, canvas.height);
@@ -45,7 +107,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       return;
     }
 
-    // Otherwise, draw the closest available frame to prevent any blank flickers
+    // 2. Otherwise, draw closest available frame so canvas NEVER turns blank/black
     let bestFrame = currentDrawnFrame.current;
     let minDiff = Infinity;
     for (const [f, img] of framesCache.current.entries()) {
@@ -63,71 +125,73 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       ctx.drawImage(nearestImg, 0, 0, canvas.width, canvas.height);
     }
 
-    // Trigger load for the desired frame if not already cached
-    if (!targetImg) {
-      const img = new Image();
-      img.src = getFramePath(frameNum);
-      img.onload = () => {
-        framesCache.current.set(frameNum, img);
-        if (Math.abs(frameNum - targetFrameRef.current) <= 2) {
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentDrawnFrame.current = frameNum;
-        }
-      };
-      framesCache.current.set(frameNum, img);
-    }
-  }, []);
+    // 3. Trigger priority load for the requested frame and neighbors
+    requestFrame(frameNum, true);
+    if (frameNum < TOTAL_FRAMES) requestFrame(frameNum + 1);
+    if (frameNum > 1) requestFrame(frameNum - 1);
+  }, [requestFrame]);
 
-  // Initialize canvas and progressive preloading matching portrait frames
+  // Initialize canvas with memory-safe dimensions & preload keyframes safely
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // 1. Immediately load frame 1 (poster frame) and configure exact canvas dimensions
+    // 1. Immediately load frame 1 (poster frame)
     const firstImg = new Image();
     firstImg.src = getFramePath(1);
     firstImg.onload = () => {
       if (canvas) {
-        canvas.width = firstImg.naturalWidth || 1080;
-        canvas.height = firstImg.naturalHeight || 1920;
+        // Optimize canvas resolution for mobile devices to prevent WebKit memory exhaustion
+        const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+        const baseWidth = firstImg.naturalWidth || 1080;
+        const baseHeight = firstImg.naturalHeight || 1920;
+        const targetWidth = isMobile ? Math.min(720, baseWidth) : baseWidth;
+        const targetHeight = Math.round(targetWidth * (baseHeight / baseWidth));
+
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
       }
       framesCache.current.set(1, firstImg);
       drawFrame(1);
       setIsReady(true);
     };
 
-    // 2. Preload coarse keyframes first (every 5th frame)
+    // 2. Preload sparse keyframes (every 16th frame: ~15 frames total)
+    // This allows instantaneous scrubbing while using < 150MB RAM on iOS
     const keyframes: number[] = [];
-    for (let i = 1; i <= TOTAL_FRAMES; i += 5) {
+    for (let i = 1; i <= TOTAL_FRAMES; i += 16) {
       if (i !== 1) keyframes.push(i);
     }
 
     let keyIdx = 0;
-    const preloadKeyframes = () => {
+    const preloadNextKeyframe = () => {
       if (keyIdx >= keyframes.length) {
-        preloadRemaining();
         return;
       }
+
       const f = keyframes[keyIdx++];
       const img = new Image();
       img.src = getFramePath(f);
       img.onload = () => {
         framesCache.current.set(f, img);
-        preloadKeyframes();
+        preloadNextKeyframe();
       };
-      img.onerror = () => preloadKeyframes();
+      img.onerror = () => {
+        preloadNextKeyframe();
+      };
     };
-    preloadKeyframes();
 
-    // 3. Preload all remaining intermediate frames in background
-    const preloadRemaining = () => {
-      for (let i = 1; i <= TOTAL_FRAMES; i++) {
-        if (!framesCache.current.has(i)) {
-          const img = new Image();
-          img.src = getFramePath(i);
-          img.onload = () => framesCache.current.set(i, img);
-        }
-      }
+    preloadNextKeyframe();
+
+    return () => {
+      // Clear cache on unmount to free memory
+      framesCache.current.forEach((img) => {
+        img.onload = null;
+        img.onerror = null;
+        img.src = '';
+      });
+      framesCache.current.clear();
+      pendingRequests.current.clear();
     };
   }, [drawFrame]);
 
@@ -154,6 +218,11 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
       drawFrame(targetFrame);
 
+      // Preload next immediate frames in scroll direction
+      if (targetFrame + 1 <= TOTAL_FRAMES) requestFrame(targetFrame + 1);
+      if (targetFrame + 2 <= TOTAL_FRAMES) requestFrame(targetFrame + 2);
+      if (targetFrame - 1 >= 1) requestFrame(targetFrame - 1);
+
       // Hero is active strictly within hero scrubbing; hide as soon as reaching the end of hero/crossing ticker
       const isHeroActive = rect.bottom > window.innerHeight && rawProgress < 0.94;
       onHeroActiveChange?.(isHeroActive);
@@ -171,7 +240,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [drawFrame, onHeroActiveChange]);
+  }, [drawFrame, requestFrame, onHeroActiveChange]);
 
   // Determine active beat based on progress
   const beat1Active = progress >= 0 && progress < 0.28;
@@ -185,7 +254,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
       aria-label="Introduction"
       className="relative h-[320vh] md:h-[400vh] bg-background"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden grain">
+      <div className="sticky top-0 h-screen min-h-[100dvh] w-full overflow-hidden grain">
         {/* Scrim overlays for cinematic contrast */}
         <div className="absolute inset-x-0 top-0 h-40 scrim-top z-10 pointer-events-none" />
         <div className="absolute inset-0 scrim-bottom opacity-75 z-10 pointer-events-none" />
@@ -200,7 +269,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover object-center filter brightness-[0.76] contrast-[1.08] transition-opacity duration-300 ${
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
             isReady ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -217,9 +286,8 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 1: WELCOME. */}
         <div
-          className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 pointer-events-none ${
-            beat1Active ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
-          }`}
+          className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 pointer-events-none ${beat1Active ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
+            }`}
         >
           {/* Apsara Salon Official Laurel Emblem Logo */}
           <div className="mb-3 sm:mb-4 relative h-14 w-14 sm:h-18 sm:w-18 md:h-20 md:w-20 drop-shadow-[0_4px_24px_rgba(212,175,55,0.45)]">
@@ -257,9 +325,8 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 2: Step inside */}
         <div
-          className={`absolute bottom-[18vh] left-6 sm:left-12 md:left-20 z-20 transition-all duration-700 pointer-events-none ${
-            beat2Active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
-          }`}
+          className={`absolute bottom-[18vh] left-6 sm:left-12 md:left-20 z-20 transition-all duration-700 pointer-events-none ${beat2Active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
+            }`}
         >
           <span className="eyebrow text-muted-foreground block mb-2">The Sanctuary</span>
           <h2 className="display text-5xl sm:text-7xl md:text-8xl text-foreground">
@@ -272,9 +339,8 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 3: THE CRAFT */}
         <div
-          className={`absolute right-6 sm:right-12 md:right-20 top-1/2 -translate-y-1/2 text-right z-20 transition-all duration-700 pointer-events-none ${
-            beat3Active ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'
-          }`}
+          className={`absolute right-6 sm:right-12 md:right-20 top-1/2 -translate-y-1/2 text-right z-20 transition-all duration-700 pointer-events-none ${beat3Active ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'
+            }`}
         >
           <span className="eyebrow text-bronze block mb-2">
             {VIDEO_CONFIG.beats.craft.label}
@@ -289,9 +355,8 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 4: LEAVE DIFFERENT. */}
         <div
-          className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 ${
-            beat4Active ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'
-          }`}
+          className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 ${beat4Active ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'
+            }`}
         >
           <span className="eyebrow text-bronze mb-3">{BRAND_CONFIG.name}</span>
           <h2 className="display text-6xl sm:text-8xl md:text-9xl text-foreground">

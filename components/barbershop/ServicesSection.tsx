@@ -134,7 +134,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Existing Card Presentation with Embedded Service & Price List */}
         <div
           ref={scrollContainerRef}
-          className={`flex gap-5 sm:gap-6 pb-1.5 sm:pb-2 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 ${
+          className={`flex gap-5 sm:gap-6 pb-1.5 sm:pb-2 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0 ${
             filteredCards.length === 1 ? 'justify-center' : ''
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -146,7 +146,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             return (
               <div
                 key={card.id}
-                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-5 sm:p-6"
+                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] min-h-[480px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-5 sm:p-6"
               >
                 {/* Atmospheric Blurry Black & White Background Image */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -157,7 +157,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     sizes="(max-width: 768px) 86vw, 400px"
                     className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-30 scale-105 transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-card/75 via-card/88 to-card" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#141417]/80 via-[#141417]/95 to-[#141417]" />
                 </div>
 
                 {/* Card Header (Category Badges & Duration) */}

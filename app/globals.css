@@ -6,33 +6,33 @@
 
 :root {
   --radius: 9999px; /* iOS pill curve */
-  --background: oklch(13% 0.002 90);
-  --foreground: oklch(94% 0.012 80);
-  --card: oklch(20% 0.003 100);
-  --card-foreground: oklch(94% 0.012 80);
-  --elevated: oklch(26% 0.005 90);
-  --popover: oklch(20% 0.003 100);
-  --popover-foreground: oklch(94% 0.012 80);
-  --primary: oklch(94% 0.012 80);
-  --primary-foreground: oklch(13% 0.002 90);
-  --secondary: oklch(26% 0.005 90);
-  --secondary-foreground: oklch(94% 0.012 80);
-  --muted: oklch(20% 0.003 100);
-  --muted-foreground: oklch(66% 0.012 80);
+  --background: #080707;
+  --foreground: #efeae2;
+  --card: #151518;
+  --card-foreground: #efeae2;
+  --elevated: #1e1e22;
+  --popover: #151518;
+  --popover-foreground: #efeae2;
+  --primary: #efeae2;
+  --primary-foreground: #080707;
+  --secondary: #1e1e22;
+  --secondary-foreground: #efeae2;
+  --muted: #18181b;
+  --muted-foreground: #96918a;
   --accent: #d4d8de; /* Crisp luxury metallic silver */
   --accent-foreground: #0b0c0e;
   --bronze: #d4d8de; /* Replaced #b4885d with silver */
-  --destructive: oklch(60% 0.2 27);
-  --destructive-foreground: oklch(94% 0.012 80);
-  --border: oklch(75% 0.008 260 / 0.16);
-  --input: oklch(75% 0.008 260 / 0.28);
+  --destructive: #de3c37;
+  --destructive-foreground: #efeae2;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.18);
   --ring: #d4d8de;
-  --scrim: oklch(8% 0 0);
+  --scrim: #020202;
 
-  --aura-1: #384252; /* Obsidian & cool silver ambience */
-  --aura-2: #202b38;
-  --aura-3: #2d3748;
-  --aura-4: #161e27;
+  --aura-1: #2a3340; /* Obsidian & cool silver ambience */
+  --aura-2: #19222c;
+  --aura-3: #222b38;
+  --aura-4: #121820;
 
   --font-display: 'Anton', sans-serif;
   --font-archivo: 'Archivo Black', sans-serif;
@@ -45,13 +45,26 @@
   --font-syne: 'Syne', sans-serif;
 }
 
+/* iOS WebKit Hardware Compositing & Momentum Scrolling */
+.ios-smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-hardware-card {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   selection-background-color: var(--accent);
   selection-color: var(--background);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Custom Utilities */
@@ -340,10 +353,17 @@ body {
 .aura-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.45;
+  filter: blur(100px);
+  opacity: 0.35;
   will-change: transform;
   pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .aura-blob {
+    filter: blur(50px) !important;
+    opacity: 0.22 !important;
+  }
 }
 
 .aura-a {
