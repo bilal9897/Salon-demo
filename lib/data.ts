@@ -730,7 +730,7 @@ export const BRIDAL_PACKAGES: BridalPackage[] = [
     price: '₹15999',
     numericPrice: 15999,
     minutes: 360,
-    image: '/images/services/service-color.webp',
+    image: '/images/services/pre-bridal-1.webp',
     includes: [
       'Advance Facial x 2',
       'Bleach/D-Tan x 2',
@@ -754,7 +754,7 @@ export const BRIDAL_PACKAGES: BridalPackage[] = [
     price: '₹20999',
     numericPrice: 20999,
     minutes: 420,
-    image: '/images/services/service-treatment.webp',
+    image: '/images/services/pre-bridal-2.webp',
     includes: [
       'Advance Facial x 2',
       'Bleach/D-Tan x 2',

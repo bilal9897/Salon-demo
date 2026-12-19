@@ -132,9 +132,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section
       id="services"
-      className="relative z-10 px-4 pt-8 pb-6 sm:pt-12 sm:pb-10 md:pt-16 md:pb-12 sm:px-8 md:px-16 bg-background/50 overflow-hidden"
+      className="relative z-10 px-4 pt-6 pb-5 sm:pt-10 sm:pb-8 md:pt-12 md:pb-10 sm:px-8 md:px-16 bg-background/50 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-10">
+      <div className="mx-auto max-w-6xl space-y-5 sm:space-y-7">
         {/* Section Header (Left-Aligned) */}
         <div className="text-left space-y-3 max-w-3xl">
           <span className="eyebrow text-bronze text-xs sm:text-sm tracking-widest">
@@ -159,7 +159,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         </div>
 
         {/* Horizontally Scrollable Category Filter Bar + Quick-Jump to #packages */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/20 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/20 pb-3">
           <div className="flex items-center flex-nowrap gap-2 overflow-x-auto pb-1 scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0 min-w-0">
             {categories.map((cat) => (
               <button
@@ -244,7 +244,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             return (
               <div
                 key={card.id}
-                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] min-h-[500px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-5 sm:p-6"
+                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] min-h-[410px] sm:min-h-[440px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-4 sm:p-5"
               >
                 {/* Atmospheric Blurry Black & White Background Image */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -342,7 +342,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 )}
 
                 {/* Selectable Service Rate Sheet Row List */}
-                <div className="relative z-10 my-2.5 space-y-0.5 max-h-[220px] sm:max-h-[245px] overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5 border-t border-b border-white/10 py-1">
+                <div className="relative z-10 my-2 space-y-1 max-h-[205px] sm:max-h-[230px] overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5 border-t border-b border-white/10 py-1">
                   {activeItems.map((item, idx) => {
                     const isSelected = currentItem?.serviceId === item.serviceId;
                     const rowResolved = item.waxVariants
@@ -366,7 +366,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                             handleSelectItem(card.id, item);
                           }
                         }}
-                        className={`w-full flex items-center justify-between py-2 px-2.5 rounded-lg transition-all cursor-pointer text-left ${
+                        className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-xl transition-all cursor-pointer text-left ${
                           isSelected
                             ? 'bg-white/15 border border-bronze text-foreground shadow-sm'
                             : 'hover:bg-white/5 border border-transparent text-foreground/85 hover:text-foreground'
@@ -383,17 +383,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                               {item.name}
                             </span>
 
-                            {/* Brand / Line Tag & Facial Step Count cleanly on secondary line */}
+                            {/* Brand / Line Tag & Facial Step Count cleanly on a single secondary line */}
                             {(item.steps || item.brandTag) && (
-                              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                              <div className="flex items-center flex-wrap gap-1.5 mt-0.5">
                                 {item.brandTag && (
-                                  <span className="inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-white/10 font-mono text-[9px] text-bronze uppercase tracking-wider">
+                                  <span className="inline-block px-1.5 py-[1px] rounded-[6px] bg-white/[0.06] border border-white/10 font-mono text-[9px] text-bronze uppercase tracking-wider whitespace-nowrap">
                                     {item.brandTag}
                                   </span>
                                 )}
                                 {item.steps && (
-                                  <span className="font-mono text-[10px] text-muted-foreground">
-                                    {item.steps}
+                                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                                    {item.brandTag ? `· ${item.steps}` : item.steps}
                                   </span>
                                 )}
                               </div>
@@ -455,95 +455,101 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         </div>
 
         {/* Dedicated Pre-Bridal Packages Section (#packages) directly below individual service cards */}
-        <div id="packages" className="scroll-mt-24 pt-4 sm:pt-6 space-y-5 sm:space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div className="space-y-1.5">
+        <div id="packages" className="scroll-mt-24 pt-2 sm:pt-3 space-y-3 sm:space-y-4">
+          <div className="flex items-end justify-between gap-2">
+            <div className="space-y-1">
               <span className="eyebrow text-bronze text-[10px] sm:text-xs tracking-[0.25em] block">
                 BRIDAL &amp; SPECIAL OCCASION
               </span>
-              <h3 className="display text-3xl sm:text-5xl text-foreground">
+              <h3 className="display text-3xl sm:text-4xl text-foreground">
                 Pre-Bridal Packages.
               </h3>
             </div>
-            <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
-              02 Curated Packages
+            <span className="font-mono text-[10px] sm:text-[11px] text-muted-foreground uppercase tracking-widest shrink-0 flex items-center gap-1">
+              <span>02 Packages</span>
+              <span className="md:hidden text-bronze">• Swipe →</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <div
+            className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 pb-1 md:grid md:grid-cols-2 md:overflow-visible md:mx-0 md:px-0"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
             {BRIDAL_PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
-                className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-5 sm:p-6"
+                className="relative shrink-0 w-[86vw] sm:w-[390px] md:w-auto snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
               >
-                {/* Atmospheric Blurry Studio Background */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                {/* Suitable Editorial Image Banner + Overlay Header */}
+                <div className="relative h-32 sm:h-36 w-full overflow-hidden">
                   <Image
                     src={pkg.image}
                     alt={pkg.name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    className="object-cover object-center grayscale contrast-115 brightness-[0.36] blur-[2px] opacity-30 scale-105 transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 86vw, 560px"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#141417]/80 via-[#141417]/95 to-[#141417]" />
-                </div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#080707]/60 via-transparent to-[#141417]" />
 
-                {/* Package Header */}
-                <div className="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                  <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold whitespace-nowrap">
-                    {pkg.badge}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 shrink-0 whitespace-nowrap">
-                    <Clock className="h-3 w-3 text-bronze" />
-                    <span>{pkg.minutes} MIN</span>
+                  <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">
+                    <span className="eyebrow bg-[#080707]/75 backdrop-blur-md px-2.5 py-1 text-[9.5px] sm:text-[10px] text-bronze border border-white/15 rounded-full font-bold whitespace-nowrap">
+                      {pkg.badge}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-foreground/90 bg-[#080707]/75 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 shrink-0 whitespace-nowrap">
+                      <Clock className="h-3 w-3 text-bronze" />
+                      <span>{pkg.minutes} MIN</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Title & Package Price */}
-                <div className="relative z-10 flex items-end justify-between gap-3 pt-3 pb-3">
-                  <div className="min-w-0">
-                    <h4 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide leading-tight">
-                      {pkg.name}
-                    </h4>
-                    <span className="text-[11px] font-mono text-muted-foreground block mt-0.5">
-                      {pkg.includes.length} services included
-                    </span>
+                {/* Compact Card Body */}
+                <div className="p-4 sm:p-5 pt-2 flex flex-col flex-1 justify-between">
+                  {/* Title & Package Price */}
+                  <div className="flex items-end justify-between gap-3 pb-2.5">
+                    <div className="min-w-0">
+                      <h4 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide leading-tight">
+                        {pkg.name}
+                      </h4>
+                      <span className="text-[11px] font-mono text-muted-foreground block mt-0.5">
+                        {pkg.includes.length} services included
+                      </span>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="text-[9px] font-mono uppercase text-muted-foreground tracking-wider block">
+                        PACKAGE PRICE
+                      </span>
+                      <span className="font-doto text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                        {pkg.price}
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-[9px] font-mono uppercase text-muted-foreground tracking-wider block">
-                      PACKAGE PRICE
-                    </span>
-                    <span className="font-doto text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                      {pkg.price}
-                    </span>
-                  </div>
-                </div>
 
-                {/* Bulleted Inclusions List */}
-                <ul className="relative z-10 my-2 border-t border-b border-white/10 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-                  {pkg.includes.map((inc, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-[13px] font-sans text-foreground/90"
+                  {/* Compact Scrollable Bulleted Inclusions List */}
+                  <ul className="my-1.5 border-t border-b border-white/10 py-2 max-h-[158px] sm:max-h-[168px] overflow-y-auto pr-1 scrollbar-thin grid grid-cols-2 gap-x-2.5 gap-y-1.5">
+                    {pkg.includes.map((inc, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-1.5 text-[11px] sm:text-xs font-sans text-foreground/90 leading-snug"
+                      >
+                        <Check className="h-3 w-3 text-bronze shrink-0 mt-0.5" />
+                        <span className="min-w-0 break-words">{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Reserve Package CTA */}
+                  <div className="pt-2.5 mt-auto">
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(pkg.serviceId)}
+                      className="ios-btn-dark-pill w-full justify-center !py-2.5 !px-3 text-[11px] sm:text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
                     >
-                      <Check className="h-3.5 w-3.5 text-bronze shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Reserve Package CTA */}
-                <div className="relative z-10 pt-3 mt-auto">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(pkg.serviceId)}
-                    className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
-                  >
-                    <span className="truncate">
-                      Reserve {pkg.name} for {pkg.price}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0" />
-                  </button>
+                      <span className="truncate">
+                        Reserve {pkg.name} for {pkg.price}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

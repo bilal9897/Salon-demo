@@ -157,8 +157,8 @@ export const PriceMenuCard: React.FC<PriceMenuCardProps> = ({
                   setSelectedLabel(item.name);
                   if (onSelectService) onSelectService(resolvedServiceId);
                 }}
-                className={`py-[12px] px-1 flex items-center justify-between cursor-pointer transition-colors group ${
-                  isSelected ? 'bg-white/[0.06] -mx-1 px-2 rounded-lg' : 'hover:bg-white/[0.02]'
+                className={`py-[10px] px-2 flex items-center justify-between cursor-pointer transition-colors group rounded-xl ${
+                  isSelected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.02]'
                 }`}
               >
                 <div className="min-w-0 pr-3">

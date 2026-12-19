@@ -68,22 +68,23 @@ export default function MeetArtistClient() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto space-y-20 sm:space-y-28 relative z-10"
+        className="pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto space-y-12 sm:space-y-16 relative z-10"
       >
-        {/* Breadcrumb Bar */}
-        <div className="flex items-center justify-between border-b border-border/30 pb-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Home</span>
-          </Link>
-          <span className="eyebrow text-bronze text-[10px] sm:text-xs">PROFESSIONAL PROFILE</span>
-        </div>
+        <div className="space-y-5 sm:space-y-7">
+          {/* Breadcrumb Bar */}
+          <div className="flex items-center justify-between border-b border-border/30 pb-3.5">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to Home</span>
+            </Link>
+            <span className="eyebrow text-bronze text-[10px] sm:text-xs">PROFESSIONAL PROFILE</span>
+          </div>
 
-        {/* Section A — Professional Profile Hero */}
-        <section aria-label="Professional Profile Hero" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Section A — Professional Profile Hero */}
+          <section aria-label="Professional Profile Hero" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <span className="eyebrow text-bronze block">{ARTIST_PROFILE.profileHeroEyebrow}</span>
             <h1 className="display text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] text-foreground leading-[0.9]">
@@ -192,10 +193,11 @@ export default function MeetArtistClient() {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </div>
 
         {/* Section B — About the Artist */}
-        <section aria-label="About the Artist" className="border-t border-border/30 pt-14 sm:pt-20">
+        <section aria-label="About the Artist" className="border-t border-border/30 pt-10 sm:pt-14">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-3">
               <span className="eyebrow text-bronze block">ABOUT THE ARTIST</span>
