@@ -219,7 +219,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Service Cards Carousel */}
         <div
           ref={scrollContainerRef}
-          className={`flex gap-5 sm:gap-6 pb-1.5 sm:pb-2 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0 ${
+          className={`flex items-stretch gap-5 sm:gap-6 pb-1.5 sm:pb-2 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 sm:mx-0 sm:px-0 ${
             filteredCards.length === 1 ? 'justify-center' : ''
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -244,7 +244,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             return (
               <div
                 key={card.id}
-                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] min-h-[410px] sm:min-h-[440px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group p-4 sm:p-5"
+                className="relative shrink-0 w-[86vw] sm:w-[380px] md:w-[400px] h-[475px] sm:h-[495px] snap-center rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col group p-4 sm:p-5"
               >
                 {/* Atmospheric Blurry Black & White Background Image */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -342,7 +342,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 )}
 
                 {/* Selectable Service Rate Sheet Row List */}
-                <div className="relative z-10 my-2 space-y-1 max-h-[205px] sm:max-h-[230px] overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5 border-t border-b border-white/10 py-1">
+                <div className="relative z-10 my-2 flex-1 min-h-0 space-y-1 overflow-y-auto pr-1 scrollbar-thin divide-y divide-white/5 border-t border-b border-white/10 py-1">
                   {activeItems.map((item, idx) => {
                     const isSelected = currentItem?.serviceId === item.serviceId;
                     const rowResolved = item.waxVariants
@@ -437,11 +437,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 </div>
 
                 {/* Full-Width Bottom Reservation CTA */}
-                <div className="relative z-10 pt-2 mt-auto">
+                <div className="relative z-10 pt-2">
                   <button
                     type="button"
                     onClick={() => onSelectService(resolved.targetServiceId)}
-                    className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
+                    className="ios-btn-dark-pill w-full justify-center !py-2.5 !px-3.5 text-[11px] sm:text-xs font-bold shadow-md hover:border-bronze cursor-pointer"
                   >
                     <span className="truncate">
                       Reserve {resolved.displayName} for {resolved.displayPrice}
@@ -472,7 +472,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
 
           <div
-            className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 pb-1 md:grid md:grid-cols-2 md:overflow-visible md:mx-0 md:px-0"
+            className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 pb-1 md:grid md:grid-cols-2 md:overflow-visible md:mx-0 md:px-0"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {BRIDAL_PACKAGES.map((pkg) => (
@@ -525,7 +525,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </div>
 
                   {/* Compact Scrollable Bulleted Inclusions List */}
-                  <ul className="my-1.5 border-t border-b border-white/10 py-2 max-h-[158px] sm:max-h-[168px] overflow-y-auto pr-1 scrollbar-thin grid grid-cols-2 gap-x-2.5 gap-y-1.5">
+                  <ul className="my-1.5 flex-1 min-h-0 border-t border-b border-white/10 py-2 max-h-[168px] sm:max-h-[180px] overflow-y-auto pr-1 scrollbar-thin grid grid-cols-2 gap-x-2.5 gap-y-1.5 content-start">
                     {pkg.includes.map((inc, idx) => (
                       <li
                         key={idx}
