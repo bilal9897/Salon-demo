@@ -186,14 +186,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     className="w-full bg-transparent text-xs sm:text-sm text-foreground focus:outline-none appearance-none cursor-pointer pr-6 [&>option]:bg-card [&>option]:text-foreground font-sans"
                   >
                     <option value="" className="text-muted-foreground">Choose a salon service</option>
-                    <option value="Signature Haircut & Styling">Signature Haircut &amp; Styling</option>
-                    <option value="Skin Fade & Taper">Skin Fade &amp; Taper</option>
-                    <option value="Hot Towel Beard Shave">Hot Towel Beard Shave</option>
-                    <option value="Keratin Therapy & Smoothening">Keratin Therapy &amp; Smoothening</option>
-                    <option value="Hair Spa & Scalp Therapy">Hair Spa &amp; Scalp Therapy</option>
-                    <option value="Custom Color & Highlights">Custom Color &amp; Highlights</option>
-                    <option value="Hydra-Glow Facial & Clean-up">Hydra-Glow Facial &amp; Clean-up</option>
-                    <option value="Bridal / Groom Makeover">Bridal / Groom Makeover</option>
+                    <option value="Hair Services (Cut / Blow Dry / Styling)">Hair Services (Cut / Blow Dry / Styling)</option>
+                    <option value="Hair Coloring Services">Hair Coloring Services</option>
+                    <option value="Hair Spa / Head Massage">Hair Spa / Head Massage</option>
+                    <option value="Hair Protein Treatment (Keratin / Botox / Nano)">Hair Protein Treatment (Keratin / Botox / Nano)</option>
+                    <option value="Hair Texture Services (Rebounding / Smoothning)">Hair Texture Services (Rebounding / Smoothning)</option>
+                    <option value="Facial Menu / Advanced Facials">Facial Menu / Advanced Facials</option>
+                    <option value="De-Tan / Bleach &amp; Waxing Menu">De-Tan / Bleach &amp; Waxing Menu</option>
+                    <option value="Tightening Mask &amp; Body Care / Hand &amp; Foot Care">Mask &amp; Body Care / Hand &amp; Foot Care</option>
+                    <option value="Makeup (Bridal / Party / Engagement / Groom)">Makeup (Bridal / Party / Engagement / Groom)</option>
+                    <option value="Pre-Bridal Packages (₹15999 / ₹20999)">Pre-Bridal Packages (₹15999 / ₹20999)</option>
                   </select>
                   <ChevronDown className="h-4 w-4 text-muted-foreground pointer-events-none absolute right-3.5" />
                 </div>
@@ -583,33 +585,33 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <span className="eyebrow text-bronze block text-[11px]">SERVICES</span>
               <ul className="space-y-2 text-xs font-sans text-muted-foreground">
                 <li>
-                  <Link href="/services#hair-cut" className="hover:text-foreground transition-colors">
-                    Signature Haircut
+                  <Link href="/services#hair-services" className="hover:text-foreground transition-colors">
+                    Hair Services &amp; Coloring
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#hair-cut" className="hover:text-foreground transition-colors">
-                    Skin Fade &amp; Taper
+                  <Link href="/services#hair-protein" className="hover:text-foreground transition-colors">
+                    Hair Protein &amp; Texture
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#beard" className="hover:text-foreground transition-colors">
-                    Hot Towel Beard Shave
+                  <Link href="/services#facial-menu" className="hover:text-foreground transition-colors">
+                    Facial &amp; Advanced Facials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#color" className="hover:text-foreground transition-colors">
-                    Custom Color &amp; Highlights
+                  <Link href="/services#detan-bleach" className="hover:text-foreground transition-colors">
+                    De-Tan / Bleach &amp; Waxing
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#treatment" className="hover:text-foreground transition-colors">
-                    Keratin &amp; Hair Spa
+                  <Link href="/services#makeup" className="hover:text-foreground transition-colors">
+                    Bridal &amp; Party Makeup
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#face-care" className="hover:text-foreground transition-colors">
-                    Hydra-Glow Facial
+                  <Link href="/#packages" className="hover:text-foreground transition-colors">
+                    Pre-Bridal Packages
                   </Link>
                 </li>
                 <li className="pt-1">

@@ -18,10 +18,19 @@ const AVAILABLE_TIMES = [
 
 const CATEGORY_FILTERS = [
   { id: 'all', label: 'All Services' },
-  { id: 'hair-cut', label: 'Hair Cut' },
-  { id: 'color', label: 'Hair Color' },
-  { id: 'treatment', label: 'Treatments' },
-  { id: 'face-care', label: 'Face Care' },
+  { id: 'hair-services', label: 'Hair Services' },
+  { id: 'hair-coloring', label: 'Hair Coloring' },
+  { id: 'hair-spa', label: 'Hair Spa & Massage' },
+  { id: 'hair-protein', label: 'Hair Protein' },
+  { id: 'hair-texture', label: 'Hair Texture' },
+  { id: 'makeup', label: 'Makeup' },
+  { id: 'facial-menu', label: 'Facial Menu' },
+  { id: 'advanced-facials', label: 'Advanced Facials' },
+  { id: 'detan-bleach', label: 'De-Tan / Bleach' },
+  { id: 'waxing-menu', label: 'Waxing Menu' },
+  { id: 'mask-body', label: 'Mask & Body Care' },
+  { id: 'hand-foot', label: 'Hand & Foot Care' },
+  { id: 'packages', label: 'Pre-Bridal Packages' },
 ];
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -32,7 +41,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [booking, setBooking] = useState<BookingState>({
-    serviceId: initialServiceId || 'signature',
+    serviceId: initialServiceId || SERVICES[0]?.id || 'hair-cut',
     preferenceId: 'available-specialist',
     date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
     time: '11:00 AM',
@@ -85,12 +94,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     ? SERVICES
     : SERVICES.filter(s => s.category === activeCategory);
 
+  const selectedPriceLabel = selectedService.priceDisplay || `₹${selectedService.price}`;
+
   const getWhatsAppMessage = () => {
     return `Hello Apsara Salon Unisex & Academy, I would like to book an appointment:
 
 *Customer:* ${booking.name || 'Valued Client'}
 *Phone:* ${booking.phone || 'Provided upon visit'}
-*Service:* ${selectedService.name} (₹${selectedService.price})
+*Service:* ${selectedService.name} (${selectedPriceLabel})
 *Studio Section:* ${selectedPreference.name}
 *Date:* ${booking.date}
 *Time:* ${booking.time}

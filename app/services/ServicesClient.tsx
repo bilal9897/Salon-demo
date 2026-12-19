@@ -32,11 +32,19 @@ export default function ServicesClient() {
 
   const categories = [
     { id: 'all', label: `All (${SERVICES.length})` },
-    { id: 'hair-cut', label: 'Hair Cut & Styling' },
-    { id: 'color', label: 'Hair Color & Highlights' },
-    { id: 'treatment', label: 'Hair Spa & Treatment' },
-    { id: 'face-care', label: 'Face Care & Skin Glow' },
-    { id: 'beard', label: 'Beard & Shave' },
+    { id: 'mask-body', label: 'Mask & Body Care' },
+    { id: 'hand-foot', label: 'Hand & Foot Care' },
+    { id: 'hair-services', label: 'Hair Services' },
+    { id: 'hair-coloring', label: 'Hair Coloring' },
+    { id: 'hair-spa', label: 'Hair Spa & Massage' },
+    { id: 'hair-protein', label: 'Hair Protein' },
+    { id: 'hair-texture', label: 'Hair Texture' },
+    { id: 'makeup', label: 'Makeup' },
+    { id: 'detan-bleach', label: 'De-Tan / Bleach' },
+    { id: 'facial-menu', label: 'Facial Menu' },
+    { id: 'advanced-facials', label: 'Advanced Facials' },
+    { id: 'waxing-menu', label: 'Waxing Menu' },
+    { id: 'packages', label: 'Pre-Bridal Packages' },
   ];
 
   // Auto-select category if URL contains a category hash (e.g. /services#hair-cut)
@@ -114,21 +122,21 @@ export default function ServicesClient() {
             <span className="text-muted-foreground">Every cut, color &amp; treatment.</span>
           </h1>
           <p className="font-sans text-base sm:text-lg text-muted-foreground leading-relaxed pt-2">
-            Explore our complete service menu categorized for easy browsing. Precision shear work, seamless skin fades, dimensional balayage coloring, keratin therapies, and revitalizing facials.
+            Explore our complete service menu across 12 studio categories and Pre-Bridal Packages — hair, colouring, spa, protein, texture, makeup, bleach, facials, waxing, and body care.
           </p>
         </div>
 
-        {/* Search & Category Filter Controls */}
+        {/* Search & Horizontally Scrollable Category Filter Controls */}
         <div className="space-y-4 border-b border-border/30 pb-6">
           {/* Search Input */}
           <div className="relative max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search services (e.g., skin fade, balayage, facial, keratin)..."
+              placeholder="Search services (e.g., keratin, rica wax, kanpaki, makeup)..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-card border border-white/10 text-xs font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-bronze"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#141417] border border-white/10 text-xs font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-bronze"
             />
             {searchQuery && (
               <button
@@ -141,15 +149,15 @@ export default function ServicesClient() {
             )}
           </div>
 
-          {/* Category Selector Pills */}
-          <div id="categories" className="flex flex-wrap items-center gap-2 scroll-mt-28">
+          {/* Category Selector Pills (Horizontally scrollable) */}
+          <div id="categories" className="flex items-center flex-nowrap gap-2 overflow-x-auto pb-1 scrollbar-none ios-smooth-scroll scroll-mt-28">
             <Filter className="h-4 w-4 text-muted-foreground mr-1 shrink-0" />
             {categories.map(cat => (
               <button
                 key={cat.id}
                 id={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all scroll-mt-32 ${
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all scroll-mt-32 shrink-0 whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'border border-bronze bg-elevated text-foreground font-bold shadow-md'
                     : 'text-muted-foreground hover:text-foreground hover:bg-white/5 border border-white/5'
@@ -181,7 +189,7 @@ export default function ServicesClient() {
             {filteredServices.map(svc => (
               <div
                 key={svc.id}
-                className="relative rounded-2xl overflow-hidden border border-white/10 bg-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
+                className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
               >
                 {/* Image Banner */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-background">
@@ -192,7 +200,7 @@ export default function ServicesClient() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover object-center grayscale contrast-105 transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-[#141417]/40 to-transparent" />
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
@@ -213,8 +221,8 @@ export default function ServicesClient() {
                       <span className="text-[10px] font-mono uppercase text-muted-foreground tracking-wider block">
                         PRICE
                       </span>
-                      <span className="font-doto text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-                        ₹{svc.price}
+                      <span className="font-doto text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                        {svc.priceDisplay || `₹${svc.price}`}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
@@ -254,7 +262,7 @@ export default function ServicesClient() {
                       onClick={() => handleBookService(svc.id)}
                       className="ios-btn-dark-pill w-full justify-center !py-3 text-xs font-bold shadow-md hover:border-bronze"
                     >
-                      <span>Book Service for ₹{svc.price}</span>
+                      <span>Book Service for {svc.priceDisplay || `₹${svc.price}`}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-bronze" />
                     </button>
                   </div>
@@ -276,9 +284,11 @@ export default function ServicesClient() {
             </p>
           </div>
           <PriceMenuCard
-            onSelectService={name => {
-              const matched = SERVICES.find(s => s.name.toLowerCase().includes(name.toLowerCase()));
-              handleBookService(matched ? matched.id : 'signature');
+            onSelectService={idOrName => {
+              const matched = SERVICES.find(
+                s => s.id === idOrName || s.name.toLowerCase().includes(idOrName.toLowerCase())
+              );
+              handleBookService(matched ? matched.id : SERVICES[0].id);
             }}
             onOpenBooking={() => setIsBookingOpen(true)}
           />

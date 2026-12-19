@@ -1,4 +1,19 @@
-export type ServiceCategory = 'hair-cut' | 'color' | 'treatment' | 'face-care' | 'beard';
+export type ServiceCategory =
+  | 'mask-body'
+  | 'hand-foot'
+  | 'hair-services'
+  | 'hair-coloring'
+  | 'hair-spa'
+  | 'hair-protein'
+  | 'hair-texture'
+  | 'makeup'
+  | 'detan-bleach'
+  | 'facial-menu'
+  | 'advanced-facials'
+  | 'waxing-menu'
+  | 'packages';
+
+export type WaxVariant = 'normal' | 'white' | 'rica';
 
 export interface ServiceItem {
   id: string;
@@ -6,12 +21,16 @@ export interface ServiceItem {
   name: string;
   category: ServiceCategory;
   categoryLabel: string;
+  subGroupLabel?: string;
   desc: string;
   minutes: number;
   price: number;
+  priceDisplay?: string;
   popular?: boolean;
   image: string;
   features?: string[];
+  steps?: string;
+  brandTag?: string;
 }
 
 export interface ReceiptLine {
@@ -20,10 +39,34 @@ export interface ReceiptLine {
   serviceId: string;
 }
 
+export interface WaxVariantPricing {
+  normal: { label: string; price: string; numericPrice: number };
+  white: { label: string; price: string; numericPrice: number };
+  rica: { label: string; price: string; numericPrice: number };
+}
+
+export interface DualPriceOption {
+  id: string;
+  label: string;
+  price: string;
+  numericPrice: number;
+}
+
 export interface PriceMenuItem {
   name: string;
   price: string;
-  serviceId?: string;
+  serviceId: string;
+  steps?: string;
+  brandTag?: string;
+  waxVariants?: WaxVariantPricing;
+  dualOptions?: DualPriceOption[];
+}
+
+export interface MenuSubGroup {
+  id: string;
+  label: string;
+  hasWaxVariantMatrix?: boolean;
+  items: PriceMenuItem[];
 }
 
 export interface PriceMenuCategory {
@@ -32,6 +75,7 @@ export interface PriceMenuCategory {
   subtitle: string;
   bookingLabel: string;
   items: PriceMenuItem[];
+  subGroups?: MenuSubGroup[];
 }
 
 export interface StudioCategoryCard {
@@ -46,6 +90,19 @@ export interface StudioCategoryCard {
   popular?: boolean;
   image: string;
   items: PriceMenuItem[];
+  subGroups?: MenuSubGroup[];
+}
+
+export interface BridalPackage {
+  id: string;
+  serviceId: string;
+  badge: string;
+  name: string;
+  price: string;
+  numericPrice: number;
+  minutes: number;
+  image: string;
+  includes: string[];
 }
 
 export interface StudioPreference {
