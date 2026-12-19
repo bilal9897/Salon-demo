@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { STUDIO_CATEGORY_CARDS } from '@/lib/data';
+import { STUDIO_CATEGORY_CARDS, GENERAL_SERVICE_CATEGORIES } from '@/lib/data';
 import { StudioCategoryCard, PriceMenuItem } from '@/lib/types';
 import { ChevronLeft, ChevronRight, ArrowRight, Clock } from 'lucide-react';
 
@@ -69,17 +69,27 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="relative z-10 px-4 py-12 sm:py-16 md:py-24 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
+    <section id="services" className="relative z-10 px-4 pt-8 pb-6 sm:pt-12 sm:pb-10 md:pt-16 md:pb-12 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
       <div className="mx-auto max-w-6xl space-y-8 sm:space-y-12">
         {/* Section Header (Left-Aligned) */}
-        <div className="text-left space-y-3 max-w-2xl">
+        <div className="text-left space-y-3 max-w-3xl">
           <span className="eyebrow text-bronze text-xs sm:text-sm tracking-widest">SERVICES &amp; PRICING</span>
           <h2 className="display text-4xl sm:text-6xl md:text-7xl text-foreground">
             Services &amp; Rates.
           </h2>
           <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Transparent studio rate card for NIT 5, Faridabad. Tap any service below to highlight and reserve your chair instantly.
+            Transparent studio rate card for 5B/20, NIT 5, Faridabad. Tap any service below to highlight and reserve your appointment.
           </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {GENERAL_SERVICE_CATEGORIES.map((pillar) => (
+              <span
+                key={pillar}
+                className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[10px] tracking-wider text-foreground/80 uppercase"
+              >
+                {pillar}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Category Filter Pills and Carousel Navigation */}

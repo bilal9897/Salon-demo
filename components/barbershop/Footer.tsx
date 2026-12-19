@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
     const { name, phone, service, date, time, message } = formData;
     
     const lines = [
-      '✨ *Appointment Booking Request — Apsara Salon (Unisex)* ✨',
+      '✨ *Appointment Booking Request — Apsara Salon Unisex & Academy* ✨',
       '',
       `👤 *Name:* ${name.trim() || 'Guest'}`,
       `📞 *Phone:* ${phone.trim() || 'Not specified'}`,
@@ -89,8 +89,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       `⏰ *Time:* ${time || 'Flexible'}`,
       message.trim() ? `💬 *Preferences / Notes:* ${message.trim()}` : null,
       '',
-      '📍 *Location:* Apsara Salon, Shop 5B/20, NIT 5, Faridabad',
-      '🔗 _Sent via Apsara Salon Website_',
+      '📍 *Location:* 5B/20, NIT 5 (Near Banke Bihari Mandir), Faridabad, Haryana',
+      '🔗 _Sent via Apsara Salon Unisex & Academy Website_',
     ].filter(Boolean);
 
     const waText = encodeURIComponent(lines.join('\n'));
@@ -112,18 +112,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         <div className="max-w-xl mx-auto w-full">
           <form
             onSubmit={handleWhatsAppSubmit}
-            className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-4"
+            className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-4"
           >
             {/* Atmospheric Blurry Black & White Background Image */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
               <Image
                 src="/images/services/service-treatment.webp"
-                alt="Apsara Salon Studio"
+                alt="Apsara Salon Unisex & Academy Studio"
                 fill
                 sizes="(max-width: 768px) 100vw, 640px"
                 className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-25 scale-105 transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#141417]/80 via-[#141417]/95 to-[#141417]" />
             </div>
 
             {/* Title & Subtitle */}
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 Direct Appointment Booking
               </h3>
               <span className="text-[11px] font-mono text-muted-foreground block">
-                Instant chair reservation with Apsara Salon master team via WhatsApp
+                {BRAND_CONFIG.promise} • NIT 5, {BRAND_CONFIG.location}
               </span>
             </div>
 
@@ -301,17 +301,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* 2-Column Grid: Contact Card (Left) & Map Card (Right) - Styled like Service & Price List Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
             {/* Find Us Information Card */}
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/90 shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-5">
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze p-5 sm:p-7 flex flex-col justify-between group space-y-5">
               {/* Atmospheric Blurry Black & White Background Image */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 <Image
                   src="/images/services/service-color.webp"
-                  alt="Apsara Salon Faridabad Studio"
+                  alt="Apsara Salon Unisex & Academy Faridabad Studio"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
                   className="object-cover object-center grayscale contrast-115 brightness-[0.38] blur-[2px] opacity-25 scale-105 transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#141417]/80 via-[#141417]/95 to-[#141417]" />
               </div>
 
               {/* Card Header (Pill Badge & Status) */}
@@ -328,10 +328,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               {/* Title & Subtitle */}
               <div className="relative z-10 pt-1 pb-1">
                 <h4 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
-                  Apsara Salon (Unisex)
+                  {BRAND_CONFIG.fullName}
                 </h4>
                 <span className="text-[11px] font-mono text-muted-foreground block">
-                  Pioneering hair architecture and bespoke grooming in Faridabad
+                  {BRAND_CONFIG.promise}
                 </span>
               </div>
 
@@ -345,24 +345,52 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   <p className="font-serif text-base sm:text-lg font-medium text-foreground leading-snug">
                     {BRAND_CONFIG.address}
                   </p>
+                  <p className="font-mono text-xs text-bronze">
+                    Landmark: {BRAND_CONFIG.landmark}
+                  </p>
                 </div>
 
-                {/* PHONE */}
-                <div className="space-y-1 pt-3">
+                {/* PHONE (Mobile + Landline) */}
+                <div className="space-y-2.5 pt-3">
                   <span className="text-[10px] font-mono tracking-[0.2em] text-muted-foreground uppercase font-semibold block">
-                    TELEPHONE &amp; DESK
+                    MOBILE &amp; LANDLINE
                   </span>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-serif text-base sm:text-lg font-medium text-foreground tracking-wide font-mono">
-                      {BRAND_CONFIG.phone}
-                    </span>
+                    <div>
+                      <span className="text-[10px] font-mono text-muted-foreground block uppercase">Mobile</span>
+                      <a
+                        href={BRAND_CONFIG.phoneHref}
+                        className="font-mono text-base sm:text-lg font-medium text-foreground tracking-wide hover:text-bronze transition-colors"
+                      >
+                        {BRAND_CONFIG.phone}
+                      </a>
+                    </div>
                     <a
-                      href={`tel:${BRAND_CONFIG.phone}`}
+                      href={BRAND_CONFIG.phoneHref}
                       className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                     >
                       <Phone className="h-3 w-3 text-bronze" />
-                      <span>Call</span>
+                      <span>Call Mobile</span>
                       <ArrowRight className="h-3 w-3 text-bronze transition-transform group-hover:translate-x-1" />
+                    </a>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-4 pt-1">
+                    <div>
+                      <span className="text-[10px] font-mono text-muted-foreground block uppercase">Landline</span>
+                      <a
+                        href={BRAND_CONFIG.landlineHref}
+                        className="font-mono text-sm sm:text-base font-medium text-foreground/90 tracking-wide hover:text-bronze transition-colors"
+                      >
+                        {BRAND_CONFIG.landline}
+                      </a>
+                    </div>
+                    <a
+                      href={BRAND_CONFIG.landlineHref}
+                      className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-foreground/90 hover:border-bronze transition-all flex items-center gap-1.5"
+                    >
+                      <Phone className="h-3 w-3 text-bronze" />
+                      <span>Landline</span>
                     </a>
                   </div>
                 </div>
@@ -478,7 +506,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
 
             <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Artisan hair styling, keratin therapies, skin glow facials, and grooming in Faridabad since 1970.
+              {BRAND_CONFIG.headline} {BRAND_CONFIG.promise} Serving {BRAND_CONFIG.location} since 1970.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -505,18 +533,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <span className="eyebrow text-bronze block text-[11px]">EXPLORE</span>
               <ul className="space-y-2 text-xs font-sans text-muted-foreground">
                 <li>
+                  <Link href="/#about" className="hover:text-foreground transition-colors">
+                    About Us (Est. 1970)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/meet-the-artist" className="hover:text-foreground transition-colors">
+                    Meet the Artist
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#why-choose-us" className="hover:text-foreground transition-colors">
+                    Why Choose Us
+                  </Link>
+                </li>
+                <li>
                   <Link href="/gallery" className="hover:text-foreground transition-colors">
-                    Style Lookbook &amp; Reels (20)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/#barbers" className="hover:text-foreground transition-colors">
-                    Resident Stylists
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/#club" className="hover:text-foreground transition-colors">
-                    Craft Philosophy
+                    Style Lookbook &amp; Reels
                   </Link>
                 </li>
                 <li>
@@ -593,9 +626,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         {/* Bottom Credits & Legal Sub-Bar */}
         <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] font-mono text-muted-foreground">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} APSARA SALON (UNISEX) &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
+            <span>© {new Date().getFullYear()} APSARA SALON UNISEX &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
             <span className="hidden sm:inline opacity-30">•</span>
-            <span>NIT 5, FARIDABAD, HARYANA</span>
+            <span>5B/20, NIT 5, FARIDABAD, HARYANA</span>
           </div>
 
           <div className="flex items-center gap-6">

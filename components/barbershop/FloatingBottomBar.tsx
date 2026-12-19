@@ -36,7 +36,7 @@ export const FloatingBottomBar: React.FC<FloatingBottomBarProps> = ({
 
         {/* Right Transparent Blurry Glass Pill: [ Call ] */}
         <a
-          href={`tel:${BRAND_CONFIG.phone}`}
+          href={BRAND_CONFIG.phoneHref}
           className="w-28 sm:w-32 h-12 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 active:scale-[0.98] border border-white/25 backdrop-blur-2xl text-white font-sans text-sm sm:text-[15px] font-bold tracking-wide shadow-2xl flex items-center justify-center gap-1.5 transition-all duration-200 shrink-0 group"
           title={`Call ${BRAND_CONFIG.phone}`}
           aria-label={`Call ${BRAND_CONFIG.phone}`}

@@ -307,7 +307,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             {VIDEO_CONFIG.beats.entrance.title}
           </h1>
           <p className="mt-4 max-w-md font-sans text-sm sm:text-base text-muted-foreground">
-            A modern approach to the craft of grooming. Precision fades, scissor artistry, and bespoke atmosphere.
+            {BRAND_CONFIG.headline} Professional hair, skin, grooming and beauty care in {BRAND_CONFIG.location}.
           </p>
         </div>
 
@@ -328,12 +328,12 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
           className={`absolute bottom-[18vh] left-6 sm:left-12 md:left-20 z-20 transition-all duration-700 pointer-events-none ${beat2Active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
             }`}
         >
-          <span className="eyebrow text-muted-foreground block mb-2">The Sanctuary</span>
+          <span className="eyebrow text-muted-foreground block mb-2">Three Generations • Est. 1970</span>
           <h2 className="display text-5xl sm:text-7xl md:text-8xl text-foreground">
             {VIDEO_CONFIG.beats.enter.title}
           </h2>
           <p className="mt-2 text-sm text-foreground/75 max-w-sm">
-            Old-school hospitality with high-precision blade technique. Where detail is respected.
+            Respecting family heritage since 1970 with modern hairdressing, beauty care and dedicated hospitality.
           </p>
         </div>
 
@@ -349,16 +349,16 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             {VIDEO_CONFIG.beats.craft.title}
           </h2>
           <p className="mt-3 text-sm text-muted-foreground max-w-xs ml-auto">
-            Japanese shears. Zero-gap clippers. Custom straight razor geometry. No shortcuts taken.
+            Technical hairdressing, advanced hair colour, smoothing treatments and personalised care in {BRAND_CONFIG.location}.
           </p>
         </div>
 
-        {/* Kinetic Beat 4: LEAVE DIFFERENT. */}
+        {/* Kinetic Beat 4: ELEVATE YOUR STYLE. */}
         <div
           className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 ${beat4Active ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'
             }`}
         >
-          <span className="eyebrow text-bronze mb-3">{BRAND_CONFIG.name}</span>
+          <span className="eyebrow text-bronze mb-3">{BRAND_CONFIG.fullName}</span>
           <h2 className="display text-6xl sm:text-8xl md:text-9xl text-foreground">
             {VIDEO_CONFIG.beats.final.title}
           </h2>

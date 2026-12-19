@@ -7,7 +7,8 @@ import { ScrollHeroVideo } from '@/components/barbershop/ScrollHeroVideo';
 import { MarqueeTicker } from '@/components/barbershop/MarqueeTicker';
 import { CraftSection } from '@/components/barbershop/CraftSection';
 import { ServicesSection } from '@/components/barbershop/ServicesSection';
-import { BarbersSection } from '@/components/barbershop/BarbersSection';
+import { MeetArtistSection } from '@/components/barbershop/MeetArtistSection';
+import { WhyChooseUsSection } from '@/components/barbershop/WhyChooseUsSection';
 import { ReviewsSection } from '@/components/barbershop/ReviewsSection';
 import { GallerySection } from '@/components/barbershop/GallerySection';
 import { FloatingBottomBar } from '@/components/barbershop/FloatingBottomBar';
@@ -22,7 +23,6 @@ export default function Home() {
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [isInHero, setIsInHero] = useState(true);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
-  const [selectedBarberId, setSelectedBarberId] = useState<string | null>(null);
 
   const isAnyModalOpen = isMediaModalOpen || isBookingOpen || isReviewOpen;
 
@@ -32,11 +32,6 @@ export default function Home() {
 
   const handleSelectService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
-    setIsBookingOpen(true);
-  };
-
-  const handleSelectBarber = (barberId: string) => {
-    setSelectedBarberId(barberId);
     setIsBookingOpen(true);
   };
 
@@ -57,14 +52,17 @@ export default function Home() {
       {/* Ticker Tape */}
       <MarqueeTicker />
 
-      {/* The Club / Craft Philosophy */}
+      {/* About Us & Three-Generation Legacy (Est. 1970) */}
       <CraftSection onOpenBooking={handleOpenBooking} />
 
       {/* Categorized Services with Left-Swipe Carousel & Pricing */}
       <ServicesSection onSelectService={handleSelectService} />
 
-      {/* Master Barbers & Direct Chair Booking */}
-      <BarbersSection onSelectBarber={handleSelectBarber} />
+      {/* Meet Our Professional Hair Artist */}
+      <MeetArtistSection />
+
+      {/* Why Choose Apsara */}
+      <WhyChooseUsSection />
 
       {/* Visual Proof / Gallery */}
       <GallerySection
@@ -102,7 +100,6 @@ export default function Home() {
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
         initialServiceId={selectedServiceId}
-        initialBarberId={selectedBarberId}
       />
     </main>
   );

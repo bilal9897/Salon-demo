@@ -3,8 +3,9 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://apsarasalon.in'),
-  title: 'APSARA SALON — Luxury Hair & Beauty Studio',
-  description: 'A modern luxury approach to hair styling, precision cuts, and beauty sculpting. Book your appointment at Apsara Salon.',
+  title: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',
+  description:
+    'Apsara Salon Unisex & Academy in Faridabad, Haryana. Established in 1970. A Legacy of Beauty. A Tradition of Excellence. Professional Expertise. Personalised Care.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -17,10 +18,11 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
   },
   openGraph: {
-    title: 'APSARA SALON — Luxury Hair & Beauty Studio',
-    description: 'A modern luxury approach to hair styling, precision cuts, and beauty sculpting.',
+    title: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',
+    description:
+      'A Legacy of Beauty. A Tradition of Excellence. Look Beautiful, Feel Confident — Professional Expertise & Personalised Care since 1970.',
     url: 'https://apsarasalon.in',
-    siteName: 'APSARA SALON',
+    siteName: 'Apsara Salon Unisex & Academy',
     images: [
       {
         url: '/images/apsara-logo-full.webp',

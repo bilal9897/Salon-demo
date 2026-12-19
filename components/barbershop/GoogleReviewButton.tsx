@@ -46,7 +46,7 @@ export const GoogleReviewButton: React.FC<GoogleReviewButtonProps> = ({
         onClick={onClick}
         className="flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full bg-[#1e1e22]/95 hover:bg-[#28282d] active:scale-95 border border-white/20 backdrop-blur-xl text-white font-sans text-xs sm:text-sm font-semibold tracking-wide shadow-2xl transition-all duration-200 group"
         aria-label="Open Google Reviews"
-        title="Review Apsara Saloon on Google"
+        title="Review Apsara Salon Unisex & Academy on Google"
       >
         <GoogleLogoIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
         <span className="text-white drop-shadow-sm whitespace-nowrap">

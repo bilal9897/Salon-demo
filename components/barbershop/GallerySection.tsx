@@ -15,6 +15,7 @@ import {
   Volume2,
   VolumeX,
   Calendar,
+  Film,
 } from 'lucide-react';
 
 interface GallerySectionProps {
@@ -152,16 +153,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
   }, [selectedVideo]);
 
   return (
-    <section id="gallery" className="relative z-10 px-4 py-8 sm:py-14 md:py-20 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
+    <section id="gallery" className="relative z-10 px-4 py-8 sm:py-12 md:py-16 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
       <div className="mx-auto max-w-7xl space-y-6 sm:space-y-10">
         {/* Section Header with Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="eyebrow text-bronze">FEATURED LOOKBOOK &amp; REELS</span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>9 REAL REELS</span>
+            <div className="flex items-center flex-nowrap gap-2 min-w-0">
+              <span className="eyebrow text-bronze text-[9.5px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.32em] whitespace-nowrap truncate">
+                FEATURED LOOKBOOK
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/15 text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.14em] text-bronze whitespace-nowrap shrink-0 uppercase">
+                <Film className="h-2.5 w-2.5 text-bronze shrink-0" />
+                <span>9 Reels</span>
               </span>
             </div>
             <h2 className="display text-5xl sm:text-7xl md:text-8xl text-foreground">
@@ -247,7 +250,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             className="ios-glass-capsule rounded-full !py-2.5 !px-5 sm:!px-6 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
             aria-label="View Full Gallery"
           >
-            <span>Explore All 20 Lookbook Photos &amp; Reels</span>
+            <span>Explore All {GALLERY_ITEMS.length} Lookbook Photos &amp; Reels</span>
             <ArrowRight className="h-3.5 w-3.5 text-bronze transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

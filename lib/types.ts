@@ -48,13 +48,11 @@ export interface StudioCategoryCard {
   items: PriceMenuItem[];
 }
 
-export interface Barber {
+export interface StudioPreference {
   id: string;
   name: string;
   role: string;
-  image: string;
-  workDays: number[];
-  bio?: string;
+  desc: string;
 }
 
 export interface GalleryItem {
@@ -68,11 +66,30 @@ export interface GalleryItem {
   videoUrl?: string;
 }
 
+export interface GenerationMilestone {
+  step: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+}
 
+export interface CareerMilestone {
+  num: string;
+  company: string;
+  role?: string;
+  description: string;
+  regions?: string[];
+  note?: string;
+}
+
+export interface EducationItem {
+  institution: string;
+  description: string;
+}
 
 export interface BookingState {
   serviceId: string | null;
-  barberId: string | null;
+  preferenceId: string | null;
   date: string | null;
   time: string | null;
   name: string;

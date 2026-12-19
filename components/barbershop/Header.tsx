@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
           {/* Center Navigation Links (Hidden on small screens) */}
           <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-[11px]">
             <Link
-              href="/#club"
+              href="/#about"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
             >
               ABOUT
@@ -92,10 +92,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               SERVICES
             </Link>
             <Link
-              href="/#barbers"
+              href="/meet-the-artist"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
             >
-              STYLISTS
+              MEET THE ARTIST
             </Link>
             <Link
               href="/gallery"
@@ -170,11 +170,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
 
           <div className="flex flex-col space-y-2 font-mono text-xs">
             <Link
-              href="/#club"
+              href="/#about"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >
-              <span>THE STUDIO PHILOSOPHY</span>
+              <span>ABOUT US (EST. 1970)</span>
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/meet-the-artist"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
+            >
+              <span>MEET THE ARTIST</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
@@ -186,11 +194,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
-              href="/#barbers"
+              href="/#why-choose-us"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >
-              <span>MASTER STYLISTS</span>
+              <span>WHY CHOOSE US</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link

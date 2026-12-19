@@ -3,14 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { X, Check, Calendar as CalendarIcon, Clock, Scissors, User, Phone, Mail, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
-import { SERVICES, BARBERS, BRAND_CONFIG } from '@/lib/data';
+import { SERVICES, STUDIO_PREFERENCES, BRAND_CONFIG } from '@/lib/data';
 import { BookingState } from '@/lib/types';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialServiceId?: string | null;
-  initialBarberId?: string | null;
 }
 
 const AVAILABLE_TIMES = [
@@ -29,13 +28,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
   initialServiceId = null,
-  initialBarberId = null,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [booking, setBooking] = useState<BookingState>({
     serviceId: initialServiceId || 'signature',
-    barberId: initialBarberId || 'alex',
+    preferenceId: 'available-specialist',
     date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
     time: '11:00 AM',
     name: '',
@@ -51,15 +49,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     if (isOpen) {
       if (initialServiceId) {
         setBooking(prev => ({ ...prev, serviceId: initialServiceId }));
-        setStep(2); // Already selected service: direct ask for barber!
-      } else if (initialBarberId) {
-        setBooking(prev => ({ ...prev, barberId: initialBarberId }));
-        setStep(3); // Already selected barber: direct ask for time!
+        setStep(2);
       } else {
         setStep(1);
       }
     }
-  }, [isOpen, initialServiceId, initialBarberId]);
+  }, [isOpen, initialServiceId]);
 
   // Lock body scroll and handle Escape key
   useEffect(() => {
@@ -83,19 +78,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   if (!isOpen) return null;
 
   const selectedService = SERVICES.find(s => s.id === booking.serviceId) || SERVICES[0];
-  const selectedBarber = BARBERS.find(b => b.id === booking.barberId) || BARBERS[0];
+  const selectedPreference =
+    STUDIO_PREFERENCES.find(p => p.id === booking.preferenceId) || STUDIO_PREFERENCES[0];
 
   const filteredServices = activeCategory === 'all'
     ? SERVICES
     : SERVICES.filter(s => s.category === activeCategory);
 
   const getWhatsAppMessage = () => {
-    return `Hello Apsara Salon (Unisex), I would like to reserve my chair:
+    return `Hello Apsara Salon Unisex & Academy, I would like to book an appointment:
 
 *Customer:* ${booking.name || 'Valued Client'}
 *Phone:* ${booking.phone || 'Provided upon visit'}
 *Service:* ${selectedService.name} (₹${selectedService.price})
-*Stylist:* ${selectedBarber.name} (${selectedBarber.role})
+*Studio Section:* ${selectedPreference.name}
 *Date:* ${booking.date}
 *Time:* ${booking.time}
 
@@ -169,7 +165,7 @@ Please confirm my appointment slot. Thank you!`;
                 You&apos;re on the schedule.
               </h3>
               <p className="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto pt-1 leading-relaxed">
-                Your chair reservation has been prepared for <span className="text-white font-medium">{booking.name || 'you'}</span> at Apsara Salon (Unisex), NIT 5, Faridabad.
+                Your appointment reservation has been prepared for <span className="text-white font-medium">{booking.name || 'you'}</span> at {BRAND_CONFIG.fullName}, 5B/20, NIT 5, Faridabad.
               </p>
             </div>
 
@@ -180,8 +176,8 @@ Please confirm my appointment slot. Thank you!`;
                 <span className="text-white font-bold">{selectedService.name}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
-                <span className="text-neutral-400">STYLIST</span>
-                <span className="text-white font-bold">{selectedBarber.name} ({selectedBarber.role})</span>
+                <span className="text-neutral-400">SECTION</span>
+                <span className="text-white font-bold">{selectedPreference.name}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
                 <span className="text-neutral-400">DATE &amp; TIME</span>
@@ -248,7 +244,7 @@ Please confirm my appointment slot. Thank you!`;
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2 pt-1 font-mono text-[11px]">
                 {[
                   { n: 1, label: 'Service' },
-                  { n: 2, label: 'Stylist' },
+                  { n: 2, label: 'Section' },
                   { n: 3, label: 'Time' },
                   { n: 4, label: 'Confirm' },
                 ].map(s => {
@@ -350,14 +346,14 @@ Please confirm my appointment slot. Thank you!`;
                     onClick={() => setStep(2)}
                     className="ios-btn-dark-pill w-full justify-center !py-3.5 text-xs sm:text-sm font-bold hover:border-bronze shadow-xl group flex items-center gap-2"
                   >
-                    <span>Continue to Stylist Selection</span>
+                    <span>Continue to Section Selection</span>
                     <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Step 2: Select Stylist */}
+            {/* Step 2: Select Studio Section */}
             {step === 2 && (
               <div className="flex flex-col flex-1 overflow-hidden space-y-3 animate-in fade-in duration-200">
                 {/* Header & Selected Service Recap */}
@@ -368,7 +364,7 @@ Please confirm my appointment slot. Thank you!`;
                         STEP 02 OF 04
                       </span>
                       <h3 className="text-base sm:text-lg font-serif text-white font-semibold">
-                        Select Your Master Stylist
+                        Select Studio Preference
                       </h3>
                     </div>
 
@@ -394,55 +390,35 @@ Please confirm my appointment slot. Thank you!`;
                   </div>
                 </div>
 
-                {/* Stylist Cards: Compact Horizontal on Mobile, 3-Col on Desktop */}
-                <div className="space-y-2 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-3 overflow-y-auto pr-1 scrollbar-none flex-1 max-h-[46vh]">
-                  {BARBERS.map(barber => {
-                    const isSelected = booking.barberId === barber.id;
+                {/* Studio Section Preference Cards */}
+                <div className="space-y-2.5 overflow-y-auto pr-1 scrollbar-none flex-1 max-h-[46vh]">
+                  {STUDIO_PREFERENCES.map(pref => {
+                    const isSelected = booking.preferenceId === pref.id;
                     return (
                       <div
-                        key={barber.id}
-                        onClick={() => setBooking({ ...booking, barberId: barber.id })}
-                        className={`p-2.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group flex sm:flex-col items-center justify-between gap-3 ${
+                        key={pref.id}
+                        onClick={() => setBooking({ ...booking, preferenceId: pref.id })}
+                        className={`p-3.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group flex items-center justify-between gap-3 ${
                           isSelected
-                            ? 'border-bronze bg-bronze/10 shadow-[0_0_20px_rgba(205,162,116,0.18)] ring-1 ring-bronze/40'
+                            ? 'border-bronze bg-bronze/10 shadow-[0_0_20px_rgba(212,216,222,0.16)] ring-1 ring-bronze/40'
                             : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20'
                         }`}
                       >
-                        {/* Stylist Avatar */}
-                        <div className="relative h-14 w-14 sm:h-20 sm:w-20 rounded-full overflow-hidden border-2 shrink-0 transition-transform duration-300 group-hover:scale-105">
-                          <Image
-                            src={barber.image}
-                            alt={barber.name}
-                            fill
-                            sizes="80px"
-                            className={`object-cover object-top transition-all duration-300 ${
-                              isSelected ? 'grayscale-0' : 'grayscale group-hover:grayscale-0'
-                            }`}
-                          />
-                          {isSelected && (
-                            <div className="absolute inset-0 bg-bronze/15 ring-2 ring-bronze" />
-                          )}
+                        <div className="flex-1 text-left min-w-0 space-y-1">
+                          <div className="font-archivo text-sm sm:text-base font-bold text-white tracking-wide">
+                            {pref.name}
+                          </div>
+                          <div className="text-[9.5px] font-mono text-bronze uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full inline-block">
+                            {pref.role}
+                          </div>
+                          <p className="text-xs text-neutral-400 leading-relaxed pt-0.5">
+                            {pref.desc}
+                          </p>
                         </div>
 
-                        {/* Name & Role */}
-                        <div className="flex-1 sm:flex-initial text-left sm:text-center min-w-0">
-                          <div className="font-archivo text-sm sm:text-base font-bold text-white tracking-wide truncate">
-                            {barber.name}
-                          </div>
-                          <div className="text-[9.5px] font-mono text-bronze uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full inline-block mt-0.5">
-                            {barber.role}
-                          </div>
-                          {barber.bio && (
-                            <p className="text-[11px] text-neutral-400 line-clamp-1 sm:line-clamp-2 leading-relaxed mt-1 hidden sm:block">
-                              {barber.bio}
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Selection Pill */}
-                        <div className="shrink-0 sm:w-full sm:pt-1">
+                        <div className="shrink-0">
                           <div
-                            className={`h-7 sm:h-auto sm:py-1.5 px-3 rounded-full text-[10.5px] sm:text-[11px] font-mono font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                            className={`h-7 px-3 rounded-full text-[10.5px] font-mono font-semibold flex items-center justify-center gap-1.5 transition-all ${
                               isSelected
                                 ? 'bg-bronze text-black font-bold shadow-sm'
                                 : 'border border-white/15 text-neutral-400 group-hover:text-white group-hover:border-white/30'
@@ -649,8 +625,8 @@ Please confirm my appointment slot. Thank you!`;
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-neutral-400">Stylist:</span>
-                      <span className="text-white font-bold">{selectedBarber.name} ({selectedBarber.role})</span>
+                      <span className="text-neutral-400">Section:</span>
+                      <span className="text-white font-bold">{selectedPreference.name}</span>
                     </div>
 
                     <div className="flex items-center justify-between">

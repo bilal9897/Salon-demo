@@ -312,8 +312,8 @@ export default function ServicesClient() {
           {showReceiptTicket && (
             <div className="mt-6 font-mono text-xs max-w-xl mx-auto bg-background/80 border border-border/60 p-6 rounded-xl space-y-3">
               <div className="text-center pb-3 border-b border-dashed border-border/60 space-y-1">
-                <div className="font-bold text-sm text-foreground">APSARA SALOON</div>
-                <div className="text-[10px] text-muted-foreground uppercase">Rate Card • Faridabad Studio</div>
+                <div className="font-bold text-sm text-foreground">APSARA SALON UNISEX &amp; ACADEMY</div>
+                <div className="text-[10px] text-muted-foreground uppercase">Rate Card • NIT 5, Faridabad</div>
               </div>
               <div className="divide-y divide-border/20 space-y-2 pt-2">
                 {RECEIPT_LINES.map((line, idx) => (

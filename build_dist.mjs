@@ -12,6 +12,7 @@ fs.mkdirSync(distDir, { recursive: true });
 fs.mkdirSync(path.join(distDir, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'gallery'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'services'), { recursive: true });
+fs.mkdirSync(path.join(distDir, 'meet-the-artist'), { recursive: true });
 fs.mkdirSync(path.join(distDir, '_next'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'images'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'videos'), { recursive: true });
@@ -74,6 +75,12 @@ if (fs.existsSync(path.join(sourceDir, 'services.html'))) {
   fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services.html'));
   fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services', 'index.html'));
   console.log(`✓ Copied ${sourceDir}/services.html -> dist/services/index.html`);
+}
+
+if (fs.existsSync(path.join(sourceDir, 'meet-the-artist.html'))) {
+  fs.copyFileSync(path.join(sourceDir, 'meet-the-artist.html'), path.join(distDir, 'meet-the-artist.html'));
+  fs.copyFileSync(path.join(sourceDir, 'meet-the-artist.html'), path.join(distDir, 'meet-the-artist', 'index.html'));
+  console.log(`✓ Copied ${sourceDir}/meet-the-artist.html -> dist/meet-the-artist/index.html`);
 }
 
 if (fs.existsSync(path.join(sourceDir, '_next'))) {

@@ -3,22 +3,24 @@ import ServicesClient from './ServicesClient';
 import { SERVICES } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Services & Pricing Menu | Apsara Salon (Unisex)',
-  description: 'Complete salon services and pricing menu for Apsara Salon. Transparent prices for precision haircuts, master skin fades, balayage hair color, keratin smoothing, deep facials, and hot towel beard sculpting.',
+  title: 'Services & Pricing Menu | Apsara Salon Unisex & Academy, Faridabad',
+  description:
+    'Services and pricing directory for Apsara Salon Unisex & Academy, 5B/20 NIT 5, Faridabad, Haryana. Established 1970. Professional Hair Services, Skin Services, Beauty Services, Grooming Services & Hair Colour & Treatments.',
   openGraph: {
-    title: 'Services & Pricing Menu | Apsara Salon (Unisex)',
-    description: 'Explore all haircuts, hair color, treatments, facials, and beard sculpting services with upfront pricing at Apsara Salon.',
+    title: 'Services & Pricing Menu | Apsara Salon Unisex & Academy',
+    description:
+      'Explore hair services, skin services, beauty services, grooming services, and hair colour & treatments at Apsara Salon Unisex & Academy in Faridabad.',
     url: 'https://apsarasalon.in/services',
-    siteName: 'APSARA SALON',
+    siteName: 'Apsara Salon Unisex & Academy',
     images: [
       {
         url: '/images/apsara-logo-full.webp',
         width: 1200,
         height: 800,
-        alt: 'Apsara Salon Services and Pricing Menu',
+        alt: 'Apsara Salon Unisex & Academy Services and Pricing Menu',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
 };
@@ -27,14 +29,14 @@ export default function ServicesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
-    name: 'Apsara Salon (Unisex) & Academy',
-    description: 'Luxury hair, color, skin treatment, and grooming studio.',
+    name: 'Apsara Salon Unisex & Academy',
+    description: 'A Legacy of Beauty. A Tradition of Excellence. Professional Expertise. Personalised Care.',
     url: 'https://apsarasalon.in/services',
-    telephone: '099110 11193',
+    telephone: '+91 9911011193',
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Shop No-5B, Singh Marg, 20, Sardar Kulbir Marg, near Lenskart, NIT 5',
+      streetAddress: '5B/20, NIT 5, Near Banke Bihari Mandir',
       addressLocality: 'Faridabad',
       addressRegion: 'Haryana',
       postalCode: '121001',

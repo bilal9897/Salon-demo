@@ -29,7 +29,7 @@ export const ReceiptPriceList: React.FC<ReceiptPriceListProps> = ({ onSelectServ
         <div className="relative mx-auto max-w-2xl bg-card border border-border/60 shadow-2xl p-6 sm:p-10 md:p-12 font-mono">
           {/* Receipt Top Header */}
           <div className="text-center border-b-2 border-dashed border-border/60 pb-6 mb-8 space-y-2">
-            <div className="display text-3xl sm:text-4xl text-foreground">APSARA SALOON</div>
+            <div className="display text-3xl sm:text-4xl text-foreground">APSARA SALON</div>
             <div className="text-[11px] uppercase tracking-widest text-muted-foreground">
               Official Price &amp; Service Ticket
             </div>

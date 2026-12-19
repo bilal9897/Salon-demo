@@ -1,22 +1,42 @@
-import { ServiceItem, ReceiptLine, Barber, GalleryItem, PriceMenuCategory, StudioCategoryCard } from './types';
+import {
+  ServiceItem,
+  ReceiptLine,
+  StudioPreference,
+  GalleryItem,
+  PriceMenuCategory,
+  StudioCategoryCard,
+  GenerationMilestone,
+  CareerMilestone,
+  EducationItem,
+} from './types';
 
 export const BRAND_CONFIG = {
   name: 'APSARA SALON',
-  fullName: 'Apsara Salon (Unisex) & Academy',
-  descriptor: 'UNISEX SALON & ACADEMY • SINCE 1970',
-  statement: 'COLOUR, CARE & CONFIDENCE.',
+  fullName: 'Apsara Salon Unisex & Academy',
+  descriptor: 'UNISEX & ACADEMY • EST. 1970',
+  headline: 'A Legacy of Beauty. A Tradition of Excellence.',
+  tagline: 'LOOK BEAUTIFUL • FEEL CONFIDENT',
+  promise: 'Professional Expertise. Personalised Care.',
+  established: '1970',
+  location: 'Faridabad, Haryana',
+  statement: 'LOOK BEAUTIFUL • FEEL CONFIDENT',
   logoUrl: '/images/apsara-logo-full.webp',
   emblemUrl: '/images/apsara-logo-icon.webp',
   faviconUrl: '/favicon.ico',
-  seoTitle: 'Apsara Salon (Unisex) & Academy — Since 1970 | NIT 5, Faridabad',
-  seoDescription: 'Apsara Salon Unisex & Academy in NIT 5, Faridabad. Specializing in professional haircuts, styling, hair spa, advanced hair treatments, Keratin, smoothening, and grooming.',
+  seoTitle: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',
+  seoDescription:
+    'Apsara Salon Unisex & Academy at 5B/20, NIT 5, Faridabad, Haryana. Established in 1970. A Legacy of Beauty. A Tradition of Excellence. Professional Expertise. Personalised Care.',
   instagram: '@apsarasalon_faridabad',
   instagramUrl: 'https://www.instagram.com/apsarasalon_faridabad',
-  phone: '099110 11193',
-  landline: '0129-3666259',
-  address: 'Shop No-5B, Singh Marg, 20, Sardar Kulbir Marg, near Lenskart, Kasak, New Industrial Twp 5, NIT, Faridabad, Haryana 121001',
-  shortAddress: 'Shop 5B/20, NIT 5, near Lenskart, Faridabad, Haryana 121001',
-  mapsUrl: 'https://www.google.com/maps/place/apsara+salon+unisex+delhi+faridabad/data=!4m2!3m1!1s0x390cdc34a9074f89:0xc5327d29e3055434',
+  phone: '+91 9911011193',
+  phoneHref: 'tel:+919911011193',
+  landline: '0129 3666259',
+  landlineHref: 'tel:01293666259',
+  address: '5B/20, NIT 5, Faridabad, Haryana, India.',
+  landmark: 'Near Banke Bihari Mandir',
+  shortAddress: '5B/20, NIT 5, Faridabad, Haryana, India',
+  mapsUrl:
+    'https://www.google.com/maps/place/apsara+salon+unisex+delhi+faridabad/data=!4m2!3m1!1s0x390cdc34a9074f89:0xc5327d29e3055434',
   reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJiU8HqTTcDDkRNFQF4yl9MsU',
   googleRating: 4.6,
   googleReviewCount: 78,
@@ -27,13 +47,13 @@ export const BRAND_CONFIG = {
     { days: 'Tuesday', time: 'Closed' },
   ],
   tickerItems: [
-    'HAIRCUT & STYLING',
-    'HAIR SPA & COLOR',
-    'KERATIN & SMOOTHENING',
-    'SKIN GLOW & FACIALS',
-    'BEARD & GROOMING',
-    'SINCE 1970',
-    'APSARA SALON UNISEX',
+    'PROFESSIONAL HAIR SERVICES',
+    'HAIR COLOUR & TREATMENTS',
+    'SKIN SERVICES',
+    'BEAUTY SERVICES',
+    'GROOMING SERVICES',
+    'EST. 1970 • FARIDABAD',
+    'LOOK BEAUTIFUL • FEEL CONFIDENT',
   ],
 };
 
@@ -45,12 +65,246 @@ export const VIDEO_CONFIG = {
   totalFrames: 240,
   playPortion: 0.86,
   beats: {
-    entrance: { label: 'Apsara Salon · Since 1970', title: 'WELCOME.', from: 0, to: 1.8 },
-    enter: { title: 'Step inside', from: 2.0, to: 4.0 },
-    craft: { label: 'Artisan Styling', title: 'THE CRAFT', from: 4.3, to: 6.8 },
-    final: { title: 'ELEVATE YOUR STYLE.', sub: 'Your next transformation starts here.', from: 7.6, to: 10.0 },
+    entrance: {
+      label: 'Apsara Salon Unisex & Academy · Est. 1970',
+      title: 'WELCOME.',
+      from: 0,
+      to: 1.8,
+    },
+    enter: {
+      title: 'Step inside',
+      from: 2.0,
+      to: 4.0,
+    },
+    craft: {
+      label: 'LOOK BEAUTIFUL • FEEL CONFIDENT',
+      title: 'THE CRAFT',
+      from: 4.3,
+      to: 6.8,
+    },
+    final: {
+      title: 'ELEVATE YOUR STYLE.',
+      sub: 'Professional Expertise. Personalised Care.',
+      from: 7.6,
+      to: 10.0,
+    },
   },
 };
+
+export const GENERAL_SERVICE_CATEGORIES = [
+  'Professional Hair Services',
+  'Skin Services',
+  'Beauty Services',
+  'Grooming Services',
+  'Hair Colour & Treatments',
+];
+
+export const ABOUT_LEGACY = {
+  eyebrow: 'OUR HERITAGE • EST. 1970',
+  heading: 'A Legacy That Began in 1970',
+  supportingHeading: 'Three Generations. One Legacy.',
+  philosophy: 'Respect the tradition, embrace innovation and deliver excellence.',
+  closingLine:
+    'We are not just a salon; we are a family legacy built on more than five decades of trust.',
+  paragraphs: [
+    'The journey of Apsara began in 1970 with our grandfather, who established our family business as a traditional barber shop.',
+    'After him, our father continued the legacy, preserving the values of quality service, customer relationships and dedication to the profession.',
+    'Today, the father and son proudly carry this legacy forward.',
+    'Around four years ago, the traditional barber shop was transformed into Apsara Salon Unisex & Academy, expanding its services to offer professional hair, skin, grooming and beauty solutions for both men and women.',
+    "While the father continues to contribute his experience and expertise, the current-generation hair artist leads the ladies' section, bringing modern hairdressing techniques, professional training and contemporary beauty services to the salon.",
+  ],
+  timeline: [
+    {
+      step: '01',
+      title: 'First Generation',
+      subtitle: 'Established in 1970.',
+      summary:
+        'Founded by our grandfather as a traditional barber shop rooted in trust, craft and personal hospitality.',
+    },
+    {
+      step: '02',
+      title: 'Second Generation',
+      subtitle: 'Continuing the family legacy.',
+      summary:
+        'Carried forward by our father, preserving dedication to the profession and lasting client relationships.',
+    },
+    {
+      step: '03',
+      title: 'Third Generation',
+      subtitle: 'Modern Unisex Salon & Academy.',
+      summary:
+        'Transformed into Apsara Salon Unisex & Academy, uniting heritage experience with contemporary hair, skin and beauty expertise for men and women.',
+    },
+  ] as GenerationMilestone[],
+};
+
+export const WHY_CHOOSE_US = {
+  eyebrow: 'WHY CHOOSE US',
+  heading: 'Why Choose Apsara.',
+  promise: 'Professional Expertise. Personalised Care.',
+  points: [
+    'Family legacy dating back to 1970.',
+    'More than five decades of salon experience.',
+    'Professional hairdressing education.',
+    'Industry experience with reputed professional brands.',
+    'Technical training and professional salon education experience.',
+    'Personalised hair and skin consultations.',
+    'Professional hair colour and treatment expertise.',
+    'Dedicated services for both men and women.',
+    'Customer-focused service and quality standards.',
+  ],
+};
+
+export const ARTIST_PROFILE = {
+  // Configurable fields ready for client-supplied name & portrait photograph
+  name: null as string | null,
+  portraitUrl: null as string | null,
+  eyebrow: 'THE EXPERT BEHIND APSARA',
+  profileHeroEyebrow: 'THE ARTIST BEHIND APSARA',
+  heading: 'Meet Our Professional Hair Artist',
+  supportingHeadline: 'Passion. Precision. Expertise.',
+  designation: 'Professional Hair Artist & Technical Trainer',
+  careerSpan: '2013 – Present',
+  landingSummary: [
+    'With a professional journey that began in 2013, our hair artist brings together technical expertise, creative hairdressing, professional education and years of industry experience.',
+    'Having worked with recognised professional haircare companies and leading salon businesses, he brings advanced hair colour, treatment and personalised hairdressing expertise to Apsara Salon Unisex & Academy.',
+  ],
+  highlights: [
+    'Professional Journey: 2013 – Present',
+    'Professional Hairdressing Education',
+    'Senior Trainer Experience',
+    'Advanced Hair Colour & Treatment Expertise',
+  ],
+  profileHeroTitle: 'Beyond the Salon Chair.',
+  profileHeroSub:
+    'A professional journey built on creativity, technical expertise, continuous education and a passion for hair transformation.',
+  aboutHeading: 'A Journey Driven by Passion',
+  aboutParagraphs: [
+    'My professional journey in the hairdressing industry began in 2013, driven by a passion for creativity, hair science, professional education and beauty transformation.',
+    "I have developed my expertise through professional education, hands-on salon experience and technical training with some of the industry's recognised brands.",
+    'My journey has taken me from working behind the salon chair to becoming a professional hairdressing trainer and handling key salon accounts across multiple regions of India.',
+    'Today, my goal is to bring professional industry knowledge and advanced hairdressing techniques into everyday client services at Apsara Salon.',
+  ],
+  educationHeading: 'Education & Technical Foundation',
+  education: [
+    {
+      institution: 'Looks Academy',
+      description: 'Professional hairdressing education and practical technical foundation.',
+    },
+    {
+      institution: "L'Oréal Academy",
+      description: 'Advanced professional learning and hairdressing education.',
+    },
+  ] as EducationItem[],
+  careerHeading: 'A Journey of Continuous Excellence',
+  careerTimeline: [
+    {
+      num: '01',
+      company: 'Looks Salon, Greater Kailash, New Delhi',
+      role: 'Salon Hairdressing Foundation',
+      description:
+        'Started the professional salon career at Looks Salon, GK, gaining practical experience in professional hairdressing, client consultation and modern salon services.',
+    },
+    {
+      num: '02',
+      company: 'Looks Salon, Faridabad',
+      role: 'Technical Skill Development',
+      description:
+        'Continued developing technical skills and professional experience while working with clients in Faridabad.',
+    },
+    {
+      num: '03',
+      company: 'Affinity Express',
+      role: 'Salon Operations & Hair Services',
+      description:
+        'Expanded professional exposure and understanding of salon operations, hair services and client expectations.',
+    },
+    {
+      num: '04',
+      company: 'Lisap, Italy-Based Professional Haircare Company',
+      role: 'Hairdressing Trainer',
+      description:
+        'Worked as a Hairdressing Trainer, developing technical knowledge and providing professional education in hairdressing techniques and product applications.',
+    },
+    {
+      num: '05',
+      company: 'Professional Protein Treatment Companies',
+      role: 'Smoothing, Repair & Treatment Specialist',
+      description:
+        'Worked with two professional protein treatment companies, gaining additional expertise in hair smoothing, repair and treatment-based services.',
+    },
+    {
+      num: '06',
+      company: 'Wella Professionals',
+      role: 'Senior Trainer',
+      description:
+        'Worked as a Senior Trainer, handling professional education and technical training across five key markets. This role strengthened expertise in professional hair colour, technical applications, hair science and salon education.',
+      regions: ['South Delhi', 'East Delhi', 'Faridabad', 'Noida', 'Moradabad'],
+    },
+    {
+      num: '07',
+      company: 'Evolvere, Professional Hair Treatment Company',
+      role: 'Key Accounts & Collaborations',
+      description:
+        'Handled Key Accounts and developed professional relationships with leading salon businesses across North India.',
+      regions: ['Delhi', 'Jaipur', 'Jammu & Kashmir', 'Punjab'],
+      note: "Also worked with the Geetanjali salon network through the company's professional collaborations.",
+    },
+  ] as CareerMilestone[],
+  expertiseHeading: 'Expertise Beyond Styling',
+  expertise: [
+    'Professional Hairdressing',
+    'Advanced Hair Colour',
+    'Hair Science',
+    'Hair Smoothing & Repair',
+    'Professional Hair Treatments',
+    'Personalised Client Consultation',
+    'Technical Training',
+    'Professional Salon Education',
+    'Key Account Management',
+  ],
+  brandsHeading: 'Professional Industry Experience',
+  brands: [
+    'Looks Academy',
+    "L'Oréal Academy",
+    'Looks Salon',
+    'Affinity Express',
+    'Lisap',
+    'Wella Professionals',
+    'Evolvere',
+  ],
+  brandsDisclaimer:
+    'Brand names represent professional education or work experience, not necessarily current brand partnerships or official salon affiliations.',
+  philosophyHeading: 'More Than Creativity.',
+  philosophyQuote: [
+    "I believe great hairdressing requires more than creativity. It requires technical knowledge, product understanding, continuous education and the ability to understand each client's individual needs.",
+    'My goal at Apsara Salon is to bring professional industry knowledge and advanced hairdressing expertise into everyday client services.',
+  ],
+  closingHeading: 'Experience Professional Expertise.',
+  closingDesc:
+    'Discover personalised hair, skin, grooming and beauty services at Apsara Salon Unisex & Academy.',
+};
+
+export const STUDIO_PREFERENCES: StudioPreference[] = [
+  {
+    id: 'ladies-studio',
+    name: "Ladies' Hair & Beauty Section",
+    role: 'Led by Hair Artist & Technical Trainer',
+    desc: 'Modern hairdressing, advanced hair colour, smoothing treatments and contemporary beauty care.',
+  },
+  {
+    id: 'mens-studio',
+    name: "Men's Grooming & Classic Care",
+    role: 'Heritage Craft Since 1970',
+    desc: 'Tailored haircuts, grooming rituals and classic studio care backed by three generations of experience.',
+  },
+  {
+    id: 'available-specialist',
+    name: 'Personalised Consultation',
+    role: 'First Available Specialist',
+    desc: 'Individualised hair and skin consultation assigned to the right studio specialist for your appointment.',
+  },
+];
 
 // Official Categorized Salon Price Menu (From Faridabad Studio Rate Card)
 export const PRICE_MENU_CATEGORIES: PriceMenuCategory[] = [
@@ -445,33 +699,6 @@ export const RECEIPT_LINES: ReceiptLine[] = [
   { name: 'Facial Shahnaz Gold', price: 3000, serviceId: 'gold-radiance' },
 ];
 
-export const BARBERS: Barber[] = [
-  {
-    id: 'alex',
-    name: 'ALEX',
-    role: 'MASTER BARBER',
-    image: '/images/barbers/barber-alex.webp',
-    workDays: [1, 3, 4, 5, 6],
-    bio: 'Precision fade specialist trained in Tokyo with 12 years behind Japanese shears.',
-  },
-  {
-    id: 'jordan',
-    name: 'JORDAN',
-    role: 'CREATIVE DIRECTOR',
-    image: '/images/barbers/barber-jordan.webp',
-    workDays: [1, 2, 4, 5, 6],
-    bio: 'Editorial runway stylist blending classic British scissor craft with low-maintenance texture.',
-  },
-  {
-    id: 'marcus',
-    name: 'MARCUS',
-    role: 'SENIOR COLORIST',
-    image: '/images/barbers/barber-marcus.webp',
-    workDays: [2, 3, 4, 5],
-    bio: 'Balayage artist and keratin specialist with 9 years transforming tones and hair fiber health.',
-  },
-];
-
 export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '1', title: 'Signature Haircut & Styling', image: '/images/gallery/gallery-scissors.webp', tag: 'Haircut', category: 'photos', desc: 'Custom shear architecture aligned with cranial contouring and natural hair growth.' },
   { id: '2', title: 'Master Beard Sculpting', image: '/images/gallery/gallery-beard.webp', tag: 'Beard', category: 'photos', desc: 'Precision straight razor lineup with hot eucalyptus steam towel and sandalwood oil.' },
@@ -483,7 +710,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '8', title: 'Moroccan Steam Hair Spa', image: '/images/services/service-spa.webp', tag: 'Spa', category: 'photos', desc: 'Deep cuticle replenishment with herbal steam wrap and tension-relief scalp massage.' },
   { id: '9', title: 'Takara Belmont Luxury Chair', image: '/images/gallery/gallery-chair.webp', tag: 'Studio', category: 'photos', desc: 'Original leather hydraulic salon chair with Japanese steel frame and ergonomic comfort.' },
   { id: '10', title: 'Zero-Gap Clipper Fade', image: '/images/gallery/gallery-clippers.webp', tag: 'Fade', category: 'photos', desc: 'Rotary motor clippers delivering clean transitions and micro-taper detail.' },
-  { id: '11', title: 'Master Stylist in Action', image: '/images/barbers/barber-alex.webp', tag: 'Stylist', category: 'photos', desc: 'Bespoke scissor consultation crafting hair flow aligned with facial geometry.' },
   { id: '12', title: 'Artisan Scissor & Crop Styling', image: '/videos/posters/salon-reel-1-poster.webp', tag: 'Styling', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-1.mp4', desc: 'Watch our master stylist sculpt and finish modern textured hair architecture.' },
   { id: '13', title: 'Precision Fade & Crisp Edge', image: '/videos/posters/salon-reel-2-poster.webp', tag: 'Fade', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-2.mp4', desc: 'Seamless skin fade transition and surgical razor edge-up in motion.' },
   { id: '14', title: 'Bespoke Hair Transformation', image: '/videos/posters/salon-reel-3-poster.webp', tag: 'Haircut', category: 'reels', isVideo: true, videoUrl: '/videos/salon-reel-3.mp4', desc: 'Full custom haircut tailored to facial geometry and natural hair flow.' },
