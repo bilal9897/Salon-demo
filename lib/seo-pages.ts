@@ -35,6 +35,21 @@ export const ACADEMY_FAQS: FaqEntry[] = [
   },
 ];
 
+export const CONTACT_FAQS: FaqEntry[] = [
+  {
+    q: 'Where is Apsara Salon Unisex & Academy located in Faridabad?',
+    a: 'Our studio is located at 5B/20, NIT 5, Sardar Kulbir Marg, Near Banke Bihari Mandir, Faridabad, Haryana, India — 121001.',
+  },
+  {
+    q: 'What are Apsara Salon’s opening hours and is the salon open on Tuesdays?',
+    a: 'Yes. Apsara Salon Unisex & Academy is open daily from 8:30 AM to 9:00 PM IST, Monday through Sunday, including Tuesdays.',
+  },
+  {
+    q: 'How do I book an appointment or contact the salon desk directly?',
+    a: 'Call +91 9911011193 or landline 0129 3666259, message us via WhatsApp, or visit 5B/20, NIT 5, Faridabad during daily studio hours.',
+  },
+];
+
 export interface ServiceLandingItem {
   name: string;
   priceText: string;
@@ -147,8 +162,8 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
         alt: 'Dimensional balayage and highlights colour finish at Apsara Salon',
       },
       {
-        src: '/images/services/service-color.webp',
-        alt: 'Precision hair colour styling session in NIT 5, Faridabad',
+        src: '/videos/posters/salon-reel-12-poster.webp',
+        alt: 'Precision highlights and textured blowout finish in NIT 5, Faridabad',
       },
     ],
     faqs: [
@@ -318,8 +333,8 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
         alt: 'Glossy cuticle alignment after protein hair treatment at Apsara Salon',
       },
       {
-        src: '/images/services/service-treatment.webp',
-        alt: 'Healthy textured hair finish following salon protein care',
+        src: '/videos/posters/salon-reel-5-poster.webp',
+        alt: 'Healthy frizz-free smoothing hair finish at NIT 5 studio',
       },
     ],
     faqs: [
@@ -364,7 +379,7 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
         alt: 'Steam hair spa conditioning session at Apsara Salon Faridabad',
       },
       {
-        src: '/images/services/service-spa.webp',
+        src: '/videos/posters/salon-reel-5-poster.webp',
         alt: 'Smooth nourishing hair spa finish at Apsara Salon Unisex & Academy',
       },
       {
@@ -417,12 +432,12 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     ],
     photos: [
       {
-        src: '/images/services/service-facial.webp',
-        alt: 'Facial mask application during skin care treatment at Apsara Salon',
-      },
-      {
         src: '/videos/posters/salon-reel-7-poster.webp',
         alt: 'Hydra-glow facial rejuvenation session at Apsara Salon Faridabad',
+      },
+      {
+        src: '/images/gallery/makeup-after-1.webp',
+        alt: 'Luminous skin prep and bridal styling in NIT 5, Faridabad',
       },
       {
         src: '/images/gallery/gallery-tools.webp',

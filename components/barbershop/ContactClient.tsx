@@ -7,11 +7,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
+  HelpCircle,
   MapPin,
   MessageCircle,
   Navigation,
   Phone,
 } from 'lucide-react';
+import { CONTACT_FAQS } from '@/lib/seo-pages';
 import { Header } from '@/components/barbershop/Header';
 import { AuraBackground } from '@/components/barbershop/AuraBackground';
 import { Footer } from '@/components/barbershop/Footer';
@@ -145,7 +147,7 @@ export default function ContactClient() {
               <a
                 href={BUSINESS_ENTITY.whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_booking_click', { source: '/contact' })}
                 className="ios-btn-dark-pill justify-center !py-2.5 text-xs font-semibold hover:border-bronze"
               >
@@ -157,7 +159,7 @@ export default function ContactClient() {
               <a
                 href={BUSINESS_ENTITY.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent('directions_click', { source: '/contact' })}
                 className="ios-btn-dark-pill justify-center !py-2.5 text-xs font-semibold hover:border-bronze"
               >
@@ -184,7 +186,7 @@ export default function ContactClient() {
               <a
                 href={BUSINESS_ENTITY.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent('directions_click', { source: 'contact_map_badge' })}
                 className="ios-btn-dark-pill !py-1.5 !px-3 text-[11px] font-semibold backdrop-blur-md"
               >
@@ -193,6 +195,53 @@ export default function ContactClient() {
                 <ArrowUpRight className="h-3 w-3 text-bronze" />
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* Quick Internal Links & Direct Answers (AEO + Local Navigation) */}
+        <section aria-label="Studio Questions and Quick Links" className="space-y-6 pt-2">
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/services"
+              className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-bronze font-mono text-xs text-foreground/90 transition-colors"
+            >
+              Full Service Menu &amp; Pricing →
+            </Link>
+            <Link
+              href="/services/pre-bridal-packages"
+              className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-bronze font-mono text-xs text-foreground/90 transition-colors"
+            >
+              Pre-Bridal Packages →
+            </Link>
+            <Link
+              href="/academy"
+              className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-bronze font-mono text-xs text-foreground/90 transition-colors"
+            >
+              Hair &amp; Beauty Academy →
+            </Link>
+            <Link
+              href="/meet-the-artist"
+              className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-bronze font-mono text-xs text-foreground/90 transition-colors"
+            >
+              Meet the Artist →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {CONTACT_FAQS.map((faq, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-white/10 bg-[#141417] p-5 space-y-2"
+              >
+                <div className="flex items-start gap-2">
+                  <HelpCircle className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
+                  <h2 className="font-archivo text-sm font-semibold text-foreground">{faq.q}</h2>
+                </div>
+                <p className="font-sans text-xs text-muted-foreground leading-relaxed pl-6">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

@@ -75,6 +75,22 @@ export function buildSalonNode() {
     description: `${BUSINESS_ENTITY.headline} ${BUSINESS_ENTITY.promise} Serving ${BUSINESS_ENTITY.locality}, ${BUSINESS_ENTITY.region} since ${BUSINESS_ENTITY.established}.`,
     url: SITE_URL,
     telephone: BUSINESS_ENTITY.phone,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: BUSINESS_ENTITY.phone,
+        contactType: 'reservations',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91-129-3666259',
+        contactType: 'customer service',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi'],
+      },
+    ],
     foundingDate: BUSINESS_ENTITY.established,
     priceRange: '₹₹',
     currenciesAccepted: 'INR',

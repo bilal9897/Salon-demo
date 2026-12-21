@@ -131,60 +131,82 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
     if (frameNum > 1) requestFrame(frameNum - 1);
   }, [requestFrame]);
 
-  // Initialize canvas with memory-safe dimensions & preload keyframes safely
+  // Defer canvas & keyframe decoding until user interacts or main thread is idle
+  // (Initial frame_0001.webp is already painted via <NextImage priority> for zero-flash LCP)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // 1. Immediately load frame 1 (poster frame)
-    const firstImg = new Image();
-    firstImg.src = getFramePath(1);
-    firstImg.onload = () => {
-      if (canvas) {
-        // Optimize canvas resolution for mobile devices to prevent WebKit memory exhaustion
-        const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-        const baseWidth = firstImg.naturalWidth || 1080;
-        const baseHeight = firstImg.naturalHeight || 1920;
-        const targetWidth = isMobile ? Math.min(720, baseWidth) : baseWidth;
-        const targetHeight = Math.round(targetWidth * (baseHeight / baseWidth));
+    let disposed = false;
+    let initialized = false;
+    let keyIdx = 0;
 
-        canvas.width = targetWidth;
-        canvas.height = targetHeight;
-      }
-      framesCache.current.set(1, firstImg);
-      drawFrame(1);
-      setIsReady(true);
-    };
-
-    // 2. Preload sparse keyframes (every 16th frame: ~15 frames total)
-    // This allows instantaneous scrubbing while using < 150MB RAM on iOS
     const keyframes: number[] = [];
     for (let i = 1; i <= TOTAL_FRAMES; i += 16) {
       if (i !== 1) keyframes.push(i);
     }
 
-    let keyIdx = 0;
     const preloadNextKeyframe = () => {
-      if (keyIdx >= keyframes.length) {
+      if (disposed || keyIdx >= keyframes.length) {
         return;
       }
 
       const f = keyframes[keyIdx++];
       const img = new Image();
+      img.decoding = 'async';
       img.src = getFramePath(f);
-      img.onload = () => {
-        framesCache.current.set(f, img);
-        preloadNextKeyframe();
+      const scheduleNext = () => {
+        if (!disposed) window.setTimeout(preloadNextKeyframe, 40);
       };
-      img.onerror = () => {
+      img.onload = () => {
+        if (disposed) return;
+        framesCache.current.set(f, img);
+        scheduleNext();
+      };
+      img.onerror = scheduleNext;
+    };
+
+    const initializeCanvasScrubber = () => {
+      if (initialized || disposed) return;
+      initialized = true;
+
+      const firstImg = new Image();
+      firstImg.decoding = 'async';
+      firstImg.src = getFramePath(1);
+      firstImg.onload = () => {
+        if (disposed) return;
+        if (canvas) {
+          const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+          const baseWidth = firstImg.naturalWidth || 1080;
+          const baseHeight = firstImg.naturalHeight || 1920;
+          const targetWidth = isMobile ? Math.min(720, baseWidth) : baseWidth;
+          const targetHeight = Math.round(targetWidth * (baseHeight / baseWidth));
+
+          canvas.width = targetWidth;
+          canvas.height = targetHeight;
+        }
+        framesCache.current.set(1, firstImg);
+        drawFrame(1);
+        setIsReady(true);
         preloadNextKeyframe();
       };
     };
 
-    preloadNextKeyframe();
+    const onInteract = () => {
+      initializeCanvasScrubber();
+    };
+
+    window.addEventListener('scroll', onInteract, { once: true, passive: true });
+    window.addEventListener('touchstart', onInteract, { once: true, passive: true });
+    window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
+    window.addEventListener('wheel', onInteract, { once: true, passive: true });
 
     return () => {
-      // Clear cache on unmount to free memory
+      disposed = true;
+      window.removeEventListener('scroll', onInteract);
+      window.removeEventListener('touchstart', onInteract);
+      window.removeEventListener('pointerdown', onInteract);
+      window.removeEventListener('wheel', onInteract);
       framesCache.current.forEach((img) => {
         img.onload = null;
         img.onerror = null;
@@ -268,7 +290,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             priority
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-center filter brightness-[0.76] contrast-[1.08]"
+            className="object-cover object-center opacity-85"
           />
         </div>
 
@@ -298,13 +320,14 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             }`}
         >
           {/* Apsara Salon Official Laurel Emblem Logo */}
-          <div className="mb-3 sm:mb-4 relative h-14 w-14 sm:h-18 sm:w-18 md:h-20 md:w-20 drop-shadow-[0_4px_24px_rgba(212,175,55,0.45)]">
+          <div className="mb-3 sm:mb-4 relative h-14 w-14 sm:h-18 sm:w-18 md:h-20 md:w-20">
             <NextImage
               src="/images/apsara-logo-icon.webp"
               alt="Apsara Salon Logo"
               fill
-              className="object-contain filter brightness-110 drop-shadow-md"
+              className="object-contain"
               priority
+              fetchPriority="high"
             />
           </div>
 

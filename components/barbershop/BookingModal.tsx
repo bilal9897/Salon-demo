@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { X, Check, Calendar as CalendarIcon, Clock, Scissors, User, Phone, Mail, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 import { SERVICES, STUDIO_PREFERENCES, BRAND_CONFIG } from '@/lib/data';
@@ -53,12 +54,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
 
-  // Sync initial props whenever modal opens or props change
+  // Sync initial props whenever modal opens or props change (supports base IDs and -normal/-white/-rica/-hands/-legs suffixes)
   useEffect(() => {
     if (isOpen) {
       if (initialServiceId) {
+        const directMatch = SERVICES.find(s => s.id === initialServiceId);
+        if (directMatch) {
+          setBooking(prev => ({ ...prev, serviceId: directMatch.id }));
+          setSelectedVariantId(directMatch.variantOptions?.[0]?.id || null);
+          setStep(2);
+          return;
+        }
+        const suffixMatch = initialServiceId.match(/^(.*)-(normal|white|rica|hands|legs)$/);
+        if (suffixMatch) {
+          const [, baseId, variantId] = suffixMatch;
+          const baseSvc = SERVICES.find(s => s.id === baseId);
+          if (baseSvc) {
+            setBooking(prev => ({ ...prev, serviceId: baseSvc.id }));
+            setSelectedVariantId(variantId);
+            setStep(2);
+            return;
+          }
+        }
         setBooking(prev => ({ ...prev, serviceId: initialServiceId }));
+        setSelectedVariantId(null);
         setStep(2);
       } else {
         setStep(1);
@@ -91,18 +112,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const selectedPreference =
     STUDIO_PREFERENCES.find(p => p.id === booking.preferenceId) || STUDIO_PREFERENCES[0];
 
+  const activeVariant = selectedService.variantOptions
+    ? selectedService.variantOptions.find(v => v.id === selectedVariantId) ||
+      selectedService.variantOptions[0]
+    : null;
+
   const filteredServices = activeCategory === 'all'
     ? SERVICES
     : SERVICES.filter(s => s.category === activeCategory);
 
-  const selectedPriceLabel = selectedService.priceDisplay || `₹${selectedService.price}`;
+  const effectiveServiceName = activeVariant
+    ? `${selectedService.name} (${activeVariant.label})`
+    : selectedService.name;
+  const selectedPriceLabel = activeVariant
+    ? activeVariant.price
+    : selectedService.priceDisplay || `₹${selectedService.price}`;
+  const effectiveNumericPrice = activeVariant
+    ? activeVariant.numericPrice
+    : selectedService.price;
 
   const getWhatsAppMessage = () => {
     return `Hello Apsara Salon Unisex & Academy, I would like to book an appointment:
 
 *Customer:* ${booking.name || 'Valued Client'}
 *Phone:* ${booking.phone || 'Provided upon visit'}
-*Service:* ${selectedService.name} (${selectedPriceLabel})
+*Service:* ${effectiveServiceName} (${selectedPriceLabel})
 *Studio Section:* ${selectedPreference.name}
 *Date:* ${booking.date}
 *Time:* ${booking.time}
@@ -116,10 +150,10 @@ Please confirm my appointment slot. Thank you!`;
     const message = encodeURIComponent(getWhatsAppMessage());
     trackEvent('whatsapp_booking_click', {
       source: 'booking_modal',
-      service: selectedService.name,
-      price: selectedService.price,
+      service: effectiveServiceName,
+      price: effectiveNumericPrice,
     });
-    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
     setIsConfirmed(true);
   };
 
@@ -127,8 +161,8 @@ Please confirm my appointment slot. Thank you!`;
     e.preventDefault();
     setIsSubmitting(true);
     trackEvent('booking_modal_submit', {
-      service: selectedService.name,
-      price: selectedService.price,
+      service: effectiveServiceName,
+      price: effectiveNumericPrice,
     });
     setTimeout(() => {
       setIsSubmitting(false);
@@ -194,7 +228,7 @@ Please confirm my appointment slot. Thank you!`;
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 max-w-md mx-auto text-left space-y-3 font-mono text-xs shadow-inner">
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
                 <span className="text-neutral-400">SERVICE</span>
-                <span className="text-white font-bold">{selectedService.name}</span>
+                <span className="text-white font-bold">{effectiveServiceName}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
                 <span className="text-neutral-400">SECTION</span>
@@ -206,7 +240,7 @@ Please confirm my appointment slot. Thank you!`;
               </div>
               <div className="flex justify-between items-center pt-1">
                 <span className="text-neutral-400">TOTAL RATE</span>
-                <span className="text-white font-bold text-sm">₹{selectedService.price}</span>
+                <span className="text-white font-bold text-sm">{selectedPriceLabel}</span>
               </div>
             </div>
 
@@ -215,7 +249,7 @@ Please confirm my appointment slot. Thank you!`;
               <a
                 href={`https://wa.me/919911011193?text=${encodeURIComponent(getWhatsAppMessage())}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto ios-btn-dark-pill !py-3 !px-6 text-xs font-semibold hover:border-bronze flex items-center justify-center gap-2 shadow-lg"
               >
                 <span>Notify via WhatsApp</span>
@@ -320,8 +354,20 @@ Please confirm my appointment slot. Thank you!`;
                     return (
                       <div
                         key={svc.id}
-                        onClick={() => setBooking({ ...booking, serviceId: svc.id })}
-                        className={`flex items-center justify-between p-3.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group ${
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => {
+                          setBooking({ ...booking, serviceId: svc.id });
+                          setSelectedVariantId(svc.variantOptions?.[0]?.id || null);
+                        }}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setBooking({ ...booking, serviceId: svc.id });
+                            setSelectedVariantId(svc.variantOptions?.[0]?.id || null);
+                          }
+                        }}
+                        className={`flex items-center justify-between p-3.5 sm:p-4 border rounded-2xl cursor-pointer transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
                           isSelected
                             ? 'border-bronze bg-bronze/10 shadow-[0_0_20px_rgba(205,162,116,0.12)] ring-1 ring-bronze/30'
                             : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20'
@@ -342,8 +388,8 @@ Please confirm my appointment slot. Thank you!`;
                         </div>
 
                         <div className="flex items-center gap-3 shrink-0 pl-2">
-                          <span className="font-mono text-base sm:text-lg font-bold text-white">
-                            ₹{svc.price}
+                          <span className="font-mono text-sm sm:text-base font-bold text-white whitespace-nowrap">
+                            {svc.priceDisplay || `₹${svc.price}`}
                           </span>
                           <div
                             className={`h-5 w-5 rounded-full flex items-center justify-center text-xs transition-all ${
@@ -405,10 +451,38 @@ Please confirm my appointment slot. Thank you!`;
                       <span className="text-[9.5px] font-mono text-bronze uppercase bg-white/5 border border-white/10 px-2 py-0.5 rounded-full shrink-0">
                         {selectedService.categoryLabel}
                       </span>
-                      <span className="font-bold text-white truncate">{selectedService.name}</span>
+                      <span className="font-bold text-white truncate">{effectiveServiceName}</span>
                     </div>
-                    <span className="text-bronze font-mono font-bold shrink-0 ml-2">₹{selectedService.price}</span>
+                    <span className="text-bronze font-mono font-bold shrink-0 ml-2">{selectedPriceLabel}</span>
                   </div>
+
+                  {/* Interactive Variant Option Selector when service offers tiers (Waxing / Hands & Legs) */}
+                  {selectedService.variantOptions && selectedService.variantOptions.length > 0 && (
+                    <div className="space-y-1.5 pt-1">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                        SELECT OPTION / PRICING TIER
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedService.variantOptions.map(opt => {
+                          const isVarActive = activeVariant?.id === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setSelectedVariantId(opt.id)}
+                              className={`px-3 py-1.5 rounded-full text-xs font-mono border transition-all cursor-pointer ${
+                                isVarActive
+                                  ? 'bg-bronze text-black border-bronze font-bold shadow-sm'
+                                  : 'bg-white/5 text-neutral-300 border-white/15 hover:border-white/40'
+                              }`}
+                            >
+                              {opt.label} ({opt.price})
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Studio Section Preference Cards */}
@@ -642,7 +716,7 @@ Please confirm my appointment slot. Thank you!`;
 
                     <div className="flex items-center justify-between">
                       <span className="text-neutral-400">Service:</span>
-                      <span className="text-white font-bold">{selectedService.name}</span>
+                      <span className="text-white font-bold">{effectiveServiceName}</span>
                     </div>
 
                     <div className="flex items-center justify-between">
@@ -657,7 +731,7 @@ Please confirm my appointment slot. Thank you!`;
 
                     <div className="flex items-center justify-between pt-1 border-t border-white/5">
                       <span className="text-neutral-400">Estimated Total:</span>
-                      <span className="text-white font-bold text-sm">₹{selectedService.price}</span>
+                      <span className="text-white font-bold text-sm">{selectedPriceLabel}</span>
                     </div>
                   </div>
                 </div>
@@ -693,6 +767,13 @@ Please confirm my appointment slot. Thank you!`;
                     </svg>
                     <span>Instant WhatsApp Confirmation</span>
                   </button>
+
+                  <p className="text-[10px] font-sans text-neutral-400 text-center leading-tight pt-0.5">
+                    Details stay in your browser to pre-fill WhatsApp; no booking database stored.{' '}
+                    <Link href="/privacy" onClick={onClose} className="text-bronze underline hover:text-white">
+                      Privacy Notice
+                    </Link>
+                  </p>
                 </div>
               </form>
             )}

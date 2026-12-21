@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AuraBackground } from '@/components/barbershop/AuraBackground';
 import { Header } from '@/components/barbershop/Header';
 import { ScrollHeroVideo } from '@/components/barbershop/ScrollHeroVideo';
@@ -14,8 +15,16 @@ import { ReviewsSection } from '@/components/barbershop/ReviewsSection';
 import { Footer } from '@/components/barbershop/Footer';
 import { FloatingBottomBar } from '@/components/barbershop/FloatingBottomBar';
 import { GoogleReviewButton } from '@/components/barbershop/GoogleReviewButton';
-import { GoogleReviewModal } from '@/components/barbershop/GoogleReviewModal';
-import { BookingModal } from '@/components/barbershop/BookingModal';
+
+const GoogleReviewModal = dynamic(
+  () => import('@/components/barbershop/GoogleReviewModal').then((m) => m.GoogleReviewModal),
+  { ssr: false }
+);
+
+const BookingModal = dynamic(
+  () => import('@/components/barbershop/BookingModal').then((m) => m.BookingModal),
+  { ssr: false }
+);
 
 export default function HomeClient() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -55,23 +64,33 @@ export default function HomeClient() {
       {/* About Us & Three-Generation Legacy (Est. 1970) */}
       <CraftSection onOpenBooking={handleOpenBooking} />
 
-      {/* Categorized Services with Left-Swipe Carousel & Pricing */}
-      <ServicesSection onSelectService={handleSelectService} />
+      <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 650px' }}>
+        {/* Categorized Services with Left-Swipe Carousel & Pricing */}
+        <ServicesSection onSelectService={handleSelectService} />
+      </div>
 
-      {/* Meet Our Professional Hair Artist */}
-      <MeetArtistSection />
+      <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 650px' }}>
+        {/* Meet Our Professional Hair Artist */}
+        <MeetArtistSection />
+      </div>
 
-      {/* Why Choose Apsara */}
-      <WhyChooseUsSection />
+      <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 550px' }}>
+        {/* Why Choose Apsara */}
+        <WhyChooseUsSection />
+      </div>
 
-      {/* Visual Proof / Gallery */}
-      <GallerySection
-        onOpenBooking={handleOpenBooking}
-        onModalStateChange={setIsMediaModalOpen}
-      />
+      <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
+        {/* Visual Proof / Gallery */}
+        <GallerySection
+          onOpenBooking={handleOpenBooking}
+          onModalStateChange={setIsMediaModalOpen}
+        />
+      </div>
 
-      {/* Real Auto-Rotating Client Reviews - Directly before Footer */}
-      <ReviewsSection />
+      <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 320px' }}>
+        {/* Real Client Feedback via Verified Google Profile */}
+        <ReviewsSection />
+      </div>
 
       {/* Footer */}
       <Footer onOpenBooking={handleOpenBooking} />
@@ -88,19 +107,23 @@ export default function HomeClient() {
         onClick={() => setIsReviewOpen(true)}
       />
 
-      {/* Interactive Google Review Modal */}
-      <GoogleReviewModal
-        isOpen={isReviewOpen}
-        onClose={() => setIsReviewOpen(false)}
-        onOpenBooking={handleOpenBooking}
-      />
+      {/* Interactive Google Review Modal (lazy-loaded on open) */}
+      {isReviewOpen && (
+        <GoogleReviewModal
+          isOpen={isReviewOpen}
+          onClose={() => setIsReviewOpen(false)}
+          onOpenBooking={handleOpenBooking}
+        />
+      )}
 
-      {/* Interactive Booking Wizard Modal */}
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        initialServiceId={selectedServiceId}
-      />
+      {/* Interactive Booking Wizard Modal (lazy-loaded on open) */}
+      {isBookingOpen && (
+        <BookingModal
+          isOpen={isBookingOpen}
+          onClose={() => setIsBookingOpen(false)}
+          initialServiceId={selectedServiceId}
+        />
+      )}
     </main>
   );
 }

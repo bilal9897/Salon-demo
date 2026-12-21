@@ -556,11 +556,37 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
         </div>
 
-        {/* Right-aligned link to full directory with border line AFTER button */}
-        <div className="!mt-2 sm:!mt-4 pt-1 pb-4 flex justify-end border-b border-border/30">
+        {/* Service Guide Internal Links + Right-aligned link to full directory */}
+        <div className="!mt-2 sm:!mt-4 pt-2 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/30">
+          <div className="flex items-center flex-wrap gap-1.5">
+            <Link href="/services/haircut-and-styling" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Haircuts
+            </Link>
+            <Link href="/services/hair-colour" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Hair Colour
+            </Link>
+            <Link href="/services/keratin" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Keratin
+            </Link>
+            <Link href="/services/nanoplastia" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Nanoplastia
+            </Link>
+            <Link href="/services/hair-spa" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Hair Spa
+            </Link>
+            <Link href="/services/skin-care" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Facials &amp; Waxing
+            </Link>
+            <Link href="/services/bridal-makeup" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Bridal Makeup
+            </Link>
+            <Link href="/services/pre-bridal-packages" className="px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/10 border border-white/10 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors">
+              Pre-Bridal
+            </Link>
+          </div>
           <Link
             href="/services"
-            className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg"
+            className="ios-glass-capsule rounded-full !py-2 !px-4 sm:!px-5 text-xs font-semibold hover:border-bronze transition-all group flex items-center gap-2 text-foreground/90 hover:text-foreground shadow-lg shrink-0 self-end sm:self-auto"
             aria-label="View Full Services &amp; Pricing Directory"
           >
             <span>Full Directory &amp; Pricing</span>

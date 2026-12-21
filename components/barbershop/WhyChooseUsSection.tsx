@@ -247,10 +247,10 @@ export const WhyChooseUsSection: React.FC = () => {
                           <Icon className="h-4 w-4 stroke-[1.75]" />
                         </div>
                         <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                          <span className="font-doto text-[11px] text-muted-foreground block">
+                          <span className="font-doto text-[11px] text-neutral-300 block">
                             {String(item.index + 1).padStart(2, '0')}
                           </span>
-                          <p className="font-sans text-sm text-foreground/90 leading-snug sm:leading-relaxed">
+                          <p className="font-sans text-sm text-[#efeae2] leading-snug sm:leading-relaxed">
                             {item.text}
                           </p>
                         </div>
@@ -263,8 +263,8 @@ export const WhyChooseUsSection: React.FC = () => {
 
             {/* Minimal Controls: Pagination Dots, Prev/Next & View All Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              {/* Pagination Dots */}
-              <div className="flex items-center gap-2" role="tablist" aria-label="Highlight groups">
+              {/* Pagination Dots (24x24px accessible hit targets) */}
+              <div className="flex items-center gap-1" role="tablist" aria-label="Highlight groups">
                 {GROUPS.map((_, i) => {
                   const isActive = i === groupIndex;
                   return (
@@ -274,13 +274,17 @@ export const WhyChooseUsSection: React.FC = () => {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => goToGroup(i, i >= groupIndex ? 1 : -1, true)}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? 'w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.4)]'
-                          : 'w-2 bg-white/20 hover:bg-white/40'
-                      }`}
+                      className="min-h-[24px] min-w-[24px] flex items-center justify-center cursor-pointer"
                       aria-label={`Show highlights ${i * 3 + 1} to ${Math.min((i + 1) * 3, WHY_CHOOSE_US.points.length)}`}
-                    />
+                    >
+                      <span
+                        className={`h-1.5 rounded-full transition-all duration-300 block ${
+                          isActive
+                            ? 'w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.4)]'
+                            : 'w-2 bg-white/25 hover:bg-white/45'
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>

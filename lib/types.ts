@@ -15,6 +15,13 @@ export type ServiceCategory =
 
 export type WaxVariant = 'normal' | 'white' | 'rica';
 
+export interface ServiceVariantOption {
+  id: string;
+  label: string;
+  price: string;
+  numericPrice: number;
+}
+
 export interface ServiceItem {
   id: string;
   num: string;
@@ -26,6 +33,7 @@ export interface ServiceItem {
   minutes: number;
   price: number;
   priceDisplay?: string;
+  variantOptions?: ServiceVariantOption[];
   popular?: boolean;
   image: string;
   features?: string[];

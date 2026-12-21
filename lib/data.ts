@@ -41,8 +41,6 @@ export const BRAND_CONFIG = {
   mapsUrl: BUSINESS_ENTITY.mapsUrl,
   mapsEmbedUrl: BUSINESS_ENTITY.mapsEmbedUrl,
   reviewUrl: BUSINESS_ENTITY.reviewUrl,
-  googleRating: 4.6,
-  googleReviewCount: 78,
   hoursStatus: 'Daily: 8:30 AM – 9:00 PM',
   hours: [
     { days: 'Mon – Sun (Daily)', time: '8:30 AM — 9:00 PM' },
@@ -799,41 +797,10 @@ const flattenServices = (): ServiceItem[] => {
       for (const item of grp.items) {
         if (item.waxVariants) {
           const variants = [
-            { key: 'normal', data: item.waxVariants.normal },
-            { key: 'white', data: item.waxVariants.white },
-            { key: 'rica', data: item.waxVariants.rica },
+            { id: 'normal', label: item.waxVariants.normal.label, price: item.waxVariants.normal.price, numericPrice: item.waxVariants.normal.numericPrice },
+            { id: 'white', label: item.waxVariants.white.label, price: item.waxVariants.white.price, numericPrice: item.waxVariants.white.numericPrice },
+            { id: 'rica', label: item.waxVariants.rica.label, price: item.waxVariants.rica.price, numericPrice: item.waxVariants.rica.numericPrice },
           ];
-          // Base serviceId resolves to Normal, plus explicit variant IDs
-          list.push({
-            id: item.serviceId,
-            num: String(serviceCounter++).padStart(2, '0'),
-            name: `${item.name} (${variants[0].data.label})`,
-            category: card.category,
-            categoryLabel: card.categoryLabel,
-            subGroupLabel: grp.label,
-            desc: `${grp.label} • Normal ₹${variants[0].data.numericPrice} / White ₹${variants[1].data.numericPrice} / Rica Wax ₹${variants[2].data.numericPrice}`,
-            minutes: card.minutes,
-            price: variants[0].data.numericPrice,
-            priceDisplay: `₹${variants[0].data.numericPrice} / ₹${variants[1].data.numericPrice} / ₹${variants[2].data.numericPrice}`,
-            image: card.image,
-            features: variants.map((v) => `${v.data.label}: ${v.data.price}`),
-          });
-          for (const v of variants) {
-            list.push({
-              id: `${item.serviceId}-${v.key}`,
-              num: String(serviceCounter - 1).padStart(2, '0'),
-              name: `${item.name} (${v.data.label})`,
-              category: card.category,
-              categoryLabel: card.categoryLabel,
-              subGroupLabel: grp.label,
-              desc: `${grp.label} with ${v.data.label} at Apsara Salon Unisex & Academy.`,
-              minutes: card.minutes,
-              price: v.data.numericPrice,
-              image: card.image,
-              features: [v.data.label, grp.label],
-            });
-          }
-        } else if (item.dualOptions) {
           list.push({
             id: item.serviceId,
             num: String(serviceCounter++).padStart(2, '0'),
@@ -841,28 +808,36 @@ const flattenServices = (): ServiceItem[] => {
             category: card.category,
             categoryLabel: card.categoryLabel,
             subGroupLabel: grp.label,
-            desc: `${grp.label} • Hands ${item.dualOptions[0].price} / Legs ${item.dualOptions[1].price}`,
+            desc: `${grp.label} — Choose Normal (${variants[0].price}), White (${variants[1].price}), or Rica Wax (${variants[2].price}).`,
             minutes: card.minutes,
-            price: item.dualOptions[0].numericPrice,
-            priceDisplay: item.price,
+            price: variants[0].numericPrice,
+            priceDisplay: `${variants[0].price} / ${variants[1].price} / ${variants[2].price}`,
+            variantOptions: variants,
             image: card.image,
-            features: item.dualOptions.map((o) => `${o.label}: ${o.price}`),
+            features: variants.map((v) => `${v.label}: ${v.price}`),
           });
-          for (const opt of item.dualOptions) {
-            list.push({
-              id: `${item.serviceId}-${opt.id}`,
-              num: String(serviceCounter - 1).padStart(2, '0'),
-              name: `${item.name} (${opt.label})`,
-              category: card.category,
-              categoryLabel: card.categoryLabel,
-              subGroupLabel: grp.label,
-              desc: `${grp.label} — Korean Glass Gel Wax (${opt.label}).`,
-              minutes: card.minutes,
-              price: opt.numericPrice,
-              image: card.image,
-              features: [opt.label, 'Korean Glass Gel Wax'],
-            });
-          }
+        } else if (item.dualOptions) {
+          const opts = item.dualOptions.map((o) => ({
+            id: o.id,
+            label: o.label,
+            price: o.price,
+            numericPrice: o.numericPrice,
+          }));
+          list.push({
+            id: item.serviceId,
+            num: String(serviceCounter++).padStart(2, '0'),
+            name: item.name,
+            category: card.category,
+            categoryLabel: card.categoryLabel,
+            subGroupLabel: grp.label,
+            desc: `${grp.label} — Choose ${opts.map((o) => `${o.label} (${o.price})`).join(' or ')}.`,
+            minutes: card.minutes,
+            price: opts[0].numericPrice,
+            priceDisplay: item.price,
+            variantOptions: opts,
+            image: card.image,
+            features: opts.map((o) => `${o.label}: ${o.price}`),
+          });
         } else {
           const features: string[] = [];
           if (item.brandTag) features.push(item.brandTag);
@@ -931,10 +906,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '2', title: 'Master Beard Sculpting', image: '/images/gallery/gallery-beard.webp', tag: 'Beard', category: 'photos', desc: 'Precision straight razor lineup with hot eucalyptus steam towel and sandalwood oil.' },
   { id: '3', title: 'Modern Texture & Fade', image: '/images/gallery/gallery-fade.webp', tag: 'Fade', category: 'photos', desc: 'Surgical skin fade blending into a modern textured crop with matte clay finish.' },
   { id: '4', title: 'Precision Hair Styling', image: '/images/gallery/gallery-tools.webp', tag: 'Styling', category: 'photos', desc: 'Scissor-over-comb detail work, sanitized ceramic blade equipment, and artisan grooming.' },
-  { id: '5', title: 'Balayage & Creative Color', image: '/images/services/service-color.webp', tag: 'Color', category: 'photos', desc: 'Hand-painted dimensional balayage with ammonia-free pigments and silken blowout.' },
-  { id: '6', title: 'Brazilian Keratin Smoothing', image: '/images/services/service-treatment.webp', tag: 'Treatment', category: 'photos', desc: 'Glassy, frizz-resistant hair therapy infused with botanical amino-keratin.' },
-  { id: '7', title: 'Hydra-Glow Rejuvenation', image: '/images/services/service-facial.webp', tag: 'Facial', category: 'photos', desc: 'Ultrasonic pore cleansing, cold jade rolling, and hyaluronic moisture infusion.' },
-  { id: '8', title: 'Moroccan Steam Hair Spa', image: '/images/services/service-spa.webp', tag: 'Spa', category: 'photos', desc: 'Deep cuticle replenishment with herbal steam wrap and tension-relief scalp massage.' },
   { id: '9', title: 'Takara Belmont Luxury Chair', image: '/images/gallery/gallery-chair.webp', tag: 'Studio', category: 'photos', desc: 'Original leather hydraulic salon chair with Japanese steel frame and ergonomic comfort.' },
   { id: '10', title: 'Zero-Gap Clipper Fade', image: '/images/gallery/gallery-clippers.webp', tag: 'Fade', category: 'photos', desc: 'Rotary motor clippers delivering clean transitions and micro-taper detail.' },
   { id: '11', title: 'Soft Glam Makeup & Wavy Blowout', image: '/images/gallery/makeup-after-1.webp', tag: 'Makeup', category: 'photos', desc: 'Fresh party makeup look paired with voluminous soft waves crafted in our NIT 5 studio.' },
@@ -952,4 +923,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: '23', title: 'Balayage & Blowout Curls Reveal', image: '/videos/posters/salon-reel-12-poster.webp', tag: 'Styling', category: 'reels', isVideo: true, videoUrl: '/videos/after%205.mp4', desc: 'Warm blended highlights finished with defined textured curls and radiant volume.' },
   { id: '24', title: 'Smooth Blowout & Texture Refresh', image: '/videos/posters/salon-reel-13-poster.webp', tag: 'Styling', category: 'reels', isVideo: true, videoUrl: '/videos/WhatsApp%20Video%202026-12-21%20at%201.55.17%20PM.mp4', desc: 'Soft healthy shine and natural movement after precision cutting and blow-dry styling.' },
   { id: '25', title: 'Mirror-Shine Keratin & Repair', image: '/videos/posters/salon-reel-14-poster.webp', tag: 'Treatment', category: 'reels', isVideo: true, videoUrl: '/videos/WhatsApp%20Video%202026-12-21%20at%201.55.18%20PM%20(1).mp4', desc: 'Frizz-free gloss and restored cuticle smoothness filmed live after treatment.' },
+  { id: '26', title: 'Academy Practice & Vanity Station', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.27%20AM.jpeg', tag: 'Academy', category: 'photos', desc: 'Dedicated hairdressing practice and illuminated makeup vanity stations inside our NIT 5, Faridabad studio.' },
+  { id: '27', title: 'Apsara Salon Reception & Lounge', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.28%20AM.jpeg', tag: 'Studio', category: 'photos', desc: 'Welcome desk and consultation lounge at Apsara Salon Unisex & Academy, NIT 5, Faridabad.' },
+  { id: '28', title: 'Academy Certifications & Product Display', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.28%20AM%20(1).jpeg', tag: 'Studio', category: 'photos', desc: 'Professional academy certificates and hair care range displayed at our NIT 5 studio entrance.' },
+  { id: '29', title: 'Studio Interior & Certificate Wall', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.29%20AM.jpeg', tag: 'Studio', category: 'photos', desc: 'Client seating lounge framed by training credentials from L’Oréal and Wella education programs.' },
+  { id: '30', title: 'Pedicure & Hair Wash Spa Zone', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.29%20AM%20(1).jpeg', tag: 'Spa', category: 'photos', desc: 'Reclining shampoo station and pedicure chairs designed for relaxing treatments.' },
+  { id: '31', title: 'Unisex Styling Floor & Mirrors', image: '/images/gallery/WhatsApp%20Image%202026-11-28%20at%201.47.29%20AM%20(2).jpeg', tag: 'Studio', category: 'photos', desc: 'Multiple styling chairs and full-length illuminated mirrors on our Faridabad salon floor.' },
 ];

@@ -121,7 +121,7 @@ export const MeetArtistSection: React.FC = () => {
             {/* Subtle background texture consistent with studio cards */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
               <Image
-                src="/images/services/service-color.webp"
+                src="/images/gallery/gallery-chair.webp"
                 alt=""
                 fill
                 sizes="1200px"

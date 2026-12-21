@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             {/* Atmospheric Blurry Black & White Background Image */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
               <Image
-                src="/images/services/service-treatment.webp"
+                src="/images/gallery/gallery-tools.webp"
                 alt="Apsara Salon Unisex & Academy Studio"
                 fill
                 sizes="(max-width: 768px) 100vw, 640px"
@@ -192,11 +192,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
               {/* SELECT SERVICE */}
               <div className="space-y-1">
-                <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                <label htmlFor="footer-service-select" className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
                   SELECT SERVICE
                 </label>
                 <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 sm:py-3 focus-within:border-bronze transition-all">
                   <select
+                    id="footer-service-select"
+                    aria-label="Select salon service"
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full bg-transparent text-xs sm:text-sm text-foreground focus:outline-none appearance-none cursor-pointer pr-6 [&>option]:bg-card [&>option]:text-foreground font-sans"
@@ -242,11 +244,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
                 {/* TIME */}
                 <div className="space-y-1">
-                  <label className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
+                  <label htmlFor="footer-time-select" className="text-[10px] tracking-[0.2em] font-mono uppercase text-muted-foreground font-semibold block">
                     TIME
                   </label>
-                  <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2.5 focus-within:border-bronze transition-all">
+                  <div className="relative flex items-center bg-background/70 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2.5 focus-within:border-bronze transition-all" style={{paddingLeft:'0.75rem',paddingRight:'0.75rem',paddingTop:'0.625rem',paddingBottom:'0.625rem'}}>
                     <select
+                      id="footer-time-select"
+                      aria-label="Select preferred appointment time"
                       value={formData.time}
                       onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                       className="w-full bg-transparent text-xs text-foreground focus:outline-none appearance-none cursor-pointer pr-4 [&>option]:bg-card [&>option]:text-foreground font-sans"
@@ -295,7 +299,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <ArrowRight className="h-4 w-4 text-bronze transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-center text-[10px] font-mono text-muted-foreground mt-2">
-                Direct booking confirmation via official WhatsApp
+                Direct booking via WhatsApp ·{' '}
+                <Link href="/privacy" className="text-bronze underline hover:text-foreground">
+                  Privacy Notice
+                </Link>
               </p>
             </div>
           </form>
@@ -323,7 +330,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               {/* Atmospheric Blurry Black & White Background Image */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 <Image
-                  src="/images/services/service-color.webp"
+                  src="/images/gallery/gallery-chair.webp"
                   alt="Apsara Salon Unisex & Academy Faridabad Studio"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
@@ -556,12 +563,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <a
                 href={BRAND_CONFIG.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent('google_review_click', { source: 'footer_badge' })}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-bronze/40 text-[11px] font-mono text-neutral-300 transition-all shadow-sm backdrop-blur-sm group"
               >
                 <Star className="h-3 w-3 text-bronze group-hover:scale-110 transition-transform" />
-                <span className="tracking-wide">4.6 ★ (78 Google Reviews)</span>
+                <span className="tracking-wide">Google Business Profile Reviews</span>
               </a>
             </div>
           </div>
@@ -595,6 +602,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <li>
                   <Link href="/contact" className="hover:text-foreground transition-colors">
                     Contact &amp; Directions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-foreground transition-colors">
+                    Privacy Notice
                   </Link>
                 </li>
                 {onOpenBooking && (
@@ -666,6 +678,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </div>
 
           <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              PRIVACY POLICY
+            </Link>
             <button
               type="button"
               onClick={scrollToTop}

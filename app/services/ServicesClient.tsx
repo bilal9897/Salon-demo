@@ -43,6 +43,7 @@ export default function ServicesClient() {
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
   const [showReceiptTicket, setShowReceiptTicket] = useState<boolean>(false);
+  const [showAllServices, setShowAllServices] = useState<boolean>(false);
 
   const categories = [
     { id: 'all', label: `All (${SERVICES.length})` },
@@ -90,6 +91,13 @@ export default function ServicesClient() {
       return matchesCategory && matchesQuery;
     });
   }, [selectedCategory, searchQuery]);
+
+  const visibleServices = useMemo(() => {
+    if (showAllServices || selectedCategory !== 'all' || searchQuery.trim() !== '') {
+      return filteredServices;
+    }
+    return filteredServices.slice(0, 12);
+  }, [filteredServices, showAllServices, selectedCategory, searchQuery]);
 
   const handleBookService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
@@ -185,6 +193,7 @@ export default function ServicesClient() {
         </div>
 
         {/* Services Grid */}
+        <h2 className="sr-only">Service Menu Directory</h2>
         {filteredServices.length === 0 ? (
           <div className="text-center py-16 space-y-4 border border-dashed border-border/40 rounded-2xl p-8">
             <Scissors className="h-8 w-8 text-muted-foreground mx-auto" />
@@ -200,10 +209,12 @@ export default function ServicesClient() {
             </button>
           </div>
         ) : (
+          <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredServices.map(svc => (
+            {visibleServices.map(svc => (
               <div
                 key={svc.id}
+                style={{ contentVisibility: 'auto', containIntrinsicSize: '0 400px' }}
                 className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze flex flex-col justify-between group"
               >
                 {/* Image Banner */}
@@ -219,7 +230,7 @@ export default function ServicesClient() {
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full">
+                    <span className="eyebrow bg-background/90 px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full">
                       {svc.categoryLabel}
                     </span>
                     {svc.popular && (
@@ -240,7 +251,7 @@ export default function ServicesClient() {
                         {svc.priceDisplay || `₹${svc.price}`}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-background/90 px-3 py-1 rounded-full border border-white/10">
                       <Clock className="h-3 w-3 text-bronze" />
                       <span>{svc.minutes} MIN</span>
                     </div>
@@ -270,6 +281,22 @@ export default function ServicesClient() {
                     </div>
                   )}
 
+                  {/* Pricing Tier Pills for Multi-Option Waxing Services (No duplicate cards) */}
+                  {svc.variantOptions && svc.variantOptions.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {svc.variantOptions.map(opt => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleBookService(`${svc.id}-${opt.id}`)}
+                          className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/15 border border-white/15 hover:border-bronze font-mono text-[10px] text-foreground transition-colors cursor-pointer"
+                        >
+                          {opt.label} {opt.price}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Booking Action */}
                   <div className="pt-3">
                     <button
@@ -284,6 +311,19 @@ export default function ServicesClient() {
                 </div>
               </div>
             ))}
+          </div>
+          {!showAllServices && selectedCategory === 'all' && searchQuery.trim() === '' && filteredServices.length > 12 && (
+            <div className="flex justify-center pt-4">
+              <button
+                type="button"
+                onClick={() => setShowAllServices(true)}
+                className="ios-btn-dark-pill !py-3 !px-6 text-xs font-bold hover:border-bronze"
+              >
+                <span>Show All {filteredServices.length} Services</span>
+                <ArrowRight className="h-3.5 w-3.5 text-bronze" />
+              </button>
+            </div>
+          )}
           </div>
         )}
 

@@ -61,9 +61,9 @@ const cinzel = Cinzel({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',
+  title: 'Apsara Salon Unisex & Academy | NIT 5, Faridabad (Est. 1970)',
   description:
-    'Apsara Salon Unisex & Academy at 5B/20, NIT 5, Sardar Kulbir Marg, Faridabad 121001. Established in 1970. Hair styling, colour, keratin, facials, bridal makeup & academy.',
+    'Apsara Salon Unisex & Academy at 5B/20, NIT 5, Faridabad 121001 (Est. 1970). Haircuts, colour, keratin, nanoplastia, facials, bridal makeup & academy.',
   alternates: {
     canonical: '/',
   },
@@ -133,7 +133,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
         <link rel="icon" type="image/webp" sizes="192x192" href="/images/apsara-logo-icon.webp" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="preload" as="image" href="/videos/frames/frame_0001.webp" fetchPriority="high" />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-background">
         {children}

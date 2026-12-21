@@ -1,45 +1,16 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { X, Star, CheckCircle, ExternalLink, Calendar, MessageSquare } from 'lucide-react';
+import { X, CheckCircle, ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { GoogleLogoIcon } from './GoogleReviewButton';
 import { BRAND_CONFIG } from '@/lib/data';
+import { trackEvent } from '@/lib/analytics';
 
 interface GoogleReviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenBooking?: () => void;
 }
-
-const REVIEWS = [
-  {
-    id: 1,
-    name: 'Verified Customer',
-    badge: 'Google Reviewer • 5.0 Rating',
-    stars: 5,
-    date: 'Recent',
-    avatar: 'A',
-    text: 'Clean environment, experienced staff, and excellent customer service.',
-  },
-  {
-    id: 2,
-    name: 'Hair Styling Client',
-    badge: 'Local Guide • Faridabad',
-    stars: 5,
-    date: 'Recent',
-    avatar: 'K',
-    text: 'Nice work good service. Skilled hair styling, keratin, smoothening, and precision beard grooming.',
-  },
-  {
-    id: 3,
-    name: 'NIT 5 Resident',
-    badge: 'Verified Client • Since 1970',
-    stars: 5,
-    date: 'Recent',
-    avatar: 'F',
-    text: 'Apsara Salon (Unisex) has been serving Faridabad since 1970. Beautiful hair colour, care, and confidence at honest prices.',
-  },
-];
 
 export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
   isOpen,
@@ -70,7 +41,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Google Reviews"
+      aria-label="Google Business Profile Reviews"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
@@ -105,79 +76,35 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
           </button>
         </div>
 
-        {/* Rating Score Card */}
-        <div className="rounded-2xl border border-white/10 bg-[#18181d] p-4 sm:p-5 flex items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="font-doto text-4xl sm:text-5xl font-black text-white">4.6</span>
-              <div className="space-y-0.5">
-                <div className="flex items-center text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className={`h-4 w-4 ${i < 4 ? 'fill-amber-400 text-amber-400' : 'fill-amber-400/60 text-amber-400'}`} />
-                  ))}
-                </div>
-                <div className="text-[11px] font-mono text-muted-foreground">
-                  {BRAND_CONFIG.googleReviewCount} reviews on Google
-                </div>
-              </div>
+        {/* Official Google Listing Summary */}
+        <div className="rounded-2xl border border-white/10 bg-[#18181d] p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="space-y-1">
+              <span className="eyebrow text-[10px] text-bronze block">OFFICIAL GOOGLE PLACE</span>
+              <p className="font-sans text-sm font-semibold text-white">
+                {BRAND_CONFIG.fullName}
+              </p>
+              <p className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-bronze shrink-0" />
+                <span>5B/20, NIT 5, Sardar Kulbir Marg, Faridabad</span>
+              </p>
             </div>
           </div>
 
+          <p className="font-sans text-xs text-foreground/80 leading-relaxed pt-1 border-t border-white/10">
+            Read authentic client feedback and verified ratings directly on Google Maps, or share your experience with Apsara Salon Unisex &amp; Academy.
+          </p>
+
           <a
-            href={BRAND_CONFIG.reviewUrl}
+            href={BRAND_CONFIG.mapsUrl}
             target="_blank"
-            rel="noreferrer"
-            className="ios-btn-dark-pill !py-1.5 !px-3.5 text-xs font-semibold hover:border-bronze flex items-center gap-1.5 shrink-0 shadow-md"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('google_review_click', { source: 'review_modal_read' })}
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-bronze hover:underline pt-1"
           >
-            <span>Rate Us</span>
-            <ExternalLink className="h-3 w-3 text-bronze" />
+            <span>Open Live Google Maps Reviews</span>
+            <ExternalLink className="h-3.5 w-3.5" />
           </a>
-        </div>
-
-        {/* Recent Client Reviews List */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
-            <span className="uppercase tracking-wider text-[10px] text-bronze">
-              VERIFIED CLIENT EXPERIENCES
-            </span>
-            <span>Sorted by Most Relevant</span>
-          </div>
-
-          <div className="space-y-3">
-            {REVIEWS.map((rev) => (
-              <div
-                key={rev.id}
-                className="p-4 rounded-xl border border-white/5 bg-white/[0.03] space-y-2 text-xs"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-7 w-7 rounded-full bg-bronze/20 border border-bronze/40 flex items-center justify-center font-bold text-bronze text-xs">
-                      {rev.avatar}
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">{rev.name}</div>
-                      <div className="text-[10px] text-muted-foreground">{rev.badge}</div>
-                    </div>
-                  </div>
-
-                  <div className="text-right">
-                    <div className="flex items-center text-amber-400">
-                      {[...Array(rev.stars)].map((_, i) => (
-                        <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-[10px] font-mono text-muted-foreground">
-                      {rev.date}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="font-sans text-xs text-foreground/80 leading-relaxed pt-1">
-                  &ldquo;{rev.text}&rdquo;
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Action Buttons Footer */}
@@ -185,7 +112,8 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
           <a
             href={BRAND_CONFIG.reviewUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('google_review_click', { source: 'review_modal_write' })}
             className="ios-btn-dark-pill flex-1 !py-3 !px-4 text-xs font-semibold justify-center hover:border-bronze flex items-center gap-2 shadow-lg"
           >
             <GoogleLogoIcon className="h-4 w-4" />
@@ -200,7 +128,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
                 onClose();
                 onOpenBooking();
               }}
-              className="ios-btn-dark-pill !py-3 !px-5 text-xs font-semibold justify-center hover:border-bronze flex items-center gap-2 shadow-md shrink-0"
+              className="flex-1 py-3 px-4 rounded-full border border-white/15 bg-white/[0.04] hover:border-bronze text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Calendar className="h-3.5 w-3.5 text-bronze" />
               <span>Book Appointment</span>

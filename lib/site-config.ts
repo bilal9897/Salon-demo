@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 
-const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://apsarasalon.com').trim();
+const DEFAULT_PRODUCTION_DOMAIN = 'https://apsarasalon.com';
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_PRODUCTION_DOMAIN).trim();
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
+export const SITE_ENV = (process.env.NEXT_PUBLIC_SITE_ENV || 'demo').trim();
+export const IS_PRODUCTION_URL = /^https?:\/\/(www\.)?apsarasalon\.com$/i.test(SITE_URL);
 
 export const SITE_LOCALE = 'en_IN';
 

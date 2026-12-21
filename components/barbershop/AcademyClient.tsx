@@ -63,7 +63,7 @@ export default function AcademyClient() {
         <section className="space-y-5 max-w-4xl">
           <span className="eyebrow text-bronze block">TECHNICAL HAIR &amp; BEAUTY EDUCATION</span>
           <h1 className="display text-4xl sm:text-6xl md:text-7xl text-foreground leading-[0.92]">
-            Apsara Salon Unisex &amp; Academy.
+            Hair &amp; Beauty Academy in Faridabad.
           </h1>
           <p className="font-sans text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
             Built on a five-decade family salon foundation since 1970 in NIT 5, Faridabad and led by a Professional Hair Artist &amp; Technical Trainer with industry education experience since 2013 across Looks Academy, L’Oréal Academy, Lisap and Wella Professionals.
@@ -145,7 +145,7 @@ export default function AcademyClient() {
               <a
                 href={enquiryUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => trackEvent('academy_enquiry_click', { source: 'academy_card_whatsapp' })}
                 className="ios-btn-dark-pill w-full justify-center !py-2.5 text-xs font-bold hover:border-bronze"
               >
@@ -158,6 +158,12 @@ export default function AcademyClient() {
               >
                 Read Trainer Journey ({ARTIST_PROFILE.careerSpan})
               </Link>
+              <p className="text-[11px] font-sans text-muted-foreground text-center pt-1">
+                Enquiries open WhatsApp directly without website database storage.{' '}
+                <Link href="/privacy" className="text-bronze underline hover:text-foreground">
+                  Privacy Policy
+                </Link>
+              </p>
             </div>
           </div>
         </section>

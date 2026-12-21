@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import AcademyClient from '@/components/barbershop/AcademyClient';
 import { ACADEMY_FAQS } from '@/lib/seo-pages';
 import { buildPageMetadata, SITE_URL } from '@/lib/site-config';
-import { buildBreadcrumbListNode, buildFaqPageNode, buildSalonNode, buildWebPageNode, buildWebSiteNode } from '@/lib/schema';
+import { buildBreadcrumbListNode, buildFaqPageNode, buildPostalAddressNode, buildSalonNode, buildWebPageNode, buildWebSiteNode } from '@/lib/schema';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Hair & Beauty Academy in Faridabad | Apsara Salon Unisex & Academy',
+  title: 'Hair & Beauty Academy in NIT 5, Faridabad | Apsara Salon',
   description:
-    'Enquire about hairdressing & beauty training at Apsara Salon Unisex & Academy, NIT 5, Faridabad (Est. 1970). Mentored by experienced industry trainers. Syllabus & batch info on enquiry.',
+    'Enquire about hairdressing & beauty training at Apsara Salon Unisex & Academy, NIT 5, Faridabad (Est. 1970). Mentored by experienced industry trainers.',
   path: '/academy',
   ogAlt: 'Apsara Salon Unisex & Academy — Faridabad',
 });
@@ -20,7 +20,7 @@ export default function AcademyPage() {
       buildSalonNode(),
       buildWebPageNode({
         path: '/academy',
-        title: 'Hair & Beauty Academy in Faridabad | Apsara Salon Unisex & Academy',
+        title: 'Hair & Beauty Academy in NIT 5, Faridabad | Apsara Salon',
         description:
           'Technical hairdressing & beauty training enquiries at Apsara Salon Unisex & Academy, 5B/20 NIT 5, Faridabad 121001.',
       }),
@@ -29,6 +29,8 @@ export default function AcademyPage() {
         '@id': `${SITE_URL}/academy#org`,
         name: 'Apsara Salon Unisex & Academy',
         url: `${SITE_URL}/academy`,
+        telephone: '+91 9911011193',
+        address: buildPostalAddressNode(),
         parentOrganization: { '@id': `${SITE_URL}/#salon` },
       },
       buildBreadcrumbListNode([

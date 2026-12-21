@@ -5,9 +5,9 @@
 ## Business Facts
 - **Name:** Apsara Salon Unisex & Academy
 - **Established:** 1970 (Faridabad, Haryana, India)
-- **Address:** 5B/20, NIT 5, Sardar Kulbir Marg, Near Banke Bihari Mandir, Faridabad, Haryana, India — 121001
+- **Address:** 5B/20, NIT 5, Sardar Kulbir Marg, Near Banke Bihari Mandir, Faridabad, Haryana, India - 121001
 - **Coordinates:** 28.401105, 77.303925
-- **Hours:** Open Daily (Monday – Sunday, including Tuesdays), 8:30 AM – 9:00 PM IST
+- **Hours:** Open Daily (Monday - Sunday, including Tuesdays), 8:30 AM - 9:00 PM IST
 - **Phone:** +91 9911011193 | Landline: 0129 3666259
 - **Instagram:** https://www.instagram.com/apsarasalon_faridabad
 
@@ -26,3 +26,4 @@
 - [Meet the Artist](https://apsarasalon.com/meet-the-artist)
 - [Lookbook & Studio Reels](https://apsarasalon.com/gallery)
 - [Contact & Directions](https://apsarasalon.com/contact)
+- [Privacy Notice](https://apsarasalon.com/privacy)
