@@ -272,9 +272,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 {/* Title & Live Selected Price Display */}
                 <div className="relative z-10 flex items-end justify-between gap-3 pt-3 pb-2">
                   <div className="min-w-0">
-                    <h4 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide leading-tight">
+                    <h3 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide leading-tight">
                       {card.name}
-                    </h4>
+                    </h3>
                     <span className="text-[11px] font-mono text-muted-foreground block mt-0.5">
                       {activeItems.length} items available
                     </span>
@@ -366,7 +366,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                             handleSelectItem(card.id, item);
                           }
                         }}
-                        className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-xl transition-all cursor-pointer text-left ${
+                        className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-xl transition-all cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
                           isSelected
                             ? 'bg-white/15 border border-bronze text-foreground shadow-sm'
                             : 'hover:bg-white/5 border border-transparent text-foreground/85 hover:text-foreground'
@@ -507,9 +507,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   {/* Title & Package Price */}
                   <div className="flex items-end justify-between gap-3 pb-2.5">
                     <div className="min-w-0">
-                      <h4 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide leading-tight">
+                      <h3 className="font-archivo text-lg sm:text-xl text-foreground font-bold tracking-wide leading-tight">
                         {pkg.name}
-                      </h4>
+                      </h3>
                       <span className="text-[11px] font-mono text-muted-foreground block mt-0.5">
                         {pkg.includes.length} services included
                       </span>

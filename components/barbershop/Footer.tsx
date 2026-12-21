@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -19,6 +19,8 @@ import {
   Navigation
 } from 'lucide-react';
 import { BRAND_CONFIG, SERVICES } from '@/lib/data';
+import { BUSINESS_ENTITY, getSalonOpenStatusIST, IstOpenStatus } from '@/lib/site-config';
+import { trackEvent } from '@/lib/analytics';
 import { GoogleLogoIcon } from './GoogleReviewButton';
 
 export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
@@ -74,6 +76,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
     time: '',
     message: '',
   });
+  const [istStatus, setIstStatus] = useState<IstOpenStatus>({
+    isOpen: true,
+    label: 'Daily 8:30 AM – 9:00 PM',
+    detail: 'Daily: 8:30 AM – 9:00 PM IST',
+  });
+
+  useEffect(() => {
+    setIstStatus(getSalonOpenStatusIST());
+  }, []);
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,12 +100,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       `⏰ *Time:* ${time || 'Flexible'}`,
       message.trim() ? `💬 *Preferences / Notes:* ${message.trim()}` : null,
       '',
-      '📍 *Location:* 5B/20, NIT 5 (Near Banke Bihari Mandir), Faridabad, Haryana',
+      `📍 *Location:* ${BUSINESS_ENTITY.fullAddress} (${BUSINESS_ENTITY.landmark})`,
       '🔗 _Sent via Apsara Salon Unisex & Academy Website_',
     ].filter(Boolean);
 
+    trackEvent('whatsapp_booking_click', {
+      source: 'footer_form',
+      service: service || 'consultation',
+    });
+
     const waText = encodeURIComponent(lines.join('\n'));
-    const waUrl = `https://wa.me/919911011193?text=${waText}`;
+    const waUrl = `${BUSINESS_ENTITY.whatsappUrl}?text=${waText}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -321,17 +337,25 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <span className="eyebrow bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] text-bronze border border-white/15 rounded-full font-bold">
                   STUDIO LOCATION
                 </span>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>OPEN TODAY</span>
+                <div
+                  className={`flex items-center gap-1.5 text-xs font-mono bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 ${
+                    istStatus.isOpen ? 'text-emerald-400' : 'text-amber-300'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      istStatus.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-amber-300'
+                    }`}
+                  />
+                  <span className="uppercase">{istStatus.label}</span>
                 </div>
               </div>
 
               {/* Title & Subtitle */}
               <div className="relative z-10 pt-1 pb-1">
-                <h4 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
+                <h3 className="font-archivo text-xl sm:text-2xl text-foreground font-bold tracking-wide">
                   {BRAND_CONFIG.fullName}
-                </h4>
+                </h3>
                 <span className="text-[11px] font-mono text-muted-foreground block">
                   {BRAND_CONFIG.promise}
                 </span>
@@ -362,6 +386,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                       <span className="text-[10px] font-mono text-muted-foreground block uppercase">Mobile</span>
                       <a
                         href={BRAND_CONFIG.phoneHref}
+                        onClick={() => trackEvent('phone_call_click', { target: 'mobile', source: 'footer' })}
                         className="font-mono text-base sm:text-lg font-medium text-foreground tracking-wide hover:text-bronze transition-colors"
                       >
                         {BRAND_CONFIG.phone}
@@ -369,6 +394,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     </div>
                     <a
                       href={BRAND_CONFIG.phoneHref}
+                      onClick={() => trackEvent('phone_call_click', { target: 'mobile_btn', source: 'footer' })}
                       className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                     >
                       <Phone className="h-3 w-3 text-bronze" />
@@ -382,6 +408,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                       <span className="text-[10px] font-mono text-muted-foreground block uppercase">Landline</span>
                       <a
                         href={BRAND_CONFIG.landlineHref}
+                        onClick={() => trackEvent('phone_call_click', { target: 'landline', source: 'footer' })}
                         className="font-mono text-sm sm:text-base font-medium text-foreground/90 tracking-wide hover:text-bronze transition-colors"
                       >
                         {BRAND_CONFIG.landline}
@@ -389,6 +416,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     </div>
                     <a
                       href={BRAND_CONFIG.landlineHref}
+                      onClick={() => trackEvent('phone_call_click', { target: 'landline_btn', source: 'footer' })}
                       className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-foreground/90 hover:border-bronze transition-all flex items-center gap-1.5"
                     >
                       <Phone className="h-3 w-3 text-bronze" />
@@ -403,7 +431,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     HOURS OF OPERATION
                   </span>
                   <p className="font-serif text-sm sm:text-base font-medium text-foreground">
-                    Daily: 8:30 AM – 9:00 PM <span className="text-xs font-mono text-bronze ml-2">(Walk-ins Welcome)</span>
+                    Open Daily (Mon – Sun): 8:30 AM – 9:00 PM <span className="text-xs font-mono text-bronze ml-1">· Walk-ins Welcome</span>
                   </p>
                 </div>
               </div>
@@ -411,9 +439,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               {/* DUAL PILL BUTTONS: WhatsApp & Instagram */}
               <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
                 <a
-                  href="https://wa.me/919911011193"
+                  href={BUSINESS_ENTITY.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('whatsapp_booking_click', { source: 'footer_pill' })}
                   className="ios-btn-dark-pill !py-2.5 !px-3 text-xs font-semibold justify-center hover:border-bronze group flex items-center gap-1.5 shadow-md active:scale-95"
                 >
                   <GreenWhatsAppIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
@@ -438,8 +467,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#131316] shadow-2xl transition-all duration-500 hover:border-bronze h-[260px] sm:h-[290px] lg:h-full min-h-[260px] flex flex-col justify-between group p-3.5 sm:p-5">
               {/* Interactive Google Map Iframe with Luxury Dark Filter (Full-fit Edge to Edge) */}
               <iframe
-                title="Apsara Salon Unisex Faridabad Location Map"
-                src="https://maps.google.com/maps?q=Apsara+Salon+(Unisex)+Shop+No-5B+Singh+Marg+20+Sardar+Kulbir+Marg+near+lenskart+New+Industrial+Twp+5+Faridabad+Haryana+121001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                title="Apsara Salon Unisex & Academy, NIT 5 Faridabad Location Map"
+                src={BRAND_CONFIG.mapsEmbedUrl}
                 style={{
                   position: 'absolute',
                   top: 0,
@@ -462,10 +491,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('directions_click', { source: 'map_pin' })}
                   className="ios-btn-dark-pill !py-1.5 !px-3 text-[11px] font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-xl backdrop-blur-md"
                 >
                   <MapPin className="h-3 w-3 text-bronze" />
-                  <span>Shop 5B/20, NIT 5, Faridabad</span>
+                  <span>5B/20, NIT 5, Sardar Kulbir Marg</span>
                   <ArrowUpRight className="h-3 w-3 text-bronze" />
                 </a>
               </div>
@@ -476,6 +506,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={BRAND_CONFIG.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('directions_click', { source: 'get_directions' })}
                   className="ios-btn-dark-pill !py-2 !px-4 text-xs font-semibold hover:border-bronze group flex items-center gap-1.5 shadow-2xl backdrop-blur-md"
                 >
                   <Navigation className="h-3.5 w-3.5 text-bronze" />
@@ -495,6 +526,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <img
                 src="/images/apsara-logo-full.webp"
                 alt="Apsara Salon Emblem"
+                width={48}
+                height={48}
                 className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] shrink-0"
               />
               <div className="space-y-0.5">
@@ -513,13 +546,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-neutral-300 shadow-sm backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 animate-pulse" />
-                <span className="tracking-wide uppercase">{BRAND_CONFIG.hoursStatus || 'OPEN TODAY • CLOSES 9:00 PM'}</span>
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    istStatus.isOpen ? 'bg-emerald-400/80' : 'bg-amber-300/80'
+                  }`}
+                />
+                <span className="tracking-wide uppercase">{istStatus.detail}</span>
               </div>
               <a
                 href={BRAND_CONFIG.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('google_review_click', { source: 'footer_badge' })}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-bronze/40 text-[11px] font-mono text-neutral-300 transition-all shadow-sm backdrop-blur-sm group"
               >
                 <Star className="h-3 w-3 text-bronze group-hover:scale-110 transition-transform" />
@@ -545,8 +583,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#why-choose-us" className="hover:text-foreground transition-colors">
-                    Why Choose Us
+                  <Link href="/academy" className="hover:text-foreground transition-colors">
+                    Salon Academy
                   </Link>
                 </li>
                 <li>
@@ -555,15 +593,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href={BRAND_CONFIG.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-foreground transition-colors flex items-center gap-1"
-                  >
-                    <span>Google Reviews (4.6★)</span>
-                    <ArrowUpRight className="h-3 w-3 text-bronze shrink-0" />
-                  </a>
+                  <Link href="/contact" className="hover:text-foreground transition-colors">
+                    Contact &amp; Directions
+                  </Link>
                 </li>
                 {onOpenBooking && (
                   <li className="pt-1">
@@ -585,38 +617,38 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               <span className="eyebrow text-bronze block text-[11px]">SERVICES</span>
               <ul className="space-y-2 text-xs font-sans text-muted-foreground">
                 <li>
-                  <Link href="/services#hair-services" className="hover:text-foreground transition-colors">
-                    Hair Services &amp; Coloring
+                  <Link href="/services/haircut-and-styling" className="hover:text-foreground transition-colors">
+                    Haircut &amp; Styling
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#hair-protein" className="hover:text-foreground transition-colors">
-                    Hair Protein &amp; Texture
+                  <Link href="/services/hair-colour" className="hover:text-foreground transition-colors">
+                    Hair Colour &amp; Balayage
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#facial-menu" className="hover:text-foreground transition-colors">
-                    Facial &amp; Advanced Facials
+                  <Link href="/services/keratin" className="hover:text-foreground transition-colors">
+                    Keratin &amp; Nanoplastia
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#detan-bleach" className="hover:text-foreground transition-colors">
-                    De-Tan / Bleach &amp; Waxing
+                  <Link href="/services/skin-care" className="hover:text-foreground transition-colors">
+                    Facials, De-Tan &amp; Waxing
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#makeup" className="hover:text-foreground transition-colors">
+                  <Link href="/services/bridal-makeup" className="hover:text-foreground transition-colors">
                     Bridal &amp; Party Makeup
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#packages" className="hover:text-foreground transition-colors">
+                  <Link href="/services/pre-bridal-packages" className="hover:text-foreground transition-colors">
                     Pre-Bridal Packages
                   </Link>
                 </li>
                 <li className="pt-1">
                   <Link href="/services" className="text-bronze font-semibold flex items-center gap-1 hover:underline">
-                    <span>Services &amp; Pricing</span>
+                    <span>Full Rate Card</span>
                     <ArrowUpRight className="h-3 w-3 shrink-0" />
                   </Link>
                 </li>
@@ -630,7 +662,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>© {new Date().getFullYear()} APSARA SALON UNISEX &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
             <span className="hidden sm:inline opacity-30">•</span>
-            <span>5B/20, NIT 5, FARIDABAD, HARYANA</span>
+            <span>5B/20, NIT 5, SARDAR KULBIR MARG, FARIDABAD 121001</span>
           </div>
 
           <div className="flex items-center gap-6">

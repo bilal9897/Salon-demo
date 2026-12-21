@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apsarasalon.in/sitemap.xml
+Sitemap: https://apsarasalon.com/sitemap.xml

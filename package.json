@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && node build_dist.mjs",
     "build:dist": "next build && node build_dist.mjs",
-    "deploy": "wrangler pages deploy dist",
+    "deploy": "wrangler deploy",
     "start": "next start",
     "lint": "next lint"
   },

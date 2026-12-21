@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { X, Check, Calendar as CalendarIcon, Clock, Scissors, User, Phone, Mail, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 import { SERVICES, STUDIO_PREFERENCES, BRAND_CONFIG } from '@/lib/data';
 import { BookingState } from '@/lib/types';
+import { trackEvent } from '@/lib/analytics';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -113,6 +114,11 @@ Please confirm my appointment slot. Thank you!`;
     e.preventDefault();
     const cleanPhone = '919911011193';
     const message = encodeURIComponent(getWhatsAppMessage());
+    trackEvent('whatsapp_booking_click', {
+      source: 'booking_modal',
+      service: selectedService.name,
+      price: selectedService.price,
+    });
     window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
     setIsConfirmed(true);
   };
@@ -120,6 +126,10 @@ Please confirm my appointment slot. Thank you!`;
   const handleDirectConfirm = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    trackEvent('booking_modal_submit', {
+      service: selectedService.name,
+      price: selectedService.price,
+    });
     setTimeout(() => {
       setIsSubmitting(false);
       setIsConfirmed(true);

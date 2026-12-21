@@ -259,11 +259,18 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
         <div className="absolute inset-x-0 top-0 h-40 scrim-top z-10 pointer-events-none" />
         <div className="absolute inset-0 scrim-bottom opacity-75 z-10 pointer-events-none" />
 
-        {/* Fallback poster background while canvas initializes */}
-        <div
-          className="absolute inset-0 h-full w-full bg-cover bg-center filter brightness-[0.76] contrast-[1.08]"
-          style={{ backgroundImage: `url(${getFramePath(1)})` }}
-        />
+        {/* Fallback poster image (discoverable in initial HTML for fast LCP) */}
+        <div className="absolute inset-0 h-full w-full overflow-hidden">
+          <NextImage
+            src={getFramePath(1)}
+            alt="Apsara Salon Unisex & Academy studio ambiance in NIT 5, Faridabad"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center filter brightness-[0.76] contrast-[1.08]"
+          />
+        </div>
 
         {/* Interactive WebP Frame Canvas Scrubber */}
         <canvas
@@ -286,6 +293,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 1: WELCOME. */}
         <div
+          aria-hidden={!beat1Active}
           className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 pointer-events-none ${beat1Active ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
             }`}
         >
@@ -303,12 +311,12 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
           <span className="eyebrow mb-3 sm:mb-4 text-bronze tracking-[0.25em]">
             {VIDEO_CONFIG.beats.entrance.label}
           </span>
-          <h1 className="display text-6xl sm:text-8xl md:text-9xl tracking-tight text-foreground">
+          <span className="display text-6xl sm:text-8xl md:text-9xl tracking-tight text-foreground block">
             {VIDEO_CONFIG.beats.entrance.title}
+          </span>
+          <h1 className="mt-4 max-w-lg font-sans text-sm sm:text-base text-muted-foreground font-medium">
+            Apsara Salon Unisex &amp; Academy in NIT 5, Faridabad — {BRAND_CONFIG.headline} Professional hair, skin, grooming and beauty care since 1970.
           </h1>
-          <p className="mt-4 max-w-md font-sans text-sm sm:text-base text-muted-foreground">
-            {BRAND_CONFIG.headline} Professional hair, skin, grooming and beauty care in {BRAND_CONFIG.location}.
-          </p>
         </div>
 
         {/* Centered Scroll Down Cue */}
@@ -325,6 +333,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 2: Step inside */}
         <div
+          aria-hidden={!beat2Active}
           className={`absolute bottom-[18vh] left-6 sm:left-12 md:left-20 z-20 transition-all duration-700 pointer-events-none ${beat2Active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
             }`}
         >
@@ -339,6 +348,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 3: THE CRAFT */}
         <div
+          aria-hidden={!beat3Active}
           className={`absolute right-6 sm:right-12 md:right-20 top-1/2 -translate-y-1/2 text-right z-20 transition-all duration-700 pointer-events-none ${beat3Active ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'
             }`}
         >
@@ -355,6 +365,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
 
         {/* Kinetic Beat 4: ELEVATE YOUR STYLE. */}
         <div
+          aria-hidden={!beat4Active}
           className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 transition-all duration-700 ${beat4Active ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'
             }`}
         >

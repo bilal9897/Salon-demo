@@ -55,32 +55,47 @@ if (fs.existsSync('public/sitemap.xml')) {
   fs.copyFileSync('public/sitemap.xml', path.join(distDir, 'sitemap.xml'));
   console.log('✓ Copied public/sitemap.xml -> dist/sitemap.xml');
 }
+if (fs.existsSync('public/llms.txt')) {
+  fs.copyFileSync('public/llms.txt', path.join(distDir, 'llms.txt'));
+  console.log('✓ Copied public/llms.txt -> dist/llms.txt');
+}
 
-// 3. Copy Next.js prerendered production output
+// 3. Copy Next.js prerendered production output recursively
 console.log('3. Copying Next.js prerendered output...');
 const sourceDir = fs.existsSync('out') ? 'out' : '.next/server/app';
 
-if (fs.existsSync(path.join(sourceDir, 'index.html'))) {
-  fs.copyFileSync(path.join(sourceDir, 'index.html'), path.join(distDir, 'index.html'));
-  console.log(`✓ Copied ${sourceDir}/index.html -> dist/index.html`);
-}
+const copyHtmlOutputs = (dir, rel = '') => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const absPath = path.join(dir, entry.name);
+    const relPath = rel ? path.join(rel, entry.name) : entry.name;
+    if (entry.isDirectory()) {
+      if (entry.name === '_next' || entry.name === 'images' || entry.name === 'videos') continue;
+      copyHtmlOutputs(absPath, relPath);
+    } else if (entry.name.endsWith('.html')) {
+      const destFile = path.join(distDir, relPath);
+      fs.mkdirSync(path.dirname(destFile), { recursive: true });
+      fs.copyFileSync(absPath, destFile);
+      console.log(`✓ Copied ${sourceDir}/${relPath} -> dist/${relPath}`);
 
-if (fs.existsSync(path.join(sourceDir, 'gallery.html'))) {
-  fs.copyFileSync(path.join(sourceDir, 'gallery.html'), path.join(distDir, 'gallery.html'));
-  fs.copyFileSync(path.join(sourceDir, 'gallery.html'), path.join(distDir, 'gallery', 'index.html'));
-  console.log(`✓ Copied ${sourceDir}/gallery.html -> dist/gallery/index.html`);
-}
+      if (entry.name !== 'index.html' && entry.name !== '404.html' && entry.name !== '_not-found.html') {
+        const slugDir = path.join(distDir, relPath.replace(/\.html$/, ''));
+        fs.mkdirSync(slugDir, { recursive: true });
+        fs.copyFileSync(absPath, path.join(slugDir, 'index.html'));
+      }
+    } else if (entry.name.endsWith('.txt')) {
+      const destTxt = path.join(distDir, relPath);
+      fs.mkdirSync(path.dirname(destTxt), { recursive: true });
+      fs.copyFileSync(absPath, destTxt);
+    }
+  }
+};
 
-if (fs.existsSync(path.join(sourceDir, 'services.html'))) {
-  fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services.html'));
-  fs.copyFileSync(path.join(sourceDir, 'services.html'), path.join(distDir, 'services', 'index.html'));
-  console.log(`✓ Copied ${sourceDir}/services.html -> dist/services/index.html`);
-}
+copyHtmlOutputs(sourceDir);
 
-if (fs.existsSync(path.join(sourceDir, 'meet-the-artist.html'))) {
-  fs.copyFileSync(path.join(sourceDir, 'meet-the-artist.html'), path.join(distDir, 'meet-the-artist.html'));
-  fs.copyFileSync(path.join(sourceDir, 'meet-the-artist.html'), path.join(distDir, 'meet-the-artist', 'index.html'));
-  console.log(`✓ Copied ${sourceDir}/meet-the-artist.html -> dist/meet-the-artist/index.html`);
+if (fs.existsSync(path.join(sourceDir, '404.html'))) {
+  fs.copyFileSync(path.join(sourceDir, '404.html'), path.join(distDir, '404.html'));
+} else if (fs.existsSync(path.join(sourceDir, '_not-found.html'))) {
+  fs.copyFileSync(path.join(sourceDir, '_not-found.html'), path.join(distDir, '404.html'));
 }
 
 if (fs.existsSync(path.join(sourceDir, '_next'))) {

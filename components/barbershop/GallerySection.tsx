@@ -47,6 +47,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 
   // Showcase a premier mix of real salon reels and signature transformations
   const previewItems: GalleryItem[] = [
+    GALLERY_ITEMS.find(i => i.id === '21'), // Studio Reveal: Dimensional Color & Styled Waves
+    GALLERY_ITEMS.find(i => i.id === '22'), // Studio Reveal: Silky Straight & Protein Finish
+    GALLERY_ITEMS.find(i => i.id === '23'), // Studio Reveal: Balayage & Blowout Curls
+    GALLERY_ITEMS.find(i => i.id === '11'), // Studio Photo: Soft Glam Makeup & Wavy Blowout
+    GALLERY_ITEMS.find(i => i.id === '24'), // Studio Reveal: Smooth Blowout & Texture Refresh
+    GALLERY_ITEMS.find(i => i.id === '25'), // Studio Reveal: Mirror-Shine Keratin & Repair
     GALLERY_ITEMS.find(i => i.id === '12'), // Reel 1: Artisan Scissor & Crop Styling
     GALLERY_ITEMS.find(i => i.id === '13'), // Reel 2: Precision Fade & Crisp Edge
     GALLERY_ITEMS.find(i => i.id === '14'), // Reel 3: Bespoke Hair Transformation
@@ -164,7 +170,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/15 text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.14em] text-bronze whitespace-nowrap shrink-0 uppercase">
                 <Film className="h-2.5 w-2.5 text-bronze shrink-0" />
-                <span>9 Reels</span>
+                <span>{GALLERY_ITEMS.filter(i => i.isVideo).length} Reels</span>
               </span>
             </div>
             <h2 className="display text-5xl sm:text-7xl md:text-8xl text-foreground">
@@ -216,10 +222,19 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
           {previewItems.map((item, index) => (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${item.title}${item.isVideo ? ' video reel' : ' photo'}`}
               onClick={() => {
                 setSelectedVideo(item);
               }}
-              className="relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] min-h-[440px] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze cursor-pointer"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedVideo(item);
+                }
+              }}
+              className="relative shrink-0 w-[76vw] sm:w-[380px] md:w-[420px] aspect-[3/4] min-h-[440px] rounded-2xl sm:rounded-3xl snap-center group overflow-hidden border border-white/10 bg-[#141417] ios-hardware-card shadow-2xl transition-all duration-500 hover:border-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze cursor-pointer"
             >
               <Image
                 src={item.image}

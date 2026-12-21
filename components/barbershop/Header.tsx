@@ -64,6 +64,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               <img
                 src="/images/apsara-logo-icon.webp"
                 alt="Apsara Salon Emblem"
+                width={36}
+                height={36}
                 className="h-full w-full object-contain filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.15)]"
               />
             </div>
@@ -78,13 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
           </Link>
 
           {/* Center Navigation Links (Hidden on small screens) */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-[11px]">
-            <Link
-              href="/#about"
-              className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
-            >
-              ABOUT
-            </Link>
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-4 lg:gap-6 font-mono text-[11px]">
             <Link
               href="/services"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
@@ -92,10 +88,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               SERVICES
             </Link>
             <Link
+              href="/academy"
+              className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
+            >
+              ACADEMY
+            </Link>
+            <Link
               href="/meet-the-artist"
               className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
             >
-              MEET THE ARTIST
+              ARTIST
             </Link>
             <Link
               href="/gallery"
@@ -103,19 +105,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
             >
               LOOKBOOK
             </Link>
+            <Link
+              href="/contact"
+              className="text-foreground/75 hover:text-foreground link-underline transition-colors tracking-wider"
+            >
+              CONTACT
+            </Link>
           </nav>
 
           {/* Right Side: Saloon Action Buttons */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* 1. Saloon Location Pin */}
-            <a
-              href="/#contact"
+            <Link
+              href="/contact"
               className="ios-glass-btn-circle hidden sm:flex"
-              title="Saloon Location & Studio"
-              aria-label="Location"
+              title="Saloon Location & Contact"
+              aria-label="Contact & Location"
             >
               <MapPin className="h-3.5 w-3.5 text-white/90" />
-            </a>
+            </Link>
 
             {/* 2. Saloon Instagram / Lookbook */}
             <a
@@ -154,6 +162,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               <img
                 src="/images/apsara-logo-icon.webp"
                 alt="Apsara Salon Logo"
+                width={24}
+                height={24}
                 className="h-6 w-6 object-contain"
               />
               <span className="eyebrow text-bronze text-[10px]">APSARA SALON MENU</span>
@@ -194,11 +204,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
-              href="/#why-choose-us"
+              href="/academy"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >
-              <span>WHY CHOOSE US</span>
+              <span>APSARA ACADEMY</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
@@ -207,6 +217,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, isHidden = false 
               className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
             >
               <span>HAIR &amp; BEAUTY LOOKBOOK</span>
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2.5 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between"
+            >
+              <span>CONTACT &amp; DIRECTIONS</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
           </div>

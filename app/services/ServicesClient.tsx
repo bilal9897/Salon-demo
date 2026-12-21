@@ -4,6 +4,8 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SERVICES, BRAND_CONFIG, RECEIPT_LINES } from '@/lib/data';
+import { SERVICES_DIRECTORY_FAQS } from '@/lib/seo-pages';
+import { trackEvent } from '@/lib/analytics';
 import { ServiceItem } from '@/lib/types';
 import { Header } from '@/components/barbershop/Header';
 import { AuraBackground } from '@/components/barbershop/AuraBackground';
@@ -22,6 +24,18 @@ import {
   Receipt,
   Scissors
 } from 'lucide-react';
+
+const SERVICE_GUIDE_LINKS = [
+  { href: '/services/haircut-and-styling', label: 'Haircut & Styling' },
+  { href: '/services/hair-colour', label: 'Hair Colour' },
+  { href: '/services/keratin', label: 'Keratin & Smoothing' },
+  { href: '/services/nanoplastia', label: 'Nanoplastia' },
+  { href: '/services/hair-spa', label: 'Hair Spa' },
+  { href: '/services/skin-care', label: 'Skin, Facials & Waxing' },
+  { href: '/services/bridal-makeup', label: 'Bridal Makeup' },
+  { href: '/services/pre-bridal-packages', label: 'Pre-Bridal Packages' },
+  { href: '/academy', label: 'Academy' },
+];
 
 export default function ServicesClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -47,15 +61,20 @@ export default function ServicesClient() {
     { id: 'packages', label: 'Pre-Bridal Packages' },
   ];
 
-  // Auto-select category if URL contains a category hash (e.g. /services#hair-cut)
+  // Sync URL category hash on initial mount and on hash navigation
   React.useEffect(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
+    trackEvent('service_page_engagement', { page: '/services' });
+    const applyHash = () => {
+      if (typeof window === 'undefined' || !window.location.hash) return;
       const hash = window.location.hash.replace('#', '');
       const valid = categories.find(c => c.id === hash);
       if (valid) {
         setSelectedCategory(valid.id);
       }
-    }
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
   }, []);
 
   const filteredServices = useMemo(() => {
@@ -77,24 +96,7 @@ export default function ServicesClient() {
     setIsBookingOpen(true);
   };
 
-  const faqs = [
-    {
-      q: 'Do you accept walk-in appointments?',
-      a: 'Yes, walk-ins are warmly welcomed subject to daily chair availability. However, we strongly recommend reserving your appointment online to eliminate wait time.',
-    },
-    {
-      q: 'How long does a Brazilian Keratin smoothing treatment last?',
-      a: 'Our formaldehyde-free keratin treatment delivers smooth, frizz-resistant glassy hair for 3 to 4 months with appropriate sulfate-free aftercare.',
-    },
-    {
-      q: 'What color brands and formulations do you use?',
-      a: 'We use premium ammonia-free Italian and Japanese pigment systems infused with organic argan oils and bond builders to preserve hair fiber integrity.',
-    },
-    {
-      q: 'Are taxes and hot towel finishes included in the listed price?',
-      a: 'Yes, all listed prices are completely transparent. Every haircut and beard sculpting session includes complimentary consultation, hot botanical towel, and artisan styling finish.',
-    },
-  ];
+  const faqs = SERVICES_DIRECTORY_FAQS;
 
   return (
     <main className="min-h-screen bg-background text-foreground relative selection:bg-accent selection:text-background">
@@ -122,8 +124,21 @@ export default function ServicesClient() {
             <span className="text-muted-foreground">Every cut, color &amp; treatment.</span>
           </h1>
           <p className="font-sans text-base sm:text-lg text-muted-foreground leading-relaxed pt-2">
-            Explore our complete service menu across 12 studio categories and Pre-Bridal Packages — hair, colouring, spa, protein, texture, makeup, bleach, facials, waxing, and body care.
+            Explore our complete service menu across 12 studio categories and Pre-Bridal Packages in NIT 5, Faridabad — open daily 8:30 AM – 9:00 PM.
           </p>
+
+          {/* Dedicated Service Landing Pages Internal Navigation */}
+          <div className="pt-2 flex flex-wrap gap-2">
+            {SERVICE_GUIDE_LINKS.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-bronze font-mono text-[10px] uppercase tracking-wider text-foreground/85 transition-colors"
+              >
+                {guide.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Search & Horizontally Scrollable Category Filter Controls */}
@@ -357,9 +372,9 @@ export default function ServicesClient() {
               >
                 <div className="flex items-start gap-2.5">
                   <HelpCircle className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
-                  <h4 className="font-archivo text-sm sm:text-base font-semibold text-foreground">
+                  <h3 className="font-archivo text-sm sm:text-base font-semibold text-foreground">
                     {faq.q}
-                  </h4>
+                  </h3>
                 </div>
                 <p className="font-sans text-xs text-muted-foreground pl-6 leading-relaxed">
                   {faq.a}

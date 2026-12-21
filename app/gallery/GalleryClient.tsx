@@ -129,7 +129,14 @@ export default function GalleryClient() {
       </header>
 
       <div className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
-        {/* Category Pills Filter: [All (14)]  [🖼 Photos (12)]  [🎞 Reels (2)] */}
+        <div className="space-y-1">
+          <span className="eyebrow text-bronze text-[10px]">APSARA STUDIO PORTFOLIO</span>
+          <h1 className="display text-3xl sm:text-5xl text-foreground">
+            Lookbook &amp; Studio Reels.
+          </h1>
+        </div>
+
+        {/* Category Pills Filter: [All]  [Photos]  [Reels] */}
         <div className="flex items-center gap-2 overflow-x-hidden pt-1 pb-1">
           {tabs.map(tab => {
             const isActive = selectedTab === tab.id;
@@ -158,8 +165,17 @@ export default function GalleryClient() {
           {filteredItems.map((item, index) => (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`View ${item.title}${item.isVideo ? ' video reel' : ' photo'}`}
               onClick={() => setActiveLightboxIndex(index)}
-              className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#18181b] border border-white/10 shadow-xl cursor-pointer group transition-all duration-300 hover:border-bronze select-none"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveLightboxIndex(index);
+                }
+              }}
+              className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#18181b] border border-white/10 shadow-xl cursor-pointer group transition-all duration-300 hover:border-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze select-none"
             >
               {/* Background Cover Photo */}
               <Image
@@ -286,6 +302,8 @@ export default function GalleryClient() {
               {currentLightboxItem.isVideo && currentLightboxItem.videoUrl ? (
                 <video
                   src={currentLightboxItem.videoUrl}
+                  poster={currentLightboxItem.image}
+                  preload="metadata"
                   controls
                   autoPlay
                   playsInline

@@ -152,12 +152,22 @@ export const PriceMenuCard: React.FC<PriceMenuCardProps> = ({
             return (
               <div
                 key={item.serviceId + '-' + index}
+                role="button"
+                tabIndex={0}
                 onClick={() => {
                   setSelectedServiceId(resolvedServiceId);
                   setSelectedLabel(item.name);
                   if (onSelectService) onSelectService(resolvedServiceId);
                 }}
-                className={`py-[10px] px-2 flex items-center justify-between cursor-pointer transition-colors group rounded-xl ${
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedServiceId(resolvedServiceId);
+                    setSelectedLabel(item.name);
+                    if (onSelectService) onSelectService(resolvedServiceId);
+                  }
+                }}
+                className={`py-[10px] px-2 flex items-center justify-between cursor-pointer transition-colors group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
                   isSelected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.02]'
                 }`}
               >
