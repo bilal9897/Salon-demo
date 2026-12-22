@@ -77,18 +77,18 @@ export default function NotFound() {
               <span>{BUSINESS_ENTITY.phone}</span>
             </a>
           </div>
-          <p className="text-[11px] font-mono text-neutral-400">
-            Designed &amp; Developed by{' '}
+          <p className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-neutral-400">
+            <span>Designed &amp; Developed by</span>
             <a
               href="https://bilalsalmani.in"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="text-bronze hover:text-white underline decoration-bronze/30 hover:decoration-white underline-offset-4 transition-colors duration-200 inline-flex items-center gap-0.5 group"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-wide text-bronze hover:border-bronze/60 hover:bg-white/[0.09] hover:text-white transition-all duration-200 group"
             >
               <span>Bilal Salmani</span>
               <span
                 aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="inline-block text-[10px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               >
                 ↗
               </span>
