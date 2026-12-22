@@ -281,8 +281,14 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
         <div className="absolute inset-x-0 top-0 h-40 scrim-top z-10 pointer-events-none" />
         <div className="absolute inset-0 scrim-bottom opacity-75 z-10 pointer-events-none" />
 
-        {/* Fallback poster image (discoverable in initial HTML for fast LCP) */}
-        <div className="absolute inset-0 h-full w-full overflow-hidden">
+        {/* Shared alignment container so both poster & canvas align the door seam cleanly with the centered hero logo */}
+        <div
+          className="absolute inset-0 h-full w-full overflow-hidden origin-center"
+          style={{
+            transform: 'translateX(calc(0.0293 * max(100vw, 56.25dvh))) scale(1.09)',
+          }}
+        >
+          {/* Fallback poster image (discoverable in initial HTML for fast LCP) */}
           <NextImage
             src={getFramePath(1)}
             alt="Apsara Salon Unisex & Academy studio ambiance in NIT 5, Faridabad"
@@ -292,16 +298,16 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
             sizes="100vw"
             className="object-cover object-center opacity-85"
           />
-        </div>
 
-        {/* Interactive WebP Frame Canvas Scrubber */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
-            isReady ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+          {/* Interactive WebP Frame Canvas Scrubber */}
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+              isReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </div>
 
         {/* Ambient Dark Overlay to blend with dark luxury salon theme */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/80 z-[5] pointer-events-none" />
