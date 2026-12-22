@@ -21,7 +21,7 @@ export const CraftSection: React.FC<CraftSectionProps> = () => {
     <section
       id="about"
       aria-label="About Apsara Salon Unisex & Academy"
-      className="relative z-10 px-4 pt-10 pb-8 sm:pt-14 sm:pb-10 md:pt-16 md:pb-12 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden"
+      className="relative z-10 px-4 pt-10 pb-8 sm:pt-14 sm:pb-10 md:pt-16 md:pb-12 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden section-surface-heritage"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14 items-start">

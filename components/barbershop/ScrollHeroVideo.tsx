@@ -274,7 +274,7 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
     <section
       ref={containerRef}
       aria-label="Introduction"
-      className="relative h-[320vh] md:h-[400vh] bg-background"
+      className="relative h-[320vh] md:h-[400vh] section-surface-hero"
     >
       <div className="sticky top-0 h-screen min-h-[100dvh] w-full overflow-hidden grain">
         {/* Scrim overlays for cinematic contrast */}

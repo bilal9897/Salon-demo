@@ -31,7 +31,7 @@ export const ReviewsSection: React.FC = () => {
     <section
       id="reviews"
       aria-label="Google Business Profile Reviews"
-      className="relative z-10 px-4 py-6 sm:py-8 md:py-12 sm:px-8 md:px-16 overflow-hidden"
+      className="relative z-10 px-4 py-6 sm:py-8 md:py-12 sm:px-8 md:px-16 overflow-hidden section-surface-reviews"
     >
       <div className="mx-auto max-w-7xl space-y-5 sm:space-y-6">
         {/* Top Header Block */}

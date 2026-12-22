@@ -15,7 +15,7 @@ export const MeetArtistSection: React.FC = () => {
     <section
       id="meet-the-artist"
       aria-label="Meet Our Professional Hair Artist"
-      className="relative z-10 px-4 pt-6 pb-8 sm:pt-10 sm:pb-12 md:pt-12 md:pb-16 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden"
+      className="relative z-10 px-4 pt-6 pb-8 sm:pt-10 sm:pb-12 md:pt-12 md:pb-16 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden section-surface-artist"
     >
       <div className="mx-auto max-w-7xl space-y-6 sm:space-y-10">
         {/* Section Header */}

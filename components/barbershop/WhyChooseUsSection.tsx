@@ -160,7 +160,7 @@ export const WhyChooseUsSection: React.FC = () => {
     <section
       id="why-choose-us"
       aria-label="Why Choose Apsara Salon Unisex & Academy"
-      className="relative z-10 px-4 py-8 sm:py-12 md:py-16 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden"
+      className="relative z-10 px-4 py-8 sm:py-12 md:py-16 sm:px-8 md:px-16 scroll-mt-20 overflow-hidden section-surface-why"
     >
       <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
         {/* Section Header */}

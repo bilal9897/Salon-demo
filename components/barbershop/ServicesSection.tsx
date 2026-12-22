@@ -132,7 +132,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section
       id="services"
-      className="relative z-10 px-4 pt-6 pb-5 sm:pt-10 sm:pb-8 md:pt-12 md:pb-10 sm:px-8 md:px-16 bg-background/50 overflow-hidden"
+      className="relative z-10 px-4 pt-6 pb-5 sm:pt-10 sm:pb-8 md:pt-12 md:pb-10 sm:px-8 md:px-16 section-surface-services overflow-hidden"
     >
       <div className="mx-auto max-w-6xl space-y-5 sm:space-y-7">
         {/* Section Header (Left-Aligned) */}
@@ -455,7 +455,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         </div>
 
         {/* Dedicated Pre-Bridal Packages Section (#packages) directly below individual service cards */}
-        <div id="packages" className="scroll-mt-24 pt-2 sm:pt-3 space-y-3 sm:space-y-4">
+        <div id="packages" className="relative scroll-mt-24 pt-2 sm:pt-3 space-y-3 sm:space-y-4 section-surface-packages-glow rounded-3xl">
           <div className="flex items-end justify-between gap-2">
             <div className="space-y-1">
               <span className="eyebrow text-bronze text-[10px] sm:text-xs tracking-[0.25em] block">

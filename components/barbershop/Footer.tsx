@@ -119,9 +119,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <footer className="relative z-10 border-t border-border/40 bg-[#0a0a0c] text-foreground pt-12 sm:pt-16 md:pt-20 pb-28 sm:pb-16 px-4 sm:px-8 md:px-16 overflow-hidden">
+    <footer className="relative z-10 border-t border-border/40 section-surface-footer text-foreground pt-12 sm:pt-16 md:pt-20 pb-28 sm:pb-16 px-4 sm:px-8 md:px-16 overflow-hidden">
       {/* Subtle background ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-bronze/5 blur-[120px] pointer-events-none rounded-full" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[240px] rounded-full" style={{ background: 'radial-gradient(ellipse, rgba(56,56,56,0.4) 0%, transparent 70%)' }} />
 
       <div className="mx-auto max-w-7xl space-y-12 sm:space-y-16 relative">
         {/* WhatsApp Direct Appointment Booking Form (Styled like Service & Price List Card) */}

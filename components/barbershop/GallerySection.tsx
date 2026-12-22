@@ -159,7 +159,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
   }, [selectedVideo]);
 
   return (
-    <section id="gallery" className="relative z-10 px-4 py-8 sm:py-12 md:py-16 sm:px-8 md:px-16 bg-background/50 overflow-hidden">
+    <section id="gallery" className="relative z-10 px-4 py-8 sm:py-12 md:py-16 sm:px-8 md:px-16 section-surface-gallery overflow-hidden">
       <div className="mx-auto max-w-7xl space-y-6 sm:space-y-10">
         {/* Section Header with Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
