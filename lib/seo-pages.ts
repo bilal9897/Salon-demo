@@ -74,6 +74,11 @@ export interface ServiceLandingConfig {
   intro: string;
   serviceType: string;
   defaultBookingServiceId: string;
+  pricingNote: string;
+  sessionEstimate: string;
+  suitableFor: string;
+  appointmentExpectation: string;
+  aftercare: string;
   sections: ServiceLandingSection[];
   highlights: string[];
   photos: { src: string; alt: string }[];
@@ -142,9 +147,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Root touch-ups (Wella / L’Oréal & No Ammonia), Global Hair Color, Ombre, Balayage, Highlights and Air Touch Technique at Apsara Salon NIT 5, Faridabad.',
     intro:
-      'Explore transparent pricing for ammonia-free root touch-ups, dimensional highlights, global hair colour, ombre, balayage and Air Touch Technique at Apsara Salon Unisex & Academy, led by Senior Trainer industry experience since 2013.',
+      'Explore transparent studio pricing for ammonia-free root touch-ups, dimensional highlights, global hair colour, ombre, balayage and Air Touch Technique at Apsara Salon Unisex & Academy in NIT 5, Faridabad — guided by technical colour education since 2013.',
     serviceType: 'Hair Coloring Services',
     defaultBookingServiceId: 'global-hair-color',
+    pricingNote: 'Menu rates listed represent studio starting rates; final quote is confirmed after an in-chair consultation assessing hair length, density and previous colour history.',
+    sessionEstimate: 'Typically ~90 minutes onwards (varies by technique such as root touch-up vs full-head highlights or Air Touch)',
+    suitableFor: 'Clients seeking grey coverage (including no-ammonia root touch-ups), subtle dimension, Balayage, Ombre or full global shade transformations for men and women.',
+    appointmentExpectation: 'Every session starts with an in-chair hair and scalp check, shade selection against undertones, careful pigment application and a styled blow-dry finish.',
+    aftercare: 'Use colour-safe mild shampoo and conditioner, avoid excessive hot-water washes, and schedule periodic hair spa conditioning to help preserve shine and tone.',
     sections: fromCategoryCard('card-hair-coloring'),
     highlights: [
       'Root Touchup with Wella / L’Oréal and No-Ammonia options',
@@ -154,16 +164,16 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     ],
     photos: [
       {
-        src: '/videos/posters/salon-reel-10-poster.webp',
-        alt: 'Dimensional hair colour and styled waves reveal at Apsara Salon Faridabad',
+        src: '/images/gallery/before-after/02-after.webp',
+        alt: 'After dimensional highlights and soft wave styling at Apsara Salon NIT 5, Faridabad',
       },
       {
-        src: '/videos/posters/salon-reel-6-poster.webp',
-        alt: 'Dimensional balayage and highlights colour finish at Apsara Salon',
+        src: '/images/gallery/before-after/03-after.webp',
+        alt: 'Blended ash-caramel balayage hair colour transformation at Apsara Salon Faridabad',
       },
       {
-        src: '/videos/posters/salon-reel-12-poster.webp',
-        alt: 'Precision highlights and textured blowout finish in NIT 5, Faridabad',
+        src: '/images/gallery/before-after/04-after.webp',
+        alt: 'Warm honey-caramel highlights and curls at Apsara Salon Unisex & Academy',
       },
     ],
     faqs: [
@@ -196,9 +206,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Men & women haircuts from ₹200, Bob Cut & Blow Dryer ₹350, Wash & Blow Dry ₹500, Ironing, Tong Curls & Hairstyling at Apsara Salon NIT 5, Faridabad.',
     intro:
-      'Rooted in over five decades of family craft since 1970, Apsara Salon offers precision haircuts, blow-dry styling, ironing, tong curls and dedicated hair washes for men and women at 5B/20, NIT 5, Faridabad.',
+      'Rooted in over five decades of family hairdressing craft since 1970, Apsara Salon offers precision haircuts, blow-dry styling, ironing, tong curls and dedicated hair washes for men and women at 5B/20, NIT 5, Faridabad.',
     serviceType: 'Haircut and Styling Services',
     defaultBookingServiceId: 'hair-cut',
+    pricingNote: 'Fixed studio menu pricing is displayed per service option; consultation confirms styling preferences before starting.',
+    sessionEstimate: 'Typically ~30 to 45 minutes depending on wash, blow-dry or event styling selection',
+    suitableFor: 'Men and women looking for everyday precision haircuts, bob cuts, sleek blow-dries, soft tong curls or occasion hairstyling in NIT 5.',
+    appointmentExpectation: 'Includes brief shape and lifestyle consultation, tailored sectioning and scissor/fade work, followed by blow-dry or iron/tong finishing as selected.',
+    aftercare: 'Keep heat-styled looks lasting longer with minimal humidity exposure, and maintain haircut structure with regular trims every 4–6 weeks.',
     sections: fromCategoryCard('card-hair-services'),
     highlights: [
       'Unisex salon floor serving men and women with dedicated styling sections',
@@ -250,9 +265,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Keratin (₹3000), Brazilian (₹3500), Hair Botox (₹3500), Rebounding, Smoothning, Keratherapy & Kera Shine at Apsara Salon NIT 5, Faridabad.',
     intro:
-      'Manage frizz and restore smooth shine with our complete range of Hair Protein Treatments (Keratin, Brazilian, Botox) and Hair Texture Services (Rebounding, Smoothning, Keratherapy, Kera Shine, Collagen Therapy) in NIT 5, Faridabad.',
+      'Manage frizz and restore smooth shine with our studio menu of Hair Protein Treatments (Keratin, Brazilian, Botox) and Hair Texture Services (Rebounding, Smoothning, Keratherapy, Kera Shine, Collagen Therapy) in NIT 5, Faridabad.',
     serviceType: 'Keratin and Hair Smoothing Treatments',
     defaultBookingServiceId: 'keratin-treatment',
+    pricingNote: 'Listed menu prices represent starting studio rates; final quote is confirmed after checking hair length, volume and past chemical history.',
+    sessionEstimate: 'Extended salon session (~2 to 2.5+ hours depending on hair length, density and chosen formula)',
+    suitableFor: 'Clients dealing with frizz, humid-weather puffiness or unmanageable waves who want smoother, easier-to-style hair.',
+    appointmentExpectation: 'Our hair artist examines hair elasticity and prior treatments first, clarifies expectations between smoothing vs straightness, applies protein care carefully and finishes with sleek sealing.',
+    aftercare: 'Follow your stylist’s guidance on wash intervals and use a gentle, treatment-friendly shampoo & mask to maintain smoothness.',
     sections: [
       ...fromCategoryCard('card-hair-protein'),
       ...fromCategoryCard('card-hair-texture'),
@@ -265,16 +285,16 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     ],
     photos: [
       {
-        src: '/videos/posters/salon-reel-5-poster.webp',
-        alt: 'Keratin smoothing and glass shine finish at Apsara Salon Faridabad',
+        src: '/images/gallery/before-after/01-after.webp',
+        alt: 'Sleek glossy hair smoothing transformation result at Apsara Salon NIT 5 Faridabad',
       },
       {
-        src: '/videos/posters/salon-reel-11-poster.webp',
-        alt: 'Silky straightening and protein hair finish filmed at Apsara Salon',
+        src: '/images/gallery/before-after/05-after.webp',
+        alt: 'Smooth U-cut straightening and protein finish at Apsara Salon Faridabad',
       },
       {
-        src: '/videos/posters/salon-reel-14-poster.webp',
-        alt: 'Mirror-shine cuticle repair and smoothing result at NIT 5 studio',
+        src: '/images/gallery/before-after/06-after.webp',
+        alt: 'Silk protein frizz-control hair result at Apsara Salon NIT 5',
       },
     ],
     faqs: [
@@ -303,9 +323,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Explore Nano plastia (₹4000), Collagen (₹5000), Collagen Therapy (₹6500) and Enzimotherapy (₹6000) protein treatments at Apsara Salon NIT 5, Faridabad.',
     intro:
-      'Looking for next-generation hair protein smoothing at Apsara Salon Unisex & Academy? View our studio rates for Nano plastia, Collagen and Enzimotherapy, guided by hands-on technical hair treatment experience.',
+      'Looking for Nano plastia, Collagen or Enzimotherapy smoothing in NIT 5, Faridabad? View transparent studio pricing and consultation guidance at Apsara Salon Unisex & Academy.',
     serviceType: 'Nanoplastia Hair Treatment',
     defaultBookingServiceId: 'nano-plastia',
+    pricingNote: 'Starting menu rates shown below; exact studio pricing depends on hair length and density confirmed during in-person evaluation.',
+    sessionEstimate: 'Consultation-assessed session (~2+ hours based on hair volume and texture)',
+    suitableFor: 'Clients seeking advanced protein-led smoothing, frizz reduction and softer movement without stiff texture.',
+    appointmentExpectation: 'Starts with an in-chair strand and scalp evaluation to determine suitability between Nano plastia, Collagen or Enzimotherapy before application.',
+    aftercare: 'Cleanse with gentle sulfate-mild care and book periodic nourishing spa rinses to support longevity and softness.',
     sections: [
       {
         heading: 'Advanced Smoothing Protein Menu',
@@ -325,16 +350,16 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     ],
     photos: [
       {
-        src: '/videos/posters/salon-reel-11-poster.webp',
+        src: '/images/gallery/before-after/06-after.webp',
         alt: 'Smooth protein-treated straight hair result at Apsara Salon Faridabad',
       },
       {
-        src: '/videos/posters/salon-reel-14-poster.webp',
-        alt: 'Glossy cuticle alignment after protein hair treatment at Apsara Salon',
+        src: '/images/gallery/before-after/01-after.webp',
+        alt: 'Glossy cuticle alignment after hair smoothing treatment at Apsara Salon NIT 5',
       },
       {
-        src: '/videos/posters/salon-reel-5-poster.webp',
-        alt: 'Healthy frizz-free smoothing hair finish at NIT 5 studio',
+        src: '/videos/posters/salon-reel-14-poster.webp',
+        alt: 'Healthy shine and smooth finish following salon protein care',
       },
     ],
     faqs: [
@@ -363,9 +388,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Basic Hair Spa (₹800), Power Dose (₹1200), System Professional (₹1500), Plex & Foam Treatments, Dandruff & Hair Loss care, Oil Head Massage at Apsara Salon NIT 5.',
     intro:
-      'Replenish scalp balance and hair vitality with targeted salon hair spas, Plex bond repair, Power Dose concentrates, anti-dandruff and hair-loss rituals, or soothing hot-oil head massages in NIT 5, Faridabad.',
+      'Replenish scalp comfort and hair softness with targeted salon hair spas, Plex bond repair, Power Dose concentrates, anti-dandruff and hair-loss rituals, or soothing head oil massages in NIT 5, Faridabad.',
     serviceType: 'Hair Spa and Scalp Care',
     defaultBookingServiceId: 'basic-hair-spa',
+    pricingNote: 'Fixed studio menu pricing is listed for oil massages and standard spa tiers; add-on concentrates are confirmed during consultation.',
+    sessionEstimate: 'Typically ~45 to 60 minutes including massage and gentle steam ritual',
+    suitableFor: 'Men and women experiencing dryness, dullness after colour/heat styling, seasonal scalp flaking or everyday tension.',
+    appointmentExpectation: 'Brief scalp & hair check followed by cleansing, relaxing head massage, cream/ampoule application and controlled steam conditioning.',
+    aftercare: 'Avoid harsh heat styling immediately afterward and space routine washes evenly across the week.',
     sections: fromCategoryCard('card-hair-spa'),
     highlights: [
       'Nine dedicated scalp and hair conditioning options starting from ₹200',
@@ -413,9 +443,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Complete facial menu (Lotus, O3+, Kanpaki, Ozone, Astaberry, VLCC), De-Tan & Bleach, Body Polishing, Manicure/Pedicure and Rica/Korean Waxing at Apsara Salon.',
     intro:
-      'View Apsara Salon Unisex & Academy’s full skincare, body care and grooming rate cards — covering Basic to 11-step Kanpaki Facials, Bleach & De-Tan rituals, Crystal Manicure & Pedicure, Masks, and Normal / White / Rica / Korean Glass Gel Waxing.',
+      'View Apsara Salon Unisex & Academy’s full skincare, facial, de-tan and waxing rate cards in NIT 5, Faridabad — covering Basic to 11-step Kanpaki Facials, Bleach & De-Tan rituals, Crystal Manicure & Pedicure, Masks, and Normal / White / Rica / Korean Glass Gel Waxing.',
     serviceType: 'Skin Care, Facials and Waxing Services',
     defaultBookingServiceId: 'hydra-shine-kanpaki',
+    pricingNote: 'Menu rates listed below apply per facial kit/wax tier as selected; sensitive-skin options are reviewed during pre-service check.',
+    sessionEstimate: 'Typically ~30 minutes (De-Tan/Waxing) to ~60–75 minutes (Full Multi-Step Facials)',
+    suitableFor: 'Clients looking for routine skin cleansing, de-tan upkeep, glow preparation for events, manicures/pedicures or hygienic Rica & Korean Glass Gel waxing.',
+    appointmentExpectation: 'Consultation checks skin sensitivity and kit preference before step-by-step cleansing, mask/pack application or gentle waxing.',
+    aftercare: 'Avoid harsh sun exposure immediately after facials, bleach or de-tan services; keep skin cool and apply broad-spectrum sunscreen daily.',
     sections: [
       ...fromCategoryCard('card-facial-menu'),
       ...fromCategoryCard('card-advanced-facials'),
@@ -470,9 +505,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'HD Bridal Makeup (₹8500), MAC Bridal & Airbrush HD Makeup (₹10000), Engagement Makeup (₹3499), Party Makeup (₹1999) and Groom Makeup (₹1500) at Apsara Salon NIT 5.',
     intro:
-      'Reserve your bridal, engagement, party or groom makeup look at Apsara Salon Unisex & Academy in NIT 5, Faridabad — crafted with personalised skin prep, shade matching and transparent studio pricing.',
+      'Book bridal, engagement, party, basic or groom makeup at Apsara Salon Unisex & Academy in NIT 5, Faridabad — crafted with balanced skin prep, tailored shade matching and transparent studio pricing.',
     serviceType: 'Bridal and Occasion Makeup Services',
     defaultBookingServiceId: 'hd-bridal-makeup',
+    pricingNote: 'Published makeup tier prices reflect the official studio rate card; custom event timing or hair-draping requests are confirmed upon enquiry.',
+    sessionEstimate: 'Typically ~90 minutes+ depending on bridal, engagement, party or groom makeup tier',
+    suitableFor: 'Brides, grooms, engagement hosts and wedding/party guests seeking long-wear photography-ready finishes in Faridabad.',
+    appointmentExpectation: 'Pre-event discussion of outfit tones and finish preference (HD, MAC Bridal or Airbrush HD), hygienic skin preparation, makeup application and hairstyling coordination.',
+    aftercare: 'Cleanse gently at the end of the event with a mild makeup remover and hydrating moisturiser to leave skin rested.',
     sections: fromCategoryCard('card-makeup'),
     highlights: [
       'AIRBRUSH MAKEUP HD and MAC BRIDAL MAKEUP at ₹10000',
@@ -520,9 +560,14 @@ export const SERVICE_LANDING_PAGES: Record<string, ServiceLandingConfig> = {
     metaDescription:
       'Compare Pre-Bridal Packages at Apsara Salon Unisex & Academy, Faridabad: Package 01 (₹15999) & Package 02 (₹20999) with Advance Facials, Rica Wax, Spa & HD Makeup.',
     intro:
-      'Designed around structured pre-wedding preparation, our two Pre-Bridal Packages bundle Advance Facials, Bleach/D-Tan, Full Body Rica Wax, Body Polishing, Manicure/Pedicure, Hair Spa and HD Makeup under one transparent studio price.',
+      'Designed around structured pre-wedding preparation in NIT 5, Faridabad, our two Pre-Bridal Packages bundle Advance Facials, Bleach/D-Tan, Full Body Rica Wax, Body Polishing, Manicure/Pedicure, Hair Spa and HD Makeup under one transparent studio price.',
     serviceType: 'Pre-Bridal Beauty Packages',
     defaultBookingServiceId: BRIDAL_PACKAGES[0].serviceId,
+    pricingNote: 'Fixed transparent bundle rates (₹15999 and ₹20999); visit timings and pre-wedding sitting schedule are planned together at consultation.',
+    sessionEstimate: 'Scheduled across curated pre-wedding sittings tailored to your wedding calendar',
+    suitableFor: 'Brides-to-be wanting a complete multi-sitting skincare, waxing, hair care and wedding-day HD Makeup bundle in one salon.',
+    appointmentExpectation: 'An advance consultation maps out facial, de-tan/bleach, polishing, Rica wax and hair botox/spa dates leading up to wedding-day HD Makeup.',
+    aftercare: 'Space exfoliation and facial sittings well ahead of final makeup days and maintain steady hydration between appointments.',
     sections: BRIDAL_PACKAGES.map((pkg) => ({
       heading: `${pkg.name} — ${pkg.price}`,
       items: pkg.includes.map((inc) => ({

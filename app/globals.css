@@ -341,6 +341,11 @@ body {
   .aura-blob {
     opacity: 0.24;
   }
+  .aura-a,
+  .aura-b,
+  .aura-c {
+    animation: none;
+  }
 }
 
 .aura-a {

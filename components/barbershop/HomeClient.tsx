@@ -8,13 +8,25 @@ import { ScrollHeroVideo } from '@/components/barbershop/ScrollHeroVideo';
 import { MarqueeTicker } from '@/components/barbershop/MarqueeTicker';
 import { CraftSection } from '@/components/barbershop/CraftSection';
 import { ServicesSection } from '@/components/barbershop/ServicesSection';
-import { MeetArtistSection } from '@/components/barbershop/MeetArtistSection';
-import { WhyChooseUsSection } from '@/components/barbershop/WhyChooseUsSection';
-import { GallerySection } from '@/components/barbershop/GallerySection';
-import { ReviewsSection } from '@/components/barbershop/ReviewsSection';
 import { Footer } from '@/components/barbershop/Footer';
 import { FloatingBottomBar } from '@/components/barbershop/FloatingBottomBar';
 import { GoogleReviewButton } from '@/components/barbershop/GoogleReviewButton';
+
+const MeetArtistSection = dynamic(
+  () => import('@/components/barbershop/MeetArtistSection').then((m) => m.MeetArtistSection)
+);
+
+const WhyChooseUsSection = dynamic(
+  () => import('@/components/barbershop/WhyChooseUsSection').then((m) => m.WhyChooseUsSection)
+);
+
+const GallerySection = dynamic(
+  () => import('@/components/barbershop/GallerySection').then((m) => m.GallerySection)
+);
+
+const ReviewsSection = dynamic(
+  () => import('@/components/barbershop/ReviewsSection').then((m) => m.ReviewsSection)
+);
 
 const GoogleReviewModal = dynamic(
   () => import('@/components/barbershop/GoogleReviewModal').then((m) => m.GoogleReviewModal),

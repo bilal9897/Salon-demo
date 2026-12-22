@@ -43,7 +43,7 @@ export const BUSINESS_ENTITY = {
   whatsappNumber: '919911011193',
   whatsappUrl: 'https://wa.me/919911011193',
   instagramHandle: '@apsarasalon_faridabad',
-  instagramUrl: 'https://www.instagram.com/apsarasalon_faridabad',
+  instagramUrl: 'https://www.instagram.com/apsarasalon_faridabad/',
   mapsUrl:
     'https://www.google.com/maps/place/apsara+salon+unisex+delhi+faridabad/data=!4m2!3m1!1s0x390cdc34a9074f89:0xc5327d29e3055434',
   mapsEmbedUrl:

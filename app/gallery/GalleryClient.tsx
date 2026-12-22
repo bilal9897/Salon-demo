@@ -3,8 +3,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { GALLERY_ITEMS } from '@/lib/data';
+import { BEFORE_AFTER_GALLERY, GALLERY_ITEMS } from '@/lib/data';
 import { GalleryItem } from '@/lib/types';
+import { BeforeAfterCard } from '@/components/barbershop/BeforeAfterCard';
 import { BookingModal } from '@/components/barbershop/BookingModal';
 import { Footer } from '@/components/barbershop/Footer';
 import { GoogleReviewButton } from '@/components/barbershop/GoogleReviewButton';
@@ -31,16 +32,22 @@ export default function GalleryClient() {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
-  const photosCount = GALLERY_ITEMS.filter(i => !i.isVideo).length;
-  const reelsCount = GALLERY_ITEMS.filter(i => i.isVideo).length;
+  const unpairedPhotos = GALLERY_ITEMS.filter((i) => !i.isVideo);
+  const videoReels = GALLERY_ITEMS.filter((i) => !!i.isVideo);
+
+  const photosCount = BEFORE_AFTER_GALLERY.length + unpairedPhotos.length;
+  const reelsCount = videoReels.length;
 
   const tabs = [
-    { id: 'all' as const, label: `All (${GALLERY_ITEMS.length})`, icon: null },
+    { id: 'all' as const, label: `All (${photosCount + reelsCount})`, icon: null },
     { id: 'photos' as const, label: `Photos (${photosCount})`, icon: <ImageIcon className="h-3.5 w-3.5" /> },
     { id: 'reels' as const, label: `Reels (${reelsCount})`, icon: <Film className="h-3.5 w-3.5" /> },
   ];
 
-  const filteredItems = GALLERY_ITEMS.filter(item => {
+  const showPhotos = selectedTab === 'all' || selectedTab === 'photos';
+  const showReels = selectedTab === 'all' || selectedTab === 'reels';
+
+  const filteredItems = GALLERY_ITEMS.filter((item) => {
     if (selectedTab === 'photos') return !item.isVideo;
     if (selectedTab === 'reels') return !!item.isVideo;
     return true;
@@ -160,54 +167,157 @@ export default function GalleryClient() {
           })}
         </div>
 
-        {/* 3 Images per Row Grid (Mobile & Desktop) */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-3 md:gap-4">
-          {filteredItems.map((item, index) => (
-            <div
-              key={item.id}
-              role="button"
-              tabIndex={0}
-              aria-label={`View ${item.title}${item.isVideo ? ' video reel' : ' photo'}`}
-              onClick={() => setActiveLightboxIndex(index)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveLightboxIndex(index);
-                }
-              }}
-              className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#18181b] border border-white/10 shadow-xl cursor-pointer group transition-all duration-300 hover:border-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze select-none"
-            >
-              {/* Background Cover Photo */}
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 300px"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-
-              {/* Top-Right Expand Button with Double Arrow */}
-              <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 p-1 sm:p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white/90 border border-white/15 shadow-md group-hover:bg-black/80 transition-colors">
-                <Maximize2 className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 text-white" />
+        {/* Before & After Comparison Cards Section (3 Desktop / 2 Tablet / 1 Mobile) */}
+        {showPhotos && (
+          <section aria-label="Before and After Transformations" className="space-y-4 sm:space-y-5 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-3">
+              <div>
+                <span className="eyebrow text-bronze text-[10px] block">
+                  REAL CLIENT TRANSFORMATIONS
+                </span>
+                <h2 className="display text-2xl sm:text-4xl text-foreground mt-1">
+                  Before &amp; After Comparisons.
+                </h2>
               </div>
-
-              {/* Reel Video Badge */}
-              {item.isVideo && (
-                <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-10 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[8px] sm:text-[9px] font-mono text-bronze border border-white/15 flex items-center gap-0.5 sm:gap-1">
-                  <Play className="h-2 w-2 sm:h-2.5 sm:w-2.5 fill-current" />
-                  <span>REEL</span>
-                </div>
-              )}
-
-              {/* Bottom Scrim & Clean 1-Line Title */}
-              <div className="absolute inset-x-0 bottom-0 pt-8 pb-1.5 px-1.5 sm:pt-12 sm:pb-3 sm:px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex flex-col justify-end">
-                <h3 className="font-archivo text-[10px] sm:text-xs md:text-sm font-bold text-white tracking-wide truncate drop-shadow-md">
-                  {item.title}
-                </h3>
-              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                Drag slider left or right • {BEFORE_AFTER_GALLERY.length} Pairs
+              </span>
             </div>
-          ))}
-        </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {BEFORE_AFTER_GALLERY.map((pair, idx) => (
+                <BeforeAfterCard
+                  key={pair.id}
+                  pair={pair}
+                  totalPairs={BEFORE_AFTER_GALLERY.length}
+                  priority={idx === 0}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Unpaired Studio Photographs Grid */}
+        {showPhotos && (
+          <section aria-label="Studio Photographs" className="space-y-3 sm:space-y-4 pt-2">
+            <div className="flex items-end justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <span className="eyebrow text-bronze text-[10px] block">UNPAIRED PORTFOLIO</span>
+                <h2 className="display text-2xl sm:text-3xl text-foreground mt-0.5">
+                  Studio Photographs.
+                </h2>
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                {unpairedPhotos.length} Photos
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-3 md:gap-4">
+              {unpairedPhotos.map((item) => {
+                const lightboxIdx = filteredItems.findIndex((f) => f.id === item.id);
+                return (
+                  <div
+                    key={item.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View ${item.title} photo`}
+                    onClick={() => setActiveLightboxIndex(lightboxIdx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveLightboxIndex(lightboxIdx);
+                      }
+                    }}
+                    className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#18181b] border border-white/10 shadow-xl cursor-pointer group transition-all duration-300 hover:border-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze select-none"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 300px"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 p-1 sm:p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white/90 border border-white/15 shadow-md group-hover:bg-black/80 transition-colors">
+                      <Maximize2 className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 text-white" />
+                    </div>
+                    <div className="absolute inset-x-0 bottom-0 pt-8 pb-1.5 px-1.5 sm:pt-12 sm:pb-3 sm:px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex flex-col justify-end">
+                      <h3 className="font-archivo text-[10px] sm:text-xs md:text-sm font-bold text-white tracking-wide truncate drop-shadow-md">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Existing Videos / Reels Section (Layout, Thumbnails & Playback Unchanged) */}
+        {showReels && (
+          <section aria-label="Studio Video Reels" className="space-y-3 sm:space-y-4 pt-2">
+            <div className="flex items-end justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <span className="eyebrow text-bronze text-[10px] block">VIDEO SHOWCASE</span>
+                <h2 className="display text-2xl sm:text-3xl text-foreground mt-0.5">
+                  Studio Video Reels.
+                </h2>
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                {videoReels.length} Reels
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-3 md:gap-4">
+              {videoReels.map((item) => {
+                const lightboxIdx = filteredItems.findIndex((f) => f.id === item.id);
+                return (
+                  <div
+                    key={item.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View ${item.title} video reel`}
+                    onClick={() => setActiveLightboxIndex(lightboxIdx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveLightboxIndex(lightboxIdx);
+                      }
+                    }}
+                    className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#18181b] border border-white/10 shadow-xl cursor-pointer group transition-all duration-300 hover:border-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze select-none"
+                  >
+                    {/* Background Cover Photo */}
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 300px"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+
+                    {/* Top-Right Expand Button with Double Arrow */}
+                    <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 p-1 sm:p-1.5 rounded-full bg-black/60 backdrop-blur-md text-white/90 border border-white/15 shadow-md group-hover:bg-black/80 transition-colors">
+                      <Maximize2 className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 text-white" />
+                    </div>
+
+                    {/* Reel Video Badge */}
+                    <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-10 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[8px] sm:text-[9px] font-mono text-bronze border border-white/15 flex items-center gap-0.5 sm:gap-1">
+                      <Play className="h-2 w-2 sm:h-2.5 sm:w-2.5 fill-current" />
+                      <span>REEL</span>
+                    </div>
+
+                    {/* Bottom Scrim & Clean 1-Line Title */}
+                    <div className="absolute inset-x-0 bottom-0 pt-8 pb-1.5 px-1.5 sm:pt-12 sm:pb-3 sm:px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex flex-col justify-end">
+                      <h3 className="font-archivo text-[10px] sm:text-xs md:text-sm font-bold text-white tracking-wide truncate drop-shadow-md">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Enhanced Luxury Studio Footer */}

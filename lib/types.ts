@@ -66,6 +66,7 @@ export interface PriceMenuItem {
   serviceId: string;
   steps?: string;
   brandTag?: string;
+  image?: string;
   waxVariants?: WaxVariantPricing;
   dualOptions?: DualPriceOption[];
 }
@@ -129,6 +130,18 @@ export interface GalleryItem {
   desc?: string;
   isVideo?: boolean;
   videoUrl?: string;
+}
+
+export interface BeforeAfterPair {
+  id: string;
+  pairNumber: string;
+  title: string;
+  category: string;
+  desc: string;
+  beforeImage: string;
+  afterImage: string;
+  beforeAlt: string;
+  afterAlt: string;
 }
 
 export interface GenerationMilestone {

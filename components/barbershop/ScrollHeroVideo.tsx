@@ -337,9 +337,12 @@ export const ScrollHeroVideo: React.FC<ScrollHeroVideoProps> = ({
           <span className="display text-6xl sm:text-8xl md:text-9xl tracking-tight text-foreground block">
             {VIDEO_CONFIG.beats.entrance.title}
           </span>
-          <h1 className="mt-4 max-w-lg font-sans text-sm sm:text-base text-muted-foreground font-medium">
-            Apsara Salon Unisex &amp; Academy in NIT 5, Faridabad — {BRAND_CONFIG.headline} Professional hair, skin, grooming and beauty care since 1970.
+          <h1 className="mt-4 max-w-lg font-sans text-sm sm:text-base text-foreground/95 font-semibold">
+            Unisex Salon &amp; Academy in NIT 5, Faridabad
           </h1>
+          <p className="mt-1.5 max-w-lg font-sans text-xs sm:text-sm text-muted-foreground">
+            {BRAND_CONFIG.fullName} • Est. 1970 • Hair, Skin, Bridal Makeup &amp; Grooming for Men &amp; Women • Open Daily 8:30 AM – 9:00 PM
+          </p>
         </div>
 
         {/* Centered Scroll Down Cue */}

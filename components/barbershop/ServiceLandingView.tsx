@@ -110,7 +110,7 @@ export const ServiceLandingView: React.FC<ServiceLandingViewProps> = ({ config }
 
         {/* Rate Card Tables Grid */}
         <section aria-label="Service Rates" className="space-y-5">
-          <div className="flex items-end justify-between gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="eyebrow text-bronze text-[10px] block">TRANSPARENT STUDIO PRICING</span>
               <h2 className="display text-3xl sm:text-4xl text-foreground mt-1">
@@ -124,6 +124,11 @@ export const ServiceLandingView: React.FC<ServiceLandingViewProps> = ({ config }
               <span>All 12 Menus</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-[#141417]/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="font-sans text-muted-foreground leading-relaxed">{config.pricingNote}</span>
+            <span className="font-mono text-[11px] text-bronze shrink-0">{config.sessionEstimate}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
@@ -181,6 +186,31 @@ export const ServiceLandingView: React.FC<ServiceLandingViewProps> = ({ config }
                 </button>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Suitability, Appointment Flow & Aftercare Guidance */}
+        <section aria-label="Consultation and Aftercare Guidance" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="rounded-2xl border border-white/10 bg-[#141417] p-5 space-y-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-bronze block">WHO IT SUITS</span>
+            <h2 className="font-archivo text-base text-foreground font-bold">Suitability</h2>
+            <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {config.suitableFor}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-[#141417] p-5 space-y-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-bronze block">STUDIO VISIT</span>
+            <h2 className="font-archivo text-base text-foreground font-bold">What to Expect</h2>
+            <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {config.appointmentExpectation}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-[#141417] p-5 space-y-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-bronze block">CARE TIPS</span>
+            <h2 className="font-archivo text-base text-foreground font-bold">Aftercare Guidance</h2>
+            <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {config.aftercare}
+            </p>
           </div>
         </section>
 

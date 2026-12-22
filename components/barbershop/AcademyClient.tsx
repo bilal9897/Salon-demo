@@ -73,7 +73,7 @@ export default function AcademyClient() {
             <a
               href={enquiryUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={() => trackEvent('academy_enquiry_click', { source: 'academy_hero_whatsapp' })}
               className="ios-btn-dark-pill !py-2.5 !pl-5 !pr-3 text-xs sm:text-sm font-semibold hover:border-bronze group shadow-xl"
             >

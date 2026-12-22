@@ -43,10 +43,7 @@ if (fs.existsSync('public/_headers')) {
   fs.copyFileSync('public/_headers', path.join(distDir, '_headers'));
   console.log('✓ Copied public/_headers -> dist/_headers');
 }
-if (fs.existsSync('public/_redirects')) {
-  fs.copyFileSync('public/_redirects', path.join(distDir, '_redirects'));
-  console.log('✓ Copied public/_redirects -> dist/_redirects');
-}
+// Clean static output relies on Worker + [assets] html_handling="drop-trailing-slash" (no _redirects rewrites)
 if (fs.existsSync('public/robots.txt')) {
   fs.copyFileSync('public/robots.txt', path.join(distDir, 'robots.txt'));
   console.log('✓ Copied public/robots.txt -> dist/robots.txt');
@@ -76,12 +73,6 @@ const copyHtmlOutputs = (dir, rel = '') => {
       fs.mkdirSync(path.dirname(destFile), { recursive: true });
       fs.copyFileSync(absPath, destFile);
       console.log(`✓ Copied ${sourceDir}/${relPath} -> dist/${relPath}`);
-
-      if (entry.name !== 'index.html' && entry.name !== '404.html' && entry.name !== '_not-found.html') {
-        const slugDir = path.join(distDir, relPath.replace(/\.html$/, ''));
-        fs.mkdirSync(slugDir, { recursive: true });
-        fs.copyFileSync(absPath, path.join(slugDir, 'index.html'));
-      }
     } else if (entry.name.endsWith('.txt')) {
       const destTxt = path.join(distDir, relPath);
       fs.mkdirSync(path.dirname(destTxt), { recursive: true });

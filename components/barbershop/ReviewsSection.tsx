@@ -1,10 +1,30 @@
 'use client';
 
 import React from 'react';
-import { Star, ExternalLink, MapPin } from 'lucide-react';
+import Link from 'next/link';
+import { Star, ExternalLink, MapPin, ChevronDown } from 'lucide-react';
 import { BRAND_CONFIG } from '@/lib/data';
 import { trackEvent } from '@/lib/analytics';
 import { GoogleLogoIcon } from './GoogleReviewButton';
+
+const HOME_QUICK_ANSWERS = [
+  {
+    q: 'Where is Apsara Salon located in Faridabad?',
+    a: '5B/20, NIT 5, Sardar Kulbir Marg, Near Banke Bihari Mandir, Faridabad, Haryana 121001. Walk-ins and advance WhatsApp enquiries are welcome.',
+  },
+  {
+    q: 'Is Apsara Salon open on Tuesdays and what are daily hours?',
+    a: 'Yes. Apsara Salon Unisex & Academy is open daily from 8:30 AM to 9:00 PM IST, Monday to Sunday, including Tuesdays.',
+  },
+  {
+    q: 'Is Apsara Salon a unisex salon for both men and women?',
+    a: 'Yes. Established in 1970 and carried forward across three generations, Apsara serves both men and women across hair, colour, skin, makeup and grooming.',
+  },
+  {
+    q: 'Do you offer keratin, nanoplastia, bridal makeup and academy enquiries?',
+    a: 'Yes. Explore our verified rate card for Haircuts, Colour, Keratin, Nanoplastia, Facials, Bridal & Pre-Bridal Packages, or contact +91 9911011193 for Academy training enquiries.',
+  },
+];
 
 export const ReviewsSection: React.FC = () => {
   return (
@@ -94,6 +114,36 @@ export const ReviewsSection: React.FC = () => {
             >
               Submit Your Review →
             </a>
+          </div>
+        </div>
+
+        {/* Compact Accessible AEO Quick Answers Accordion (Preserves compact homepage length) */}
+        <div className="rounded-2xl border border-white/10 bg-[#141417] p-4 sm:p-6 space-y-3">
+          <div className="flex items-center justify-between gap-2 pb-1">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold">
+              QUICK STUDIO ANSWERS (AEO)
+            </span>
+            <div className="flex items-center gap-3 text-[11px] font-mono text-muted-foreground">
+              <Link href="/services" className="hover:text-bronze transition-colors">Services</Link>
+              <Link href="/academy" className="hover:text-bronze transition-colors">Academy</Link>
+              <Link href="/contact" className="hover:text-bronze transition-colors">Contact</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {HOME_QUICK_ANSWERS.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5"
+              >
+                <summary className="flex items-center justify-between gap-2 cursor-pointer list-none font-sans text-xs sm:text-sm font-medium text-foreground">
+                  <span>{faq.q}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-bronze shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2 font-sans text-xs text-muted-foreground leading-relaxed">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </div>
