@@ -93,10 +93,11 @@ export const metadata: Metadata = {
     siteName: BUSINESS_ENTITY.fullName,
     images: [
       {
-        url: '/images/apsara-logo-full.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Apsara Salon Unisex & Academy',
+        url: BUSINESS_ENTITY.defaultOgImage,
+        width: 1600,
+        height: 840,
+        type: 'image/jpeg',
+        alt: 'Apsara Salon Unisex & Academy — Est. 1970, NIT 5, Faridabad',
       },
     ],
     locale: SITE_LOCALE,
@@ -107,7 +108,7 @@ export const metadata: Metadata = {
     title: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',
     description:
       'Hair styling, colour, keratin, facials, bridal makeup & academy at 5B/20, NIT 5, Faridabad.',
-    images: ['/images/apsara-logo-full.webp'],
+    images: [BUSINESS_ENTITY.defaultOgImage],
   },
 };
 

@@ -63,6 +63,12 @@ export function buildWebSiteNode() {
     publisher: {
       '@id': BUSINESS_ENTITY.id,
     },
+    creator: {
+      '@type': 'Person',
+      '@id': 'https://bilalsalmani.in/#person',
+      name: 'Bilal Salmani',
+      url: 'https://bilalsalmani.in',
+    },
   };
 }
 
@@ -95,7 +101,7 @@ export function buildSalonNode() {
     priceRange: '₹₹',
     currenciesAccepted: 'INR',
     paymentAccepted: 'Cash, UPI',
-    logo: `${SITE_URL}${BUSINESS_ENTITY.defaultOgImage}`,
+    logo: `${SITE_URL}${BUSINESS_ENTITY.logoPath}`,
     image: `${SITE_URL}${BUSINESS_ENTITY.defaultOgImage}`,
     hasMap: BUSINESS_ENTITY.mapsUrl,
     sameAs: [BUSINESS_ENTITY.instagramUrl, BUSINESS_ENTITY.mapsUrl],

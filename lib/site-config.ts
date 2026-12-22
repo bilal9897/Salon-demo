@@ -52,8 +52,9 @@ export const BUSINESS_ENTITY = {
   openingTime: '08:30',
   closingTime: '21:00',
   hoursDisplay: 'Open Daily: 8:30 AM – 9:00 PM (Mon – Sun)',
-  defaultOgImage: '/images/apsara-logo-full.webp',
-  lastContentUpdate: '2026-12-21',
+  logoPath: '/images/apsara-logo-full.webp',
+  defaultOgImage: '/images/apsara-og-share.jpg',
+  lastContentUpdate: '2026-12-22',
 } as const;
 
 export interface IstOpenStatus {
@@ -146,12 +147,18 @@ export function buildPageMetadata({
       url: canonicalUrl,
       siteName: BUSINESS_ENTITY.fullName,
       images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: ogAlt,
-        },
+        ogImage === BUSINESS_ENTITY.defaultOgImage
+          ? {
+              url: ogImage,
+              width: 1600,
+              height: 840,
+              type: 'image/jpeg',
+              alt: ogAlt,
+            }
+          : {
+              url: ogImage,
+              alt: ogAlt,
+            },
       ],
       locale: SITE_LOCALE,
       type,

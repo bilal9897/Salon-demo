@@ -24,7 +24,7 @@ export const BRAND_CONFIG = {
   established: BUSINESS_ENTITY.established,
   location: 'Faridabad, Haryana',
   statement: BUSINESS_ENTITY.tagline,
-  logoUrl: BUSINESS_ENTITY.defaultOgImage,
+  logoUrl: BUSINESS_ENTITY.logoPath,
   emblemUrl: '/images/apsara-logo-icon.webp',
   faviconUrl: '/favicon.ico',
   seoTitle: 'Apsara Salon Unisex & Academy — Est. 1970 | Faridabad, Haryana',

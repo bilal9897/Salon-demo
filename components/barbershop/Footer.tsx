@@ -670,14 +670,34 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         </div>
 
         {/* Bottom Credits & Legal Sub-Bar */}
-        <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] font-mono text-muted-foreground">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} APSARA SALON UNISEX &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
-            <span className="hidden sm:inline opacity-30">•</span>
-            <span>5B/20, NIT 5, SARDAR KULBIR MARG, FARIDABAD 121001</span>
+        <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 text-[11px] font-mono text-muted-foreground">
+          <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+              <span>© {new Date().getFullYear()} APSARA SALON UNISEX &amp; ACADEMY. ALL RIGHTS RESERVED.</span>
+              <span className="hidden sm:inline opacity-30">•</span>
+              <span>5B/20, NIT 5, SARDAR KULBIR MARG, FARIDABAD 121001</span>
+            </div>
+
+            <p className="text-[11px] font-mono text-neutral-400">
+              Designed &amp; Developed by{' '}
+              <a
+                href="https://bilalsalmani.in"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="text-bronze hover:text-white underline decoration-bronze/30 hover:decoration-white underline-offset-4 transition-colors duration-200 inline-flex items-center gap-0.5 group"
+              >
+                <span>Bilal Salmani</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
+              </a>
+            </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 shrink-0">
             <Link href="/privacy" className="hover:text-foreground transition-colors">
               PRIVACY POLICY
             </Link>

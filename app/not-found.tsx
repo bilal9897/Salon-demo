@@ -63,18 +63,37 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-bronze" />
-            <span>{BUSINESS_ENTITY.shortAddress}</span>
-          </span>
-          <a
-            href={BUSINESS_ENTITY.phoneHref}
-            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-          >
-            <Phone className="h-3.5 w-3.5 text-bronze" />
-            <span>{BUSINESS_ENTITY.phone}</span>
-          </a>
+        <div className="pt-4 border-t border-white/10 space-y-2.5 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-bronze" />
+              <span>{BUSINESS_ENTITY.shortAddress}</span>
+            </span>
+            <a
+              href={BUSINESS_ENTITY.phoneHref}
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5 text-bronze" />
+              <span>{BUSINESS_ENTITY.phone}</span>
+            </a>
+          </div>
+          <p className="text-[11px] font-mono text-neutral-400">
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://bilalsalmani.in"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="text-bronze hover:text-white underline decoration-bronze/30 hover:decoration-white underline-offset-4 transition-colors duration-200 inline-flex items-center gap-0.5 group"
+            >
+              <span>Bilal Salmani</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
+          </p>
         </div>
       </div>
     </main>
