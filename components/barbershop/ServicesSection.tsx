@@ -473,7 +473,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
 
           <div
-            className="flex items-start gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 pb-2 md:grid md:grid-cols-2 md:overflow-visible md:mx-0 md:px-0"
+            className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none ios-smooth-scroll -mx-4 px-4 pb-2 md:grid md:grid-cols-2 md:overflow-visible md:mx-0 md:px-0"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {BRIDAL_PACKAGES.map((pkg) => {
@@ -481,116 +481,120 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               const displayTitle =
                 pkg.id === 'pre-bridal-1' ? 'Pre-Bridal Package' : 'Pre-Bridal 2 Package';
               const formattedPrice = `₹${pkg.numericPrice.toLocaleString('en-IN')}`;
+              const durationHours = pkg.minutes / 60;
+              const formattedHours = Number.isInteger(durationHours)
+                ? String(durationHours)
+                : durationHours.toFixed(1);
+              const durationLabel = `${formattedHours} ${durationHours === 1 ? 'HOUR' : 'HOURS'}`;
 
               return (
                 <div
                   key={pkg.id}
-                  className="relative shrink-0 w-[86vw] sm:w-[390px] md:w-auto snap-center rounded-2xl sm:rounded-3xl overflow-hidden border border-white/25 hover:border-bronze bg-[#0B0B0D] ios-hardware-card shadow-2xl transition-colors duration-500 flex flex-col group"
+                  className="relative shrink-0 w-[86vw] sm:w-[390px] md:w-auto snap-center h-[520px] sm:h-[560px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/25 hover:border-bronze bg-[#0B0B0D] ios-hardware-card shadow-2xl transition-colors duration-500 flex flex-col justify-between group"
                 >
-                  {/* Fixed-Height Portrait Frame so expanding services never shifts the bride's face */}
-                  <div className="relative h-[500px] sm:h-[540px] w-full flex flex-col justify-between overflow-hidden">
-                    <Image
-                      src={pkg.image}
-                      alt={`${displayTitle} bridal hair and makeup look at Apsara Salon`}
-                      fill
-                      sizes="(max-width: 768px) 86vw, 560px"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105 z-0"
-                    />
+                  {/* Full-Bleed Bridal Portrait */}
+                  <Image
+                    src={pkg.image}
+                    alt={`${displayTitle} bridal hair and makeup look at Apsara Salon`}
+                    fill
+                    sizes="(max-width: 768px) 86vw, 560px"
+                    className={`object-cover object-top transition-all duration-700 z-0 ${
+                      isExpanded ? 'scale-105 brightness-[0.38]' : 'group-hover:scale-105'
+                    }`}
+                  />
 
-                    {/* Subtle Top Vignette + Smooth Bottom Black Gradient */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A0A0C]/65 via-[#0A0A0C]/20 to-transparent z-[1]" />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/85 via-[30%] to-transparent z-[1]" />
+                  {/* Subtle Top Vignette + Bottom Black Scrim (Deepens cleanly when services overlay opens) */}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A0A0C]/70 via-[#0A0A0C]/25 to-transparent z-[1]" />
+                  <div
+                    className={`pointer-events-none absolute inset-0 z-[1] transition-opacity duration-300 ${
+                      isExpanded
+                        ? 'bg-[#0B0B0D]/70 backdrop-blur-[3px]'
+                        : 'bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/85 via-[32%] to-transparent'
+                    }`}
+                  />
 
-                    {/* Top Subtle Glass Pills */}
-                    <div className="relative z-10 flex items-center justify-between gap-2 p-4 sm:p-5">
-                      <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#0A0A0C]/55 backdrop-blur-md border border-white/20 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/95 font-medium whitespace-nowrap">
-                        {pkg.badge}
-                      </span>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A0A0C]/55 backdrop-blur-md border border-white/20 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/95 font-medium shrink-0 whitespace-nowrap">
-                        <Clock className="h-3 w-3 text-bronze" />
-                        <span>{pkg.minutes} MIN</span>
-                      </div>
-                    </div>
-
-                    {/* Bottom Overlaid Title, Price, Expand Link & Collapsed CTA */}
-                    <div className="relative z-10 p-5 sm:p-6 pt-20 mt-auto flex flex-col gap-3.5">
-                      <div className="flex items-end justify-between gap-4">
-                        <h4 className="display !normal-case text-[2rem] sm:text-[2.35rem] text-foreground leading-[0.98] tracking-normal">
-                          {pkg.id === 'pre-bridal-1' ? (
-                            <>
-                              Pre-Bridal
-                              <br />
-                              Package
-                            </>
-                          ) : (
-                            <>
-                              Pre-Bridal 2
-                              <br />
-                              Package
-                            </>
-                          )}
-                        </h4>
-                        <span className="display text-[2rem] sm:text-[2.35rem] text-foreground tracking-tight tabular-nums leading-none shrink-0">
-                          {formattedPrice}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => togglePackageServices(pkg.id)}
-                        aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-sans text-foreground/85 hover:text-white transition-colors cursor-pointer self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
-                      >
-                        <span>
-                          {isExpanded
-                            ? `Hide ${pkg.includes.length} services`
-                            : `View all ${pkg.includes.length} services`}
-                        </span>
-                        <span aria-hidden="true" className="text-bronze font-mono">
-                          {isExpanded ? '↑' : '↓'}
-                        </span>
-                      </button>
-
-                      {!isExpanded && (
-                        <button
-                          type="button"
-                          onClick={() => onSelectService(pkg.serviceId)}
-                          aria-label={`Reserve ${pkg.name} for ${formattedPrice}`}
-                          className="ios-btn-dark-pill w-full justify-center !py-3 !px-5 text-xs sm:text-sm font-semibold border border-white/25 hover:border-bronze shadow-lg cursor-pointer group/btn"
-                        >
-                          <span>Reserve Package</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-                        </button>
-                      )}
+                  {/* Top Subtle Glass Pills */}
+                  <div className="relative z-10 shrink-0 flex items-center justify-between gap-2 p-4 sm:p-5">
+                    <span className="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-full bg-[#0A0A0C]/60 backdrop-blur-md border border-white/20 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-foreground/95 font-medium whitespace-nowrap">
+                      {pkg.badge}
+                    </span>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#0A0A0C]/60 backdrop-blur-md border border-white/20 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-foreground/95 font-medium shrink-0 whitespace-nowrap">
+                      <Clock className="h-3 w-3 text-bronze" />
+                      <span>{durationLabel}</span>
                     </div>
                   </div>
 
-                  {/* Downward Expanded Services Checklist & CTA */}
+                  {/* In-Card Services Overlay Panel (Fixed card height — never expands downward) */}
                   {isExpanded && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 bg-[#0B0B0D] space-y-4">
-                      <ul className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-2xl border border-white/15 bg-white/[0.03] p-3.5">
-                        {pkg.includes.map((inc, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-1.5 text-[11px] sm:text-xs font-sans text-foreground/90 leading-snug"
-                          >
-                            <Check className="h-3 w-3 text-bronze shrink-0 mt-0.5" />
-                            <span className="min-w-0 break-words">{inc}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <button
-                        type="button"
-                        onClick={() => onSelectService(pkg.serviceId)}
-                        aria-label={`Reserve ${pkg.name} for ${formattedPrice}`}
-                        className="ios-btn-dark-pill w-full justify-center !py-3 !px-5 text-xs sm:text-sm font-semibold border border-white/25 hover:border-bronze shadow-lg cursor-pointer group/btn"
-                      >
-                        <span>Reserve Package</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-                      </button>
+                    <div className="relative z-10 flex-1 min-h-0 px-4 sm:px-6 py-1 flex flex-col justify-center">
+                      <div className="max-h-full overflow-y-auto scrollbar-thin rounded-2xl border border-white/15 bg-[#0A0A0C]/75 backdrop-blur-md p-3.5 sm:p-4">
+                        <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-bronze block mb-2.5">
+                          Included Services ({pkg.includes.length})
+                        </span>
+                        <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+                          {pkg.includes.map((inc, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-1.5 text-[11px] sm:text-xs font-sans text-foreground/95 leading-snug"
+                            >
+                              <Check className="h-3 w-3 text-bronze shrink-0 mt-0.5" />
+                              <span className="min-w-0 break-words">{inc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   )}
+
+                  {/* Bottom Pinned Content (Identical position whether collapsed or expanded) */}
+                  <div className="relative z-10 shrink-0 p-5 sm:p-6 pt-3 mt-auto flex flex-col gap-3.5">
+                    <div className="flex items-end justify-between gap-4">
+                      <h4 className="display !normal-case text-[2rem] sm:text-[2.35rem] text-foreground leading-[0.98] tracking-normal">
+                        {pkg.id === 'pre-bridal-1' ? (
+                          <>
+                            Pre-Bridal
+                            <br />
+                            Package
+                          </>
+                        ) : (
+                          <>
+                            Pre-Bridal 2
+                            <br />
+                            Package
+                          </>
+                        )}
+                      </h4>
+                      <span className="display text-[2rem] sm:text-[2.35rem] text-foreground tracking-tight tabular-nums leading-none shrink-0">
+                        {formattedPrice}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => togglePackageServices(pkg.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-sans text-foreground/85 hover:text-white transition-colors cursor-pointer self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
+                    >
+                      <span>
+                        {isExpanded
+                          ? `Hide ${pkg.includes.length} services`
+                          : `View all ${pkg.includes.length} services`}
+                      </span>
+                      <span aria-hidden="true" className="text-bronze font-mono">
+                        {isExpanded ? '↑' : '↓'}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(pkg.serviceId)}
+                      aria-label={`Reserve ${pkg.name} for ${formattedPrice}`}
+                      className="ios-btn-dark-pill w-full justify-center !py-3 !px-5 text-xs sm:text-sm font-semibold border border-white/25 hover:border-bronze shadow-lg cursor-pointer group/btn"
+                    >
+                      <span>Reserve Package</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-bronze shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
               );
             })}
